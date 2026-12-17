@@ -3,96 +3,113 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#24152f">
+<meta name="theme-color" content="#1b1027">
 <title>HeyU</title>
 <style>
 *{box-sizing:border-box}
-:root{--bg:#170f20;--panel:#251a30;--panel2:#352341;--pink:#f36ca9;--purple:#a78bfa;--muted:#c5b5ce}
-body{margin:0;background:linear-gradient(145deg,#160e20,#281435);color:#fff;font-family:Arial,"Noto Sans Bengali",sans-serif;min-height:100vh}
-header{height:70px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff16}
-.logo{font-size:27px;font-weight:800;letter-spacing:.4px;background:linear-gradient(90deg,var(--pink),var(--purple));background-clip:text;color:transparent}
-.status{font-size:12px;color:var(--muted)}
-main{max-width:760px;margin:0 auto;padding:14px}
-.top{display:flex;align-items:center;justify-content:space-between;margin:4px 2px 12px}
-h1{font-size:20px;margin:0}
-.tabs{display:flex;gap:8px}
-.tabs button,.btn{border:0;border-radius:12px;padding:10px 14px;color:white;background:var(--panel2);font-weight:700}
-.tabs .active,.btn.primary{background:linear-gradient(90deg,#e94f9b,#8d62df)}
-.panel{background:#251a30eF;border:1px solid #ffffff15;border-radius:18px;padding:14px;margin-bottom:12px}
-label{font-size:13px;color:var(--muted)}
-input,textarea{width:100%;border:1px solid #ffffff20;border-radius:12px;background:#170f20;color:white;padding:13px;font:inherit;margin-top:7px;outline:none}
-#messages{height:48vh;min-height:260px;max-height:520px;overflow-y:auto}
-.empty{height:100%;display:grid;place-items:center;text-align:center;color:#bbaac5;font-size:14px}
-.bubble{background:#382747;border-radius:14px;padding:10px 12px;margin:9px 0;overflow-wrap:anywhere}
-.bubble small{color:#d9a9d2;font-size:12px}.bubble p{margin:5px 0 0;line-height:1.5}
-.composer{display:flex;gap:8px;align-items:flex-end}
-.composer textarea{min-height:48px;max-height:120px;resize:vertical;margin:0}
-.composer button{height:48px;white-space:nowrap}
-#confSection{display:none}
-@media(max-width:460px){.top{align-items:flex-start;gap:10px;flex-direction:column}.tabs{width:100%}.tabs button{flex:1}.composer{gap:6px}.composer button{padding:10px}}
+body{margin:0;height:100dvh;overflow:hidden;background:#170f20;color:white;font-family:Arial,sans-serif}
+header{height:58px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:#21152c}
+.logo{font-size:25px;font-weight:bold;background:linear-gradient(90deg,#f16ba8,#a78bfa);background-clip:text;color:transparent}
+.conf-btn{border:1px solid #ffffff20;background:#352341;color:#f7c5df;border-radius:20px;padding:7px 12px;font-size:12px}
+main{height:calc(100dvh - 58px);display:flex;flex-direction:column;max-width:760px;margin:auto}
+#chat{display:flex;flex:1;min-height:0;flex-direction:column}
+#messages{flex:1;overflow-y:auto;padding:12px}
+.bubble{max-width:85%;width:max-content;background:#382747;border-radius:15px;padding:10px 12px;margin:8px 0;overflow-wrap:anywhere}
+.bubble small{font-size:11px;color:#e1acd5}
+.bubble p{margin:5px 0 0;line-height:1.5}
+.composer{display:flex;align-items:flex-end;gap:7px;padding:10px;background:#21152c;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+.composer input,.composer textarea{border:1px solid #ffffff20;border-radius:22px;background:#170f20;color:white;padding:12px;font:inherit;outline:none}
+.composer input{width:25%;min-width:65px}
+.composer textarea{flex:1;min-width:0;min-height:44px;max-height:110px;resize:none}
+.send{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:linear-gradient(135deg,#e94f9b,#8d62df);color:white;font-size:19px}
+#confessionScreen{display:none;flex:1;min-height:0;flex-direction:column}
+.conf-head{height:52px;display:flex;align-items:center;gap:8px;padding:0 12px}
+.back{border:0;background:transparent;color:white;font-size:25px}
+.conf-content{padding:14px;overflow:auto}
+.conf-content textarea,.conf-content input{width:100%;border:1px solid #ffffff20;border-radius:14px;background:#21152c;color:white;padding:13px;font:inherit;margin:6px 0}
+.conf-content textarea{min-height:125px}
+.post{border:0;border-radius:20px;padding:11px 17px;background:linear-gradient(90deg,#e94f9b,#8d62df);color:white;font-weight:bold}
+.note{font-size:11px;color:#bdaec8;margin:10px 0}
+.post-item{background:#2a1d36;border-radius:14px;padding:12px;margin-top:10px}
 </style>
 </head>
 <body>
-<header><div class="logo">HeyU ♡</div><div class="status">Some Hearts Are Still Searching</div></header>
+<header>
+ <div class="logo">HeyU ♡</div>
+ <button class="conf-btn" onclick="openConfession()">♡ Confession</button>
+</header>
+
 <main>
-<div class="top">
-<h1 id="heading">কমিউনিটি চ্যাট</h1>
-<div class="tabs">
-<button id="chatTab" class="active" onclick="showTab('chat')">চ্যাট</button>
-<button id="confTab" onclick="showTab('conf')">কনফেশন</button>
-</div>
-</div>
-<section id="chatSection">
-<div class="panel">
-<label for="nickname">ডাকনাম</label>
-<input id="nickname" maxlength="24" placeholder="তোমার ডাকনাম">
-</div>
-<div class="panel" id="messages"><div class="empty">এখনো কোনো বার্তা নেই</div></div>
-<div class="panel composer">
-<textarea id="message" maxlength="500" placeholder="বার্তা লিখো..." rows="1"></textarea>
-<button class="btn primary" onclick="sendMessage()">পাঠাও</button>
-</div>
+<section id="chat">
+ <div id="messages"></div>
+ <div class="composer">
+  <input id="nickname" maxlength="24" placeholder="ডাকনাম">
+  <textarea id="message" maxlength="500" rows="1" placeholder="মেসেজ লিখো..."></textarea>
+  <button class="send" onclick="sendMessage()">➤</button>
+ </div>
 </section>
-<section id="confSection">
-<div class="panel">
-<textarea id="confession" maxlength="700" placeholder="তোমার মনের কথা লিখো..." rows="4"></textarea>
-<input id="place" maxlength="50" placeholder="ঐচ্ছিক: সাধারণ পাবলিক জায়গার নাম">
-<button class="btn primary" style="margin-top:8px" onclick="postConfession()">পোস্ট করো</button>
-</div>
-<div class="panel" id="confFeed"><div class="empty">এখনো কোনো পোস্ট নেই</div></div>
+
+<section id="confessionScreen">
+ <div class="conf-head">
+  <button class="back" onclick="closeConfession()">‹</button>
+  <strong>Confession ♡</strong>
+ </div>
+ <div class="conf-content">
+  <textarea id="confession" maxlength="700" placeholder="মনের কথাটি লিখো..."></textarea>
+  <input id="place" maxlength="50" placeholder="ঐচ্ছিক: পাবলিক জায়গার নাম">
+  <button class="post" onclick="postConfession()">পোস্ট করো</button>
+  <div class="note">নিজের ঠিকানা, ফোন নম্বর বা ব্যক্তিগত তথ্য প্রকাশ কোরো না।</div>
+  <div id="confFeed"></div>
+ </div>
 </section>
 </main>
+
 <script>
-function safeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function showTab(tab){
- const chat=tab==='chat';
- document.getElementById('chatSection').style.display=chat?'block':'none';
- document.getElementById('confSection').style.display=chat?'none':'block';
- document.getElementById('chatTab').classList.toggle('active',chat);
- document.getElementById('confTab').classList.toggle('active',!chat);
- document.getElementById('heading').textContent=chat?'কমিউনিটি চ্যাট':'কনফেশন';
+function safeText(s){
+ return s.replace(/[&<>"']/g,c=>({
+ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[c]));
 }
+
 function sendMessage(){
  const name=document.getElementById('nickname').value.trim();
  const msg=document.getElementById('message').value.trim();
- if(!name){alert('তোমার ডাকনাম লিখো।');return}
+ if(!name){alert('ডাকনাম লিখো।');return}
  if(!msg)return;
- const feed=document.getElementById('messages');
- const empty=feed.querySelector('.empty');if(empty)empty.remove();
- const item=document.createElement('div');item.className='bubble';
+
+ const box=document.getElementById('messages');
+ const item=document.createElement('div');
+ item.className='bubble';
  item.innerHTML='<small>'+safeText(name)+'</small><p>'+safeText(msg)+'</p>';
- feed.appendChild(item);feed.scrollTop=feed.scrollHeight;
+ box.appendChild(item);
+ box.scrollTop=box.scrollHeight;
  document.getElementById('message').value='';
 }
+
+function openConfession(){
+ document.getElementById('chat').style.display='none';
+ document.getElementById('confessionScreen').style.display='flex';
+}
+
+function closeConfession(){
+ document.getElementById('confessionScreen').style.display='none';
+ document.getElementById('chat').style.display='flex';
+}
+
 function postConfession(){
  const msg=document.getElementById('confession').value.trim();
  const place=document.getElementById('place').value.trim();
- if(!msg){alert('তোমার মনের কথা লিখো।');return}
- const feed=document.getElementById('confFeed');
- const empty=feed.querySelector('.empty');if(empty)empty.remove();
- const item=document.createElement('div');item.className='bubble';
- item.innerHTML='<small>নাম প্রকাশ করা হয়নি'+(place?' · '+safeText(place):'')+'</small><p>'+safeText(msg)+'</p>';
- feed.prepend(item);document.getElementById('confession').value='';document.getElementById('place').value='';
+ if(!msg){alert('মনের কথাটি লিখো।');return}
+
+ const item=document.createElement('div');
+ item.className='post-item';
+ item.innerHTML='<small>নাম প্রকাশ করা হয়নি'+
+ (place?' · '+safeText(place):'')+
+ '</small><p>'+safeText(msg)+'</p>';
+
+ document.getElementById('confFeed').prepend(item);
+ document.getElementById('confession').value='';
+ document.getElementById('place').value='';
 }
 </script>
 </body>
