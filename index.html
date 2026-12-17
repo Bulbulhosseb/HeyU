@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#24152f">
+<title>HeyU — Some Hearts Are Still Searching</title>
+<style>
+:root{--bg:#160f20;--panel:#24182f;--panel2:#30203d;--pink:#ff6fae;--purple:#a78bfa;--muted:#b9aabd;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#170f22,#251332);color:var(--white);font-family:Arial,"Noto Sans Bengali",sans-serif;min-height:100vh}
+header{padding:22px 18px 15px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff14}
+.logo{font-size:27px;font-weight:800;letter-spacing:.5px;background:linear-gradient(90deg,var(--pink),var(--purple));color:transparent;background-clip:text}
+.tag{font-size:12px;color:var(--muted)}
+nav{display:flex;gap:8px;padding:14px 16px}
+nav button,.action{border:0;border-radius:12px;padding:11px 15px;background:var(--panel2);color:white;font-weight:700}
+nav button.active,.primary{background:linear-gradient(90deg,#e94f9b,#8d62df)}
+main{max-width:720px;margin:auto;padding:8px 15px 30px}
+.card{background:#24182fdd;border:1px solid #ffffff12;border-radius:18px;padding:16px;margin:10px 0;box-shadow:0 12px 35px #0002}
+h2{font-size:19px;margin:0 0 12px}p{line-height:1.55;color:#d9cddd}
+input,textarea{width:100%;border:1px solid #ffffff20;border-radius:12px;background:#170f20;color:white;padding:13px;font:inherit;margin:6px 0 10px;outline:none}
+textarea{min-height:90px;resize:vertical}
+button{cursor:pointer}.muted{color:var(--muted);font-size:12px}
+#feed{min-height:190px;max-height:42vh;overflow:auto}
+.msg{background:#352542;border-radius:14px;padding:12px;margin:9px 0;overflow-wrap:anywhere}
+.msg small{color:#c6a9d3}.msg p{margin:6px 0 0}
+.notice{font-size:12px;color:#d5c4dc;background:#1a1223;border-radius:12px;padding:11px;line-height:1.5}
+.hidden{display:none}.row{display:flex;gap:8px}.row>*{flex:1}
+button:disabled{opacity:.5}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px}
+@media(max-width:420px){nav button{flex:1;padding:10px 7px;font-size:13px}.row{flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div><div class="logo">HeyU ♡</div><div class="tag">Some Hearts Are Still Searching.</div></div><div class="tag">বাংলা কমিউনিটি</div></header>
+<nav>
+<button id="chatTab" class="active" onclick="showTab('chat')">💬 Public Chat</button>
+<button id="confTab" onclick="showTab('conf')">♡ Confession</button>
+</nav>
+<main>
+<section id="chatSection">
+<div class="card">
+<h2>কমিউনিটি চ্যাট</h2>
+<p>সবার সঙ্গে সম্মানজনকভাবে কথা বলো। এখানে কোনো ব্যক্তিগত বা গোপন চ্যাট নেই।</p>
+<label class="muted" for="nickname">তোমার ডাকনাম</label>
+<input id="nickname" maxlength="24" placeholder="একটি ডাকনাম লিখো">
+<div class="notice">নিরাপত্তার জন্য নিজের ফোন নম্বর, ঠিকানা, স্কুলের পরিচয় বা ব্যক্তিগত তথ্য শেয়ার কোরো না। কাউকে বিরক্ত করলে রিপোর্ট করো।</div>
+</div>
+<div class="card"><h2>বার্তাগুলো</h2><div id="feed"><div class="notice">এটি আপলোড-পরীক্ষার ডেমো। অনলাইন চ্যাট চালু করতে নিরাপদ সার্ভার, ডেটাবেস নিয়ম এবং মডারেশন যুক্ত করতে হবে।</div></div></div>
+<div class="card">
+<h2>বার্তা লিখো</h2>
+<textarea id="message" maxlength="500" placeholder="সবার সঙ্গে সুন্দরভাবে কথা বলো..."></textarea>
+<button class="action primary" onclick="sendDemo()">বার্তা পাঠাও</button>
+<p class="muted">ডেমো মোড: বার্তা শুধু এই ব্রাউজারেই দেখা যাবে।</p>
+</div>
+</section>
+<section id="confSection" class="hidden">
+<div class="card">
+<h2>তোমার মনের কথা ♡</h2>
+<p>কোনো ব্যক্তিগত পরিচয় প্রকাশ না করে অনুভূতি লিখতে পারো।</p>
+<textarea id="confession" maxlength="700" placeholder="মনের কথাটি লিখো..."></textarea>
+<input id="place" maxlength="50" placeholder="ঐচ্ছিক: সাধারণ পাবলিক জায়গার নাম (যেমন ক্যাম্পাস)">
+<div class="notice">নিজের বাসার ঠিকানা, লাইভ লোকেশন, ফোন নম্বর বা অন্য কারও পরিচয় প্রকাশ কোরো না। পোস্টগুলো মডারেশন ছাড়া পাবলিক করা উচিত নয়।</div>
+<button class="action primary" onclick="postConfession()">পোস্ট তৈরি করো</button>
+</div>
+<div class="card"><h2>ডেমো পোস্ট</h2><div id="confFeed"><p class="muted">এখনো কোনো ডেমো পোস্ট নেই।</p></div></div>
+</section>
+</main>
+<footer>HeyU · Be kind. Respect everyone. Stay safe online.</footer>
+<script>
+function showTab(tab){
+ document.getElementById('chatSection').classList.toggle('hidden',tab!=='chat');
+ document.getElementById('confSection').classList.toggle('hidden',tab!=='conf');
+ document.getElementById('chatTab').classList.toggle('active',tab==='chat');
+ document.getElementById('confTab').classList.toggle('active',tab==='conf');
+}
+function safeText(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function sendDemo(){
+ const name=document.getElementById('nickname').value.trim();
+ const msg=document.getElementById('message').value.trim();
+ if(!name||!msg){alert('ডাকনাম ও বার্তা লিখো।');return;}
+ const feed=document.getElementById('feed');
+ if(feed.querySelector('.notice')) feed.innerHTML='';
+ const item=document.createElement('div');item.className='msg';
+ item.innerHTML='<small>'+safeText(name)+'</small><p>'+safeText(msg)+'</p>';
+ feed.appendChild(item);document.getElementById('message').value='';feed.scrollTop=feed.scrollHeight;
+}
+function postConfession(){
+ const msg=document.getElementById('confession').value.trim();
+ const place=document.getElementById('place').value.trim();
+ if(!msg){alert('আগে মনের কথাটি লিখো।');return;}
+ const feed=document.getElementById('confFeed');
+ if(feed.querySelector('.muted'))feed.innerHTML='';
+ const item=document.createElement('div');item.className='msg';
+ item.innerHTML='<small>নাম প্রকাশ করা হয়নি'+(place?' · '+safeText(place):'')+'</small><p>'+safeText(msg)+'</p>';
+ feed.prepend(item);document.getElementById('confession').value='';document.getElementById('place').value='';
+}
+</script>
+</body>
+</html>
