@@ -4,7 +4,26 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#21142e">
-<title>HeyU - Community Chat</title>
+
+<!-- Google Search Console Verification -->
+<meta name="google-site-verification" content="jNErCIRcU7SI0a7jVbIQiN-lZCgM4dkDwd6B9dP4Ey0">
+
+<!-- SEO -->
+<title>HeyU - Community Chat & Confession</title>
+<meta name="description" content="HeyU একটি অনলাইন কমিউনিটি যেখানে নতুন মানুষের সঙ্গে কথা বলতে পারো, মনের অনুভূতি ও না বলা ভালোবাসার গল্প Confession হিসেবে শেয়ার করতে পারো।">
+<meta name="keywords" content="HeyU, Community Chat, Confession, Bangla Chat, Online Community, বাংলা চ্যাট">
+<meta name="robots" content="index, follow">
+<meta name="author" content="HeyU">
+
+<!-- Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="HeyU - Community Chat & Confession">
+<meta property="og:description" content="কিছু কথা বলা হয় না, শুধু মনের ভেতর থেকে যায়। HeyU-তে তোমার অনুভূতি শেয়ার করো।">
+<meta property="og:url" content="https://bulbulhosseb.github.io/HeyU/">
+<meta property="og:site_name" content="HeyU">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HeyU - Community Chat & Confession">
+<meta name="twitter:description" content="HeyU - Community Chat & Confession">
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -295,9 +314,7 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
  box-shadow:0 5px 18px #d66ab433;
 }
 
-.post-btn:disabled{
- opacity:.6;
-}
+.post-btn:disabled{opacity:.6}
 
 .confession-footer{
  color:#ad9ab7;
@@ -588,7 +605,7 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
  </div>
 </div>
 
-<!-- NICKNAME POPUP: ONLY WHEN ENTERING CHAT -->
+<!-- NICKNAME POPUP -->
 
 <div class="modal" id="nicknameModal">
  <div class="modal-box">
@@ -1146,7 +1163,6 @@ onAuthStateChanged(auth,async user=>{
 
  listenConfessions();
 
- // Website open হলে প্রথমে Welcome Confession popup
  $("welcomeModal").classList.add("show");
 
 });
