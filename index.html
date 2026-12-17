@@ -2,134 +2,244 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#1b1027">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21142e">
 <title>HeyU</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
- margin:0;height:100dvh;overflow:hidden;
- background:#170f20;color:white;font-family:Arial,sans-serif
+  font-family:Arial,sans-serif;
+  background:#171020;
+  color:#fff;
+  height:100dvh;
+  overflow:hidden;
+}
+.app{
+  max-width:600px;
+  margin:auto;
+  height:100dvh;
+  display:flex;
+  flex-direction:column;
+  background:#21172d;
 }
 header{
- height:64px;padding:0 14px;display:flex;
- align-items:center;justify-content:space-between;
- background:#21152c
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#291b38;
+  border-bottom:1px solid #3d2b4e;
 }
-.logo{font-size:25px;font-weight:bold;color:#f18bc1}
-.status{font-size:11px;color:#8de6a5;margin-top:4px}
-.dot{display:inline-block;width:7px;height:7px;background:#36e879;border-radius:50%;margin-right:5px}
-.conf-btn{
- border:1px solid #ffffff20;background:#382542;
- color:#ffd0e8;border-radius:20px;padding:9px 13px
+.brand{font-size:23px;font-weight:bold;color:#f5a5dc}
+.status{font-size:11px;color:#9be8b1;margin-top:4px}
+.confession-btn{
+  border:1px solid #a65b9b;
+  background:#472b50;
+  color:#ffd7f4;
+  padding:9px 13px;
+  border-radius:20px;
+  font-size:12px;
+  cursor:pointer;
 }
-main{height:calc(100dvh - 64px);max-width:760px;margin:auto;display:flex;flex-direction:column}
-#chat{display:flex;flex:1;min-height:0;flex-direction:column}
-#messages{flex:1;overflow-y:auto;padding:12px}
-.bubble{
- max-width:85%;width:max-content;background:#382747;
- border-radius:15px;padding:10px 13px;margin:8px 0;
- overflow-wrap:anywhere
+.chat-area{
+  flex:1;
+  overflow-y:auto;
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  gap:12px;
 }
-.bubble small{font-size:11px;color:#e7b5db}
-.bubble p{margin:5px 0 0;line-height:1.5}
-.composer{
- display:flex;gap:7px;align-items:flex-end;padding:10px;
- background:#21152c;padding-bottom:max(10px,env(safe-area-inset-bottom))
+.message{
+  max-width:82%;
+  padding:11px 14px;
+  border-radius:16px;
+  background:#382844;
+  overflow-wrap:anywhere;
+  line-height:1.5;
 }
-.composer input,.composer textarea{
- border:1px solid #ffffff20;border-radius:22px;
- background:#170f20;color:white;padding:12px;font:inherit;outline:none
+.message.mine{
+  align-self:flex-end;
+  background:#874a83;
+  border-bottom-right-radius:4px;
 }
-.composer input{width:25%;min-width:65px}
-.composer textarea{flex:1;min-width:0;min-height:44px;max-height:100px;resize:none}
-.send,.post{
- border:0;border-radius:22px;
- background:linear-gradient(120deg,#e94f9b,#8d62df);
- color:white;font-weight:bold
+.message.other{
+  align-self:flex-start;
+  border-bottom-left-radius:4px;
 }
-.send{width:44px;height:44px;font-size:19px;flex:none}
-#confessionScreen{display:none;flex:1;min-height:0;flex-direction:column}
-.conf-head{height:52px;display:flex;align-items:center;gap:10px;padding:0 12px}
-.back{border:0;background:transparent;color:white;font-size:27px}
-.conf-content{padding:14px;overflow:auto}
-.conf-content textarea,.conf-content input{
- width:100%;border:1px solid #ffffff20;border-radius:14px;
- background:#21152c;color:white;padding:13px;font:inherit;margin:6px 0
+.time{font-size:10px;color:#d3bfd7;margin-top:4px}
+.input-area{
+  display:flex;
+  gap:8px;
+  padding:12px;
+  background:#291b38;
+  border-top:1px solid #3d2b4e;
 }
-.conf-content textarea{min-height:120px;resize:vertical}
-.post{padding:11px 18px}
-.note{font-size:11px;color:#bdaec8;margin:10px 0}
-.post-item{background:#2a1d36;border-radius:14px;padding:13px;margin-top:12px}
-.post-item p{line-height:1.5;overflow-wrap:anywhere}
-.reactions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+input,textarea{
+  min-width:0;
+  flex:1;
+  border:1px solid #594065;
+  outline:none;
+  background:#382844;
+  color:white;
+  border-radius:22px;
+  padding:12px 15px;
+  font-size:14px;
+}
+input::placeholder,textarea::placeholder{color:#bba9c4}
+.send-btn{
+  border:0;
+  background:#d66ab4;
+  color:white;
+  padding:0 18px;
+  border-radius:22px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.screen{
+  display:none;
+  flex:1;
+  min-height:0;
+  flex-direction:column;
+}
+.screen.active{display:flex}
+.back{
+  border:0;
+  color:#ffd7f4;
+  background:transparent;
+  font-size:15px;
+  padding:14px;
+  text-align:left;
+}
+.confession-form{padding:12px}
+.confession-form textarea{
+  width:100%;
+  min-height:95px;
+  resize:vertical;
+  border-radius:14px;
+  margin-bottom:10px;
+}
+.confession-form input{
+  width:100%;
+  margin-bottom:10px;
+}
+.post-btn{
+  width:100%;
+  padding:12px;
+  border:0;
+  border-radius:22px;
+  background:#d66ab4;
+  color:white;
+  font-weight:bold;
+}
+.posts{flex:1;overflow-y:auto;padding:12px}
+.post{
+  background:#382844;
+  border:1px solid #50365c;
+  padding:14px;
+  border-radius:15px;
+  margin-bottom:12px;
+}
+.post-text{line-height:1.6;overflow-wrap:anywhere}
+.post-place{font-size:11px;color:#d5b6d7;margin-top:8px}
+.reactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .react{
- border:1px solid #ffffff20;background:#392a48;
- color:white;border-radius:18px;padding:7px 11px
+  background:#50365c;
+  color:white;
+  border:1px solid #70517b;
+  border-radius:20px;
+  padding:7px 11px;
+  cursor:pointer;
 }
-.react.selected{background:#74416c;border-color:#f18bc1}
-#notice{font-size:12px;color:#e7b5db;padding:5px 12px}
+.react.selected{background:#a44e91;border-color:#e18acb}
+.notice{
+  color:#bca9c8;
+  font-size:11px;
+  text-align:center;
+  padding:8px 12px;
+}
+.empty{text-align:center;color:#bca9c8;padding:35px 10px}
 </style>
 </head>
 
 <body>
+<div class="app">
+
 <header>
- <div>
-  <div class="logo">HeyU ♡</div>
-  <div class="status"><span class="dot"></span>Online Active</div>
- </div>
- <button class="conf-btn" onclick="openConfession()">♡ Confession</button>
+  <div>
+    <div class="brand">HeyU</div>
+    <div class="status">● Online Active</div>
+  </div>
+  <button class="confession-btn" onclick="showConfessions()">♡ Confession</button>
 </header>
 
-<main>
-<section id="chat">
- <div id="notice">চ্যাট শুরু হচ্ছে...</div>
- <div id="messages"></div>
- <div class="composer">
-  <input id="nickname" maxlength="24" placeholder="ডাকনাম">
-  <textarea id="message" maxlength="500" rows="1" placeholder="মেসেজ লিখো..."></textarea>
-  <button class="send" id="sendBtn">➤</button>
- </div>
+<!-- PRIVATE CHAT -->
+<section id="chatScreen" class="screen active">
+  <div class="chat-area" id="chatMessages">
+    <div class="empty">HeyU-তে স্বাগতম! 👋<br>তোমার কথা শুরু করো।</div>
+  </div>
+
+  <div class="input-area">
+    <input id="messageInput" maxlength="500" placeholder="কিছু লিখো..." autocomplete="off">
+    <button class="send-btn" id="sendBtn">➤</button>
+  </div>
+  <div class="notice">তোমার ব্যক্তিগত চ্যাট অন্য ভিজিটররা দেখতে পাবে না।</div>
 </section>
 
-<section id="confessionScreen">
- <div class="conf-head">
-  <button class="back" onclick="closeConfession()">‹</button>
-  <strong>Confession ♡</strong>
- </div>
- <div class="conf-content">
-  <textarea id="confession" maxlength="700" placeholder="মনের কথাটি লিখো..."></textarea>
-  <input id="place" maxlength="50" placeholder="ঐচ্ছিক: পাবলিক জায়গার নাম">
-  <button class="post" id="postBtn">পোস্ট করো</button>
-  <div class="note">বাড়ির ঠিকানা ফাঁস করলে কিন্তু আমরা দাওয়াত খেতে চলে যাব।</div>
-  <div id="confFeed"></div>
- </div>
+<!-- PUBLIC CONFESSIONS -->
+<section id="confessionScreen" class="screen">
+  <button class="back" onclick="showChat()">← ফিরে যাও</button>
+
+  <div class="confession-form">
+    <textarea id="confessionText" maxlength="1000"
+      placeholder="মনের কথাটা লিখে ফেলো..."></textarea>
+    <input id="confessionPlace" maxlength="60"
+      placeholder="জায়গার নাম (ঐচ্ছিক)">
+    <button class="post-btn" id="postBtn">Confession পোস্ট করো</button>
+    <div class="notice">
+      নিজের ফোন নম্বর, বাড়ির ঠিকানা বা ব্যক্তিগত তথ্য পোস্ট কোরো না।
+    </div>
+  </div>
+
+  <div class="posts" id="confessionPosts">
+    <div class="empty">Confession লোড হচ্ছে...</div>
+  </div>
 </section>
-</main>
+
+</div>
 
 <script type="module">
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
 import {
- getAuth, signInAnonymously, onAuthStateChanged
+  getAuth,
+  signInAnonymously,
+  onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import {
- getDatabase, ref, push, set, remove,
- onValue, serverTimestamp
+  getDatabase,
+  ref,
+  push,
+  set,
+  remove,
+  onValue,
+  onDisconnect,
+  runTransaction,
+  serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-/* Firebase Console থেকে নিজের Web App Config বসাবে */
+/* YOUR FIREBASE CONFIG */
 const firebaseConfig = {
- apiKey: "তোমার_API_KEY",
- authDomain: "blood-network-9189f.firebaseapp.com",
- databaseURL: "https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId: "blood-network-9189f",
- storageBucket: "blood-network-9189f.firebasestorage.app",
- messagingSenderId: "তোমার_MESSAGING_SENDER_ID",
- appId: "তোমার_APP_ID"
+  apiKey: "YOUR_API_KEY",
+  authDomain: "blood-network-9189f.firebaseapp.com",
+  databaseURL: "https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "blood-network-9189f",
+  storageBucket: "blood-network-9189f.firebasestorage.app",
+  messagingSenderId: "416408288099",
+  appId: "1:416408288099:web:6042c5d1c4d1d79de53156",
+  measurementId: "G-TDH6W79KTM"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -138,203 +248,266 @@ const db = getDatabase(app);
 
 let myUid = null;
 let chatRef = null;
-let confRef = ref(db,"confessions");
 let chatListener = null;
-let confListener = null;
+let confessionListener = null;
+let leaving = false;
 
 const $ = id => document.getElementById(id);
 
-function safeText(s){
- return String(s ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",
-  '"':"&quot;","'":"&#39;"
- }[c]));
+function showChat(){
+  $("chatScreen").classList.add("active");
+  $("confessionScreen").classList.remove("active");
 }
 
-function showNotice(text){$("notice").textContent=text;}
-
-function showChat(messages){
- const box=$("messages");
- box.innerHTML="";
- const entries=Object.entries(messages || {});
- for(const [id,m] of entries){
-  const item=document.createElement("div");
-  item.className="bubble";
-  item.innerHTML="<small>"+safeText(m.nickname)+
-  "</small><p>"+safeText(m.text)+"</p>";
-  box.appendChild(item);
- }
- box.scrollTop=box.scrollHeight;
+function showConfessions(){
+  $("chatScreen").classList.remove("active");
+  $("confessionScreen").classList.add("active");
 }
 
-async function startChat(user){
- myUid=user.uid;
- chatRef=ref(db,"privateChats/"+myUid);
+window.showChat = showChat;
+window.showConfessions = showConfessions;
 
- // আগের সেশনের নিজের মেসেজ পরিষ্কার
- await remove(chatRef);
+function safeText(value){
+  return String(value ?? "");
+}
 
- if(chatListener) chatListener();
+function addMessage(message){
+  const area = $("chatMessages");
+  area.querySelector(".empty")?.remove();
 
- chatListener=onValue(chatRef,snap=>{
-  showChat(snap.val());
-  showNotice("তোমার ব্যক্তিগত চ্যাট");
- });
+  const item = document.createElement("div");
+  item.className = "message " +
+    (message.uid === myUid ? "mine" : "other");
 
- showNotice("চ্যাট চালু হয়েছে");
+  const content = document.createElement("div");
+  content.textContent = safeText(message.text);
+
+  const time = document.createElement("div");
+  time.className = "time";
+  time.textContent = "HeyU";
+
+  item.append(content,time);
+  area.appendChild(item);
+}
+
+function loadPrivateChat(){
+  if(!myUid) return;
+
+  chatRef = ref(db,"privateChats/"+myUid);
+
+  if(chatListener) chatListener();
+
+  chatListener = onValue(chatRef,snapshot=>{
+    const area = $("chatMessages");
+    area.innerHTML = "";
+
+    if(!snapshot.exists()){
+      area.innerHTML =
+        '<div class="empty">HeyU-তে স্বাগতম! 👋<br>তোমার কথা শুরু করো।</div>';
+      return;
+    }
+
+    const messages = snapshot.val();
+
+    Object.values(messages).forEach(addMessage);
+    area.scrollTop = area.scrollHeight;
+  });
 }
 
 async function sendMessage(){
- if(!myUid || !chatRef)return;
+  const text = $("messageInput").value.trim();
 
- const nickname=$("nickname").value.trim();
- const message=$("message").value.trim();
+  if(!text || !myUid || !chatRef) return;
 
- if(!nickname){alert("ডাকনাম লিখো।");return}
- if(!message)return;
+  if(text.length > 500){
+    alert("মেসেজ ৫০০ অক্ষরের মধ্যে রাখো।");
+    return;
+  }
 
- try{
-  await set(push(chatRef),{
-   nickname,
-   text:message,
-   createdAt:Date.now()
-  });
-  $("message").value="";
- }catch(e){
-  alert("মেসেজ পাঠানো যায়নি। Firebase Rules পরীক্ষা করো।");
-  console.error(e);
- }
+  $("messageInput").value = "";
+
+  try{
+    const newMessage = push(chatRef);
+
+    await set(newMessage,{
+      uid:myUid,
+      text:text,
+      createdAt:Date.now()
+    });
+  }catch(error){
+    alert("মেসেজ পাঠানো যায়নি। আবার চেষ্টা করো।");
+    console.error(error);
+  }
 }
 
 $("sendBtn").addEventListener("click",sendMessage);
 
-$("message").addEventListener("keydown",e=>{
- if(e.key==="Enter" && !e.shiftKey){
-  e.preventDefault();
-  sendMessage();
- }
+$("messageInput").addEventListener("keydown",event=>{
+  if(event.key==="Enter"){
+    event.preventDefault();
+    sendMessage();
+  }
 });
 
-function openConfession(){
- $("chat").style.display="none";
- $("confessionScreen").style.display="flex";
+async function createConfession(){
+  const text = $("confessionText").value.trim();
+  const place = $("confessionPlace").value.trim();
+
+  if(!text){
+    alert("আগে তোমার Confession লিখো।");
+    return;
+  }
+
+  if(!myUid) return;
+
+  if(text.length > 1000){
+    alert("Confession ১০০০ অক্ষরের মধ্যে রাখো।");
+    return;
+  }
+
+  $("postBtn").disabled = true;
+
+  try{
+    const postRef = push(ref(db,"confessions"));
+
+    await set(postRef,{
+      uid:myUid,
+      text:text,
+      place:place,
+      createdAt:Date.now()
+    });
+
+    $("confessionText").value = "";
+    $("confessionPlace").value = "";
+    alert("তোমার Confession পোস্ট হয়েছে!");
+  }catch(error){
+    alert("পোস্ট করা যায়নি। Firebase Rules পরীক্ষা করো।");
+    console.error(error);
+  }finally{
+    $("postBtn").disabled = false;
+  }
 }
 
-function closeConfession(){
- $("confessionScreen").style.display="none";
- $("chat").style.display="flex";
-}
-
-window.openConfession=openConfession;
-window.closeConfession=closeConfession;
-
-async function postConfession(){
- if(!myUid){alert("একটু অপেক্ষা করো।");return}
-
- const msg=$("confession").value.trim();
- const place=$("place").value.trim();
-
- if(!msg){alert("মনের কথাটি লিখো।");return}
-
- try{
-  const postRef=push(confRef);
-  await set(postRef,{
-   uid:myUid,
-   text:msg,
-   place:place,
-   createdAt:Date.now()
-  });
-  $("confession").value="";
-  $("place").value="";
- }catch(e){
-  alert("Confession পোস্ট করা যায়নি।");
-  console.error(e);
- }
-}
-
-$("postBtn").addEventListener("click",postConfession);
+$("postBtn").addEventListener("click",createConfession);
 
 function renderConfessions(data){
- const feed=$("confFeed");
- feed.innerHTML="";
+  const area = $("confessionPosts");
+  area.innerHTML = "";
 
- const posts=Object.entries(data || {})
- .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
+  const entries = Object.entries(data || {})
+    .sort((a,b)=>(b[1].createdAt || 0)-(a[1].createdAt || 0));
 
- for(const [id,p] of posts){
-  const reactions=p.reactions || {};
-  const counts={"❤️":0,"😢":0,"😮":0};
+  if(entries.length===0){
+    area.innerHTML='<div class="empty">এখনো কোনো Confession নেই।<br>প্রথমটি তুমি লিখতে পারো।</div>';
+    return;
+  }
 
-  Object.values(reactions).forEach(value=>{
-   if(counts[value] !== undefined) counts[value]++;
-  });
+  entries.forEach(([postId,post])=>{
+    const card = document.createElement("article");
+    card.className = "post";
 
-  const card=document.createElement("div");
-  card.className="post-item";
+    const content = document.createElement("div");
+    content.className = "post-text";
+    content.textContent = safeText(post.text);
 
-  card.innerHTML=
-   "<small>নাম প্রকাশ করা হয়নি"+
-   (p.place?" · "+safeText(p.place):"")+
-   "</small><p>"+safeText(p.text)+"</p>"+
-   '<div class="reactions">'+
-   ["❤️","😢","😮"].map(emoji=>{
-    const selected=reactions[myUid]===emoji;
-    return '<button class="react '+(selected?"selected":"")+
-     '" data-emoji="'+emoji+'" data-post="'+id+'">'+
-     emoji+' <span>'+counts[emoji]+'</span></button>';
-   }).join("")+
-   "</div>";
+    card.appendChild(content);
 
-  card.querySelectorAll(".react").forEach(button=>{
-   button.addEventListener("click",async()=>{
-    const postId=button.dataset.post;
-    const emoji=button.dataset.emoji;
-    const reactionRef=ref(db,
-     "confessions/"+postId+"/reactions/"+myUid
-    );
-
-    try{
-     const current=reactions[myUid];
-     if(current===emoji){
-      await remove(reactionRef);
-     }else{
-      await set(reactionRef,emoji);
-     }
-    }catch(e){
-     alert("Reaction দেওয়া যায়নি।");
-     console.error(e);
+    if(post.place){
+      const place = document.createElement("div");
+      place.className = "post-place";
+      place.textContent = "📍 "+safeText(post.place);
+      card.appendChild(place);
     }
-   });
-  });
 
-  feed.appendChild(card);
- }
+    const reactions = document.createElement("div");
+    reactions.className = "reactions";
+
+    const reactionData = post.reactions || {};
+
+    ["❤️","😢","😮"].forEach(emoji=>{
+      const users = reactionData[emoji] || {};
+      const count = Object.keys(users).length;
+      const selected = !!users[myUid];
+
+      const button = document.createElement("button");
+      button.className = "react"+(selected?" selected":"");
+      button.textContent = emoji+" "+count;
+
+      button.addEventListener("click",()=>{
+        toggleReaction(postId,emoji,selected);
+      });
+
+      reactions.appendChild(button);
+    });
+
+    card.appendChild(reactions);
+    area.appendChild(card);
+  });
 }
 
-onValue(confRef,snap=>{
- renderConfessions(snap.val());
-},error=>{
- console.error(error);
- $("confFeed").textContent="Confession লোড করা যায়নি।";
+async function toggleReaction(postId,emoji,selected){
+  if(!myUid) return;
+
+  const reactionRef = ref(
+    db,
+    "confessions/"+postId+"/reactions/"+emoji+"/"+myUid
+  );
+
+  try{
+    if(selected){
+      await remove(reactionRef);
+    }else{
+      await set(reactionRef,true);
+    }
+  }catch(error){
+    console.error(error);
+    alert("Reaction দেওয়া যায়নি।");
+  }
+}
+
+function startConfessionListener(){
+  if(confessionListener) return;
+
+  confessionListener = onValue(
+    ref(db,"confessions"),
+    snapshot=>{
+      renderConfessions(snapshot.val() || {});
+    },
+    error=>{
+      console.error(error);
+      $("confessionPosts").textContent =
+        "Confession লোড করা যাচ্ছে না। Firebase Rules পরীক্ষা করো।";
+    }
+  );
+}
+
+onAuthStateChanged(auth,async user=>{
+  if(!user){
+    try{
+      await signInAnonymously(auth);
+    }catch(error){
+      console.error(error);
+      alert("Login হচ্ছে না। Firebase Anonymous Authentication চালু করো।");
+    }
+    return;
+  }
+
+  myUid = user.uid;
+  loadPrivateChat();
+  startConfessionListener();
+
+  try{
+    chatRef = ref(db,"privateChats/"+myUid);
+    await onDisconnect(chatRef).remove();
+  }catch(error){
+    console.error("Disconnect setup failed:",error);
+  }
 });
 
-signInAnonymously(auth).catch(error=>{
- console.error(error);
- showNotice("Firebase Login সমস্যা। Config পরীক্ষা করো।");
-});
-
-onAuthStateChanged(auth,user=>{
- if(user){
-  startChat(user).catch(error=>{
-   console.error(error);
-   showNotice("চ্যাট চালু করা যায়নি। Rules পরীক্ষা করো।");
-  });
- }
-});
-
-// পেজ বন্ধ হলে নিজের চ্যাট মুছে ফেলার চেষ্টা
 window.addEventListener("pagehide",()=>{
- if(chatRef) remove(chatRef).catch(console.error);
+  if(chatRef){
+    remove(chatRef).catch(()=>{});
+  }
 });
 </script>
 </body>
