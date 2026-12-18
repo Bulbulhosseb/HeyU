@@ -4,470 +4,113 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#21142e">
-
 <meta name="google-site-verification" content="jNErCIRcU7SI0a7jVbIQiN-lZCgM4dkDwd6B9dP4Ey0">
-
 <title>HeyU – Bangla Community Chat &amp; Confession</title>
-<meta name="description" content="HeyU একটি বাংলা অনলাইন কমিউনিটি, যেখানে নতুন মানুষের সঙ্গে কথা বলা এবং মনের অনুভূতি Confession হিসেবে প্রকাশ করা যায়।">
-<meta name="keywords" content="HeyU, HeyU Bangla, Bangla Community, Bangla Chat, Online Confession, বাংলা চ্যাট, বাংলা কমিউনিটি, Confession">
+<meta name="description" content="HeyU বাংলা অনলাইন কমিউনিটি ও Confession">
 <meta name="robots" content="index, follow">
 <meta name="author" content="HeyU">
-<meta name="language" content="Bengali">
-<meta name="revisit-after" content="7 days">
-
 <link rel="canonical" href="https://bulbulhosseb.github.io/HeyU/">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="HeyU – Bangla Community Chat &amp; Confession">
-<meta property="og:description" content="HeyU একটি বাংলা অনলাইন কমিউনিটি, যেখানে নতুন মানুষের সঙ্গে কথা বলা এবং মনের অনুভূতি Confession হিসেবে প্রকাশ করা যায়।">
+<meta property="og:description" content="HeyU বাংলা কমিউনিটি ও Confession">
 <meta property="og:url" content="https://bulbulhosseb.github.io/HeyU/">
 <meta property="og:site_name" content="HeyU">
 <meta property="og:locale" content="bn_BD">
 
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="HeyU – Bangla Community Chat &amp; Confession">
-<meta name="twitter:description" content="HeyU - Bangla Community Chat &amp; Confession">
-
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-
-body{
- font-family:Arial,sans-serif;
- background:#171020;
- color:white;
- min-height:100dvh;
- font-size:14px;
-}
-
+body{font-family:Arial,sans-serif;background:#171020;color:white;min-height:100dvh;font-size:14px}
 button{cursor:pointer;font-family:inherit}
-
-.app{
- max-width:650px;
- margin:auto;
- height:100dvh;
- display:flex;
- flex-direction:column;
- background:#21172d;
- overflow:hidden;
-}
-
-header{
- padding:11px 14px;
- background:#291b38;
- display:flex;
- align-items:center;
- justify-content:space-between;
- border-bottom:1px solid #493454;
- flex-shrink:0;
-}
-
-.brand{font-size:21px;font-weight:bold;color:#f5a5dc}
+.app{max-width:650px;margin:auto;height:100dvh;display:flex;flex-direction:column;background:#21172d;overflow:hidden}
+header{padding:11px 14px;background:#291b38;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #493454;flex-shrink:0;position:relative;z-index:5}
+.brand{font-size:22px;font-weight:bold;color:#f5a5dc}
 .status{font-size:11px;color:#9be8b1;margin-top:3px}
-.header-actions{display:flex;gap:6px}
-
-.small-btn{
- border:1px solid #a65b9b;
- background:#472b50;
- color:#ffd7f4;
- padding:7px 10px;
- border-radius:18px;
- font-size:12px;
-}
-
-#chatScreen,#confessionScreen{
- display:none;
- flex:1;
- min-height:0;
- flex-direction:column;
-}
-
+.header-actions{display:flex;align-items:center;gap:7px}
+.small-btn{border:1px solid #a65b9b;background:#472b50;color:#ffd7f4;padding:8px 11px;border-radius:20px;font-size:12px}
+.menu-wrap{position:relative}
+.menu-btn{width:36px;height:36px;border:1px solid #65446d;background:#382844;color:white;border-radius:50%;font-size:21px}
+.dropdown{display:none;position:absolute;right:0;top:44px;width:210px;background:#30203d;border:1px solid #76517c;border-radius:14px;padding:7px;box-shadow:0 12px 30px #0009;z-index:10}
+.dropdown.show{display:block}
+.dropdown button{display:block;width:100%;padding:12px 10px;text-align:left;color:#f6dff0;background:transparent;border:0;border-radius:9px;font-size:13px}
+#chatScreen,#confessionScreen{display:none;flex:1;min-height:0;flex-direction:column}
 #chatScreen.active,#confessionScreen.active{display:flex}
-
-.online-bar{
- padding:8px 13px;
- background:#251a31;
- color:#cdb9d4;
- font-size:12px;
- border-bottom:1px solid #3d2b4e;
-}
-
-.messages{
- flex:1;
- overflow-y:auto;
- padding:10px;
-}
-
-.message{
- max-width:82%;
- width:fit-content;
- padding:8px 11px;
- border-radius:15px;
- background:#382844;
- margin-bottom:8px;
- overflow-wrap:anywhere;
- line-height:1.4;
- font-size:14px;
-}
-
-.message.mine{
- margin-left:auto;
- background:#874a83;
-}
-
-.message .name{
- font-size:11px;
- color:#ffd1f1;
- margin-bottom:3px;
-}
-
-.message .time{
- font-size:10px;
- color:#d3bfd7;
- margin-top:3px;
- text-align:right;
-}
-
-.input-area{
- display:flex;
- gap:7px;
- padding:9px;
- background:#291b38;
- border-top:1px solid #493454;
-}
-
-input,textarea{
- min-width:0;
- width:100%;
- background:#382844;
- color:white;
- border:1px solid #594065;
- outline:none;
- padding:10px 13px;
- border-radius:22px;
- font-size:14px;
-}
-
+.online-bar{padding:9px 13px;background:#251a31;color:#cdb9d4;font-size:12px;border-bottom:1px solid #3d2b4e}
+.messages{flex:1;overflow-y:auto;padding:10px}
+.message{max-width:82%;width:fit-content;padding:9px 12px;border-radius:15px;background:#382844;margin-bottom:8px;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
+.message.mine{margin-left:auto;background:#874a83}
+.message .name{font-size:11px;color:#ffd1f1;margin-bottom:3px}
+.message .time{font-size:10px;color:#d3bfd7;margin-top:3px;text-align:right}
+.input-area{display:flex;gap:7px;padding:9px;background:#291b38;border-top:1px solid #493454}
+input,textarea{min-width:0;width:100%;background:#382844;color:white;border:1px solid #594065;outline:none;padding:11px 13px;border-radius:12px;font-size:14px}
 input::placeholder,textarea::placeholder{color:#bba9c4}
-
-.send{
- background:#d66ab4;
- color:white;
- border:0;
- border-radius:22px;
- padding:0 17px;
- font-size:17px;
-}
-
-.bottom-actions{
- display:flex;
- gap:8px;
- padding:8px;
- background:#291b38;
-}
-
-.action{
- flex:1;
- border:1px solid #62456c;
- border-radius:18px;
- padding:8px;
- color:white;
- background:#382844;
- font-size:12px;
-}
-
+.send{background:#d66ab4;color:white;border:0;border-radius:22px;padding:0 17px;font-size:17px}
+.bottom-actions{display:flex;gap:8px;padding:8px;background:#291b38}
+.action{flex:1;border:1px solid #62456c;border-radius:18px;padding:9px;color:white;background:#382844;font-size:12px}
 .leave{background:#873d59;border-color:#a94e6d}
+.notice{font-size:10px;text-align:center;color:#bca9c8;padding:6px}
+.back{border:0;background:transparent;color:#ffd7f4;text-align:left;padding:10px 0;font-size:13px}
 
-.notice{
- font-size:10px;
- text-align:center;
- color:#bca9c8;
- padding:6px;
-}
-
-.back{
- border:0;
- background:transparent;
- color:#ffd7f4;
- text-align:left;
- padding:12px 15px;
- font-size:14px;
-}
-
-/* CONFESSION PAGE */
-
-#confessionScreen{
- background:#1d1428;
- overflow-y:auto;
-}
-
-.confession-top{
- padding:20px 17px 22px;
- background:
- radial-gradient(circle at 90% 10%,#9d4c8c66,transparent 35%),
- linear-gradient(145deg,#402448,#24172f 75%);
- border-bottom:1px solid #65406c;
- flex-shrink:0;
-}
-
-.confession-top .back{
- padding:0;
- margin-bottom:20px;
-}
-
-.confession-label{
- display:inline-block;
- color:#ffd1ef;
- background:#ffffff16;
- border:1px solid #ffffff24;
- border-radius:20px;
- padding:6px 12px;
- font-size:11px;
- margin-bottom:13px;
-}
-
-.confession-title{
- font-size:25px;
- line-height:1.4;
- color:#ffe0f3;
- margin-bottom:9px;
-}
-
-.confession-subtitle{
- color:#d9c3df;
- font-size:13px;
- line-height:1.8;
-}
-
-.confession-content{
- padding:17px;
- flex-shrink:0;
-}
-
-.heart-card{
- background:linear-gradient(135deg,#4b2b51,#382542);
- border:1px solid #765079;
- border-radius:17px;
- padding:15px;
- margin-bottom:18px;
- text-align:center;
-}
-
-.heart-icon{font-size:25px;margin-bottom:8px}
-.heart-card h3{color:#ffd8f0;font-size:15px;margin-bottom:7px}
-.heart-card p{color:#d9c5df;font-size:12px;line-height:1.8}
-
-.field-label{
- display:block;
- color:#f4c7e8;
- font-size:13px;
- font-weight:bold;
- margin:15px 0 8px;
-}
-
-.confession-textarea{
- min-height:155px;
- border-radius:15px;
- padding:14px;
- resize:vertical;
- line-height:1.8;
- font-size:14px;
- background:#30213b;
- border:1px solid #62456c;
-}
-
-.confession-textarea:focus,
-.confession-input:focus{
- border-color:#d66ab4;
- box-shadow:0 0 0 2px #d66ab422;
-}
-
-.confession-input{
- border-radius:12px;
- background:#30213b;
-}
-
-.char-count{
- color:#a995b2;
- text-align:right;
- font-size:10px;
- margin-top:6px;
-}
-
-.post-btn{
- width:100%;
- border:0;
- border-radius:13px;
- padding:14px;
- margin-top:16px;
- background:linear-gradient(110deg,#c653a0,#e77bbd);
- color:white;
- font-size:14px;
- font-weight:bold;
- box-shadow:0 5px 18px #d66ab433;
-}
-
+/* CONFESSION */
+#confessionScreen{background:#1c1427;overflow:hidden}
+.confession-header{padding:12px 16px;background:linear-gradient(135deg,#46254d,#281832);border-bottom:1px solid #62416b;flex-shrink:0}
+.confession-heading{font-size:22px;color:#ffe0f3;margin:7px 0 5px}
+.confession-description{color:#d5bfdc;font-size:12px;line-height:1.7}
+.confession-tabs{display:flex;gap:9px;padding:12px 14px;background:#21172d;border-bottom:1px solid #493454;flex-shrink:0}
+.confession-tab{flex:1;padding:11px;border:1px solid #68466f;border-radius:12px;background:#30203c;color:#e9cde5;font-weight:bold;font-size:13px}
+.confession-tab.active{background:linear-gradient(110deg,#bd4f9d,#e77bbd);border-color:#e77bbd;color:white;box-shadow:0 4px 14px #d66ab433}
+.confession-panel{display:none;flex:1;min-height:0;overflow-y:auto}
+.confession-panel.active{display:block}
+.confession-content{padding:14px}
+.form-card{background:#30203c;border:1px solid #604268;border-radius:18px;padding:15px;box-shadow:0 8px 24px #09050f35}
+.form-title{font-size:16px;color:#ffd9f0;margin-bottom:5px}
+.form-subtitle{font-size:11px;color:#bda9c9;margin-bottom:14px}
+.field-label{display:block;color:#f3c8e7;font-size:12px;font-weight:bold;margin:14px 0 7px}
+.field-select{width:100%;background:#24182e;color:white;border:1px solid #604268;padding:12px;border-radius:11px;font-size:13px;outline:none}
+.confession-textarea{min-height:125px;border-radius:12px;padding:13px;resize:vertical;line-height:1.8;font-size:14px;background:#24182e;border:1px solid #604268}
+.confession-input{border-radius:11px;background:#24182e}
+.confession-textarea:focus,.confession-input:focus,.field-select:focus{border-color:#e17abd;box-shadow:0 0 0 2px #d66ab422}
+.char-count{color:#a995b2;text-align:right;font-size:10px;margin-top:5px}
+.anonymous-row{display:flex;align-items:center;gap:9px;margin-top:15px;color:#e8cde6;font-size:12px}
+.anonymous-row input{width:17px;height:17px;accent-color:#d66ab4}
+.post-btn{width:100%;border:0;border-radius:12px;padding:14px;margin-top:16px;background:linear-gradient(110deg,#bd4f9d,#e77bbd);color:white;font-size:14px;font-weight:bold;box-shadow:0 5px 18px #d66ab433}
 .post-btn:disabled{opacity:.6}
-
-.confession-footer{
- color:#ad9ab7;
- text-align:center;
- font-size:11px;
- line-height:1.8;
- padding:15px 5px 22px;
-}
-
-/* FIXED CONFESSION FEED */
-
-.posts{
- display:block;
- width:100%;
- min-height:180px;
- flex:0 0 auto;
- overflow:visible;
- padding:10px;
- background:#1d1428;
-}
-
-.post{
- display:block;
- width:100%;
- background:#382844;
- border:1px solid #50365c;
- padding:12px;
- border-radius:14px;
- margin-bottom:10px;
-}
-
-.post-text{
- line-height:1.7;
- overflow-wrap:anywhere;
- white-space:pre-wrap;
- font-size:14px;
-}
-
-.post-place{
- font-size:11px;
- color:#d5b6d7;
- margin-top:7px;
-}
-
-.reactions{
- display:flex;
- gap:7px;
- flex-wrap:wrap;
- margin-top:10px;
-}
-
-.react{
- background:#50365c;
- color:white;
- border:1px solid #70517b;
- border-radius:20px;
- padding:6px 10px;
- font-size:12px;
-}
-
+.feed-top{padding:15px 15px 5px;display:flex;justify-content:space-between;align-items:center}
+.posts-heading{color:#f7d8ed;font-size:16px}
+.feed-subtitle{color:#a995b2;font-size:11px;padding:0 15px 8px}
+.posts{display:block;width:100%;padding:8px 13px 15px}
+.post{width:100%;background:linear-gradient(145deg,#382643,#2b1d36);border:1px solid #574061;padding:14px;border-radius:15px;margin-bottom:11px;overflow:hidden}
+.post-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.post-category{color:#f6c6e8;background:#69416c;border-radius:20px;padding:5px 10px;font-size:10px}
+.post-date{color:#ad9ab7;font-size:10px}
+.post-recipient{font-size:11px;color:#e7b8dc;margin-bottom:8px}
+.post-text{line-height:1.8;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14px;color:#f8edf8}
+.post-place{font-size:11px;color:#d5b6d7;margin-top:8px}
+.reactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;padding-top:10px;border-top:1px solid #50365c}
+.react{background:#50365c;color:white;border:1px solid #70517b;border-radius:20px;padding:7px 11px;font-size:12px}
 .react.selected{background:#a44e91}
-
-.empty{
- text-align:center;
- color:#bca9c8;
- padding:25px 10px;
- font-size:13px;
- line-height:1.8;
-}
+.empty{text-align:center;color:#bca9c8;padding:25px 10px;font-size:13px;line-height:1.8}
+.confession-footer{color:#ad9ab7;text-align:center;font-size:10px;line-height:1.8;padding:12px 10px 20px}
 
 /* MODALS */
-
-.modal{
- position:fixed;
- inset:0;
- background:#100a18dc;
- display:none;
- align-items:center;
- justify-content:center;
- padding:20px;
- z-index:20;
- backdrop-filter:blur(7px);
-}
-
+.modal{position:fixed;inset:0;background:#100a18dc;display:none;align-items:center;justify-content:center;padding:18px;z-index:30;backdrop-filter:blur(7px)}
 .modal.show{display:flex}
-
-.modal-box{
- width:100%;
- max-width:370px;
- background:linear-gradient(150deg,#392345,#24172f);
- padding:22px;
- border:1px solid #79517e;
- border-radius:22px;
- box-shadow:0 15px 50px #0008;
-}
-
-.welcome-heart{
- font-size:34px;
- text-align:center;
- margin-bottom:10px;
-}
-
-.modal-box h3{
- text-align:center;
- color:#ffd8f0;
- margin-bottom:10px;
- font-size:21px;
-}
-
-.modal-box p{
- font-size:13px;
- margin-bottom:16px;
- color:#d9c5df;
- line-height:1.8;
- text-align:center;
-}
-
-.welcome-quote{
- background:#ffffff0c;
- border:1px solid #ffffff18;
- border-radius:14px;
- padding:13px;
- margin:15px 0;
- color:#f5cce7;
- text-align:center;
- font-size:13px;
- line-height:1.9;
-}
-
-.modal-primary{
- padding:12px;
- border:0;
- border-radius:22px;
- background:linear-gradient(110deg,#c653a0,#e77bbd);
- color:white;
- width:100%;
- font-weight:bold;
- margin-bottom:9px;
-}
-
-.modal-secondary{
- padding:11px;
- border:1px solid #855b8b;
- border-radius:22px;
- background:#ffffff0a;
- color:#f5d8ef;
- width:100%;
-}
-
+.modal-box{width:100%;max-width:370px;background:linear-gradient(150deg,#392345,#24172f);padding:21px;border:1px solid #79517e;border-radius:20px;box-shadow:0 15px 50px #0008;max-height:85dvh;overflow-y:auto}
+.modal-box h3{text-align:center;color:#ffd8f0;margin-bottom:10px;font-size:19px}
+.modal-box p{font-size:12px;margin-bottom:15px;color:#d9c5df;line-height:1.8;text-align:center}
+.modal-primary{padding:12px;border:0;border-radius:22px;background:linear-gradient(110deg,#c653a0,#e77bbd);color:white;width:100%;font-weight:bold;margin-bottom:9px}
+.modal-secondary{padding:11px;border:1px solid #855b8b;border-radius:22px;background:#ffffff0a;color:#f5d8ef;width:100%}
 .modal-box input{margin-bottom:10px}
-
-@media(max-width:380px){
- .confession-title{font-size:22px}
- .confession-content{padding:13px}
-}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-card{background:#382844;border:1px solid #65466e;border-radius:14px;padding:15px 10px;text-align:center}
+.stat-number{font-size:25px;font-weight:bold;color:#f3a7dc;margin:8px 0}
+.stat-label{font-size:11px;color:#d8c1df}
+.stats-note{font-size:10px;color:#aa96b5;text-align:center;margin-top:12px}
+@media(max-width:380px){.confession-heading{font-size:20px}.confession-content{padding:11px}.form-card{padding:12px}}
 </style>
 </head>
 
 <body>
 <div class="app">
-
 <header>
  <div>
   <div class="brand">HeyU</div>
@@ -475,103 +118,94 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
  </div>
  <div class="header-actions">
   <button class="small-btn" id="confessionOpen">♡ Confession</button>
+  <div class="menu-wrap">
+   <button class="menu-btn" id="menuButton" aria-label="Menu">⋮</button>
+   <div class="dropdown" id="dropdown">
+    <button id="totalVisitorsButton">👥 মোট ভিজিটর</button>
+    <button id="todayVisitorsButton">📅 আজকের ভিজিটর</button>
+    <button id="monthVisitorsButton">📊 এই মাসের ভিজিটর</button>
+   </div>
+  </div>
  </div>
 </header>
 
 <section id="chatScreen" class="active">
- <div class="online-bar">
-  🟢 Online: <b id="onlineCount">0</b> জন
-  <span id="connectionStatus"></span>
- </div>
-
- <div class="messages" id="messages">
-  <div class="empty">HeyU-তে স্বাগতম!</div>
- </div>
-
+ <div class="online-bar">🟢 Online: <b id="onlineCount">0</b> জন <span id="connectionStatus"></span></div>
+ <div class="messages" id="messages"><div class="empty">HeyU-তে স্বাগতম!</div></div>
  <div class="input-area">
   <input id="messageInput" maxlength="500" placeholder="মেসেজ লিখো..." autocomplete="off">
   <button class="send" id="sendButton">➤</button>
  </div>
-
  <div class="bottom-actions">
   <button class="action" id="blockButton">🚫 Block</button>
   <button class="action leave" id="leaveButton">↩ Leave</button>
  </div>
-
- <div class="notice">
-  বাড়ির ঠিকানা ফাঁস করলে কিন্তু আমরা দাওয়াত খেতে চলে যাব।
- </div>
+ <div class="notice">বাড়ির ঠিকানা ফাঁস করলে কিন্তু আমরা দাওয়াত খেতে চলে যাব।</div>
 </section>
 
 <section id="confessionScreen">
-
- <div class="confession-top">
+ <div class="confession-header">
   <button class="back" id="backButton">← ফিরে যাও</button>
-  <div class="confession-label">💌 YOUR HEART, YOUR STORY</div>
-  <h1 class="confession-title">
-   কিছু কথা বলা হয় না,<br>
-   শুধু মনের ভেতর থেকে যায়...
-  </h1>
-  <p class="confession-subtitle">
-   হারিয়ে যাওয়া মানুষ, না পাওয়া ভালোবাসা কিংবা একতরফা প্রেমের গল্প—
-   তোমার অনুভূতিগুলো এখানে লিখে রাখতে পারো।
-  </p>
+  <h1 class="confession-heading">💌 Confession</h1>
+  <p class="confession-description">মনের না বলা কথাগুলো লিখে ফেলো। তোমার অনুভূতির গল্প শেয়ার করো।</p>
  </div>
 
- <div class="confession-content">
+ <div class="confession-tabs">
+  <button class="confession-tab" id="postTab">✍️ Post</button>
+  <button class="confession-tab active" id="feedTab">💗 Feed</button>
+ </div>
 
-  <div class="heart-card">
-   <div class="heart-icon">🕊️💗</div>
-   <h3>তোমার মনের কথাটা লিখে ফেলো</h3>
-   <p>
-    হয়তো কেউ তোমার গল্পের সঙ্গে নিজের গল্প খুঁজে পাবে।
-    এখানে তোমার অনুভূতি শেয়ার করতে পারো।
-   </p>
-  </div>
+ <div class="confession-panel" id="postPanel">
+  <div class="confession-content">
+   <div class="form-card">
+    <h2 class="form-title">তোমার মনের কথা লিখো 💗</h2>
+    <p class="form-subtitle">তোমার গল্প হয়তো কারো মনে জায়গা করে নেবে।</p>
 
-  <label class="field-label" for="confessionText">💭 তোমার Confession</label>
+    <label class="field-label" for="confessionType">Confession-এর ধরন</label>
+    <select class="field-select" id="confessionType">
+     <option value="সাধারণ Confession">😊 সাধারণ Confession</option>
+     <option value="ভালোবাসার">❤️ ভালোবাসার</option>
+     <option value="হারানো ভালোবাসা">💔 হারানো ভালোবাসা</option>
+     <option value="একতরফা অনুভূতি">🥺 একতরফা অনুভূতি</option>
+     <option value="কাউকে উদ্দেশ্য করে">💌 কাউকে উদ্দেশ্য করে</option>
+     <option value="গোপন মনের কথা">🤫 গোপন মনের কথা</option>
+    </select>
 
-  <textarea class="confession-textarea" id="confessionText" maxlength="1000"
-   placeholder="যাকে কখনো বলতে পারোনি, তাকে নিয়ে তোমার মনের কথাগুলো এখানে লিখে ফেলো..."></textarea>
+    <label class="field-label" for="confessionRecipient">কার জন্য লিখছো? (ঐচ্ছিক)</label>
+    <input class="confession-input" id="confessionRecipient" maxlength="40" placeholder="নাম বা ডাকনাম লিখো">
 
-  <div class="char-count">
-   <span id="charCount">0</span>/1000
-  </div>
+    <label class="field-label" for="confessionText">তোমার Confession</label>
+    <textarea class="confession-textarea" id="confessionText" maxlength="1000" placeholder="তোমার মনের কথাগুলো এখানে লিখে ফেলো..."></textarea>
+    <div class="char-count"><span id="charCount">0</span>/1000</div>
 
-  <label class="field-label" for="confessionPlace">
-   📍 জায়গার নাম <span style="color:#aa96b5;font-weight:normal">(ঐচ্ছিক)</span>
-  </label>
+    <label class="field-label" for="confessionPlace">📍 জায়গার নাম (ঐচ্ছিক)</label>
+    <input class="confession-input" id="confessionPlace" maxlength="60" placeholder="শহর বা সাধারণ কোনো জায়গা">
 
-  <input class="confession-input" id="confessionPlace" maxlength="60"
-   placeholder="যেমন: শহর বা সাধারণ কোনো জায়গা...">
-
-  <button class="post-btn" id="postButton">💌 Confession পোস্ট করো</button>
-
-  <div class="confession-footer">
-   তোমার মনের কথা শুনতে আমরা রাজি, কিন্তু অন্যের আসল পরিচয় ফাঁস করে 'ফাঁসওয়ালা' হওয়ার দরকার নাই।
+    <label class="anonymous-row">
+     <input type="checkbox" id="anonymousCheck" checked>
+     Anonymous হিসেবে পোস্ট করব
+    </label>
+    <button class="post-btn" id="postButton">💌 Confession পোস্ট করো</button>
+   </div>
   </div>
  </div>
 
- <div class="posts" id="posts">
-  <div class="empty">Confession লোড হচ্ছে...</div>
+ <div class="confession-panel active" id="feedPanel">
+  <div class="feed-top">
+   <h2 class="posts-heading">💗 Community Feed</h2>
+  </div>
+  <p class="feed-subtitle">সবার সাম্প্রতিক Confession এখানে দেখতে পারবে।</p>
+  <div class="posts" id="posts"><div class="empty">Confession লোড হচ্ছে...</div></div>
+  <div class="confession-footer">তোমার মনের কথা শুনতে আমরা রাজি, কিন্তু অন্যের আসল পরিচয় ফাঁস করে 'ফাঁসওয়ালা' হওয়ার দরকার নাই।</div>
  </div>
 </section>
-
 </div>
 
 <div class="modal" id="welcomeModal">
  <div class="modal-box">
-  <div class="welcome-heart">💌</div>
+  <div style="font-size:34px;text-align:center;margin-bottom:10px">💌</div>
   <h3>কিছু কথা জমে আছে?</h3>
-  <p>
-   হারিয়ে যাওয়া মানুষ, না পাওয়া ভালোবাসা,
-   কিংবা একতরফা প্রেমের কোনো গল্প কি আজও
-   মনের মধ্যে রয়ে গেছে?
-  </p>
-  <div class="welcome-quote">
-   "যে কথাগুলো কাউকে বলা হয়নি,<br>
-   সেগুলোই হয়তো তোমার সবচেয়ে সুন্দর Confession।" ❤️
-  </div>
+  <p>হারিয়ে যাওয়া মানুষ, না পাওয়া ভালোবাসা, কিংবা একতরফা প্রেমের কোনো গল্প কি আজও মনের মধ্যে রয়ে গেছে?</p>
   <button class="modal-primary" id="welcomeConfession">💗 Confession লিখব</button>
   <button class="modal-secondary" id="welcomeChat">Chat-এ যাব →</button>
  </div>
@@ -586,18 +220,23 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
  </div>
 </div>
 
+<div class="modal" id="statsModal">
+ <div class="modal-box">
+  <h3>📊 HeyU Statistics</h3>
+  <div class="stats-grid">
+   <div class="stat-card"><div>👥</div><div class="stat-number" id="totalVisitors">—</div><div class="stat-label">মোট ভিজিটর</div></div>
+   <div class="stat-card"><div>📅</div><div class="stat-number" id="todayVisitors">—</div><div class="stat-label">আজকের ভিজিটর</div></div>
+   <div class="stat-card" style="grid-column:1/-1"><div>📈</div><div class="stat-number" id="monthVisitors">—</div><div class="stat-label">এই মাসের ভিজিটর</div></div>
+  </div>
+  <div class="stats-note">একই Firebase অ্যাকাউন্টের বারবার রিফ্রেশ নতুন ভিজিটর হিসেবে গণনা হবে না।</div>
+  <button class="modal-secondary" id="closeStats" style="margin-top:16px">বন্ধ করো</button>
+ </div>
+</div>
+
 <script type="module">
-
-import {initializeApp}
- from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
-import {
- getAuth,signInAnonymously,onAuthStateChanged
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
-import {
- getDatabase,ref,push,set,remove,onValue,onDisconnect
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getDatabase,ref,push,set,remove,onValue,onDisconnect} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35aP4",
@@ -613,430 +252,324 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
-
 const $=id=>document.getElementById(id);
 
-let uid=null;
-let nickname="";
-let sessionId=null;
-let sessionRef=null;
-let joined=false;
-let joinedAt=0;
-
-let messageUnsub=null;
-let onlineUnsub=null;
-let confessionUnsub=null;
-
+let uid=null,nickname="",sessionId=null,sessionRef=null;
+let joined=false,joinedAt=0;
+let messageUnsub=null,onlineUnsub=null,confessionUnsub=null;
 let blocked={};
 
 const NAME_KEY="heyu_nickname";
 const BLOCK_KEY="heyu_blocked";
+try{blocked=JSON.parse(localStorage.getItem(BLOCK_KEY)||"{}")}catch{blocked={}}
 
-try{
- blocked=JSON.parse(localStorage.getItem(BLOCK_KEY)||"{}");
-}catch{
- blocked={};
-}
-
+/* SCREEN & CONFESSION TABS */
 function showScreen(name){
  $("chatScreen").classList.toggle("active",name==="chat");
  $("confessionScreen").classList.toggle("active",name==="confession");
 }
+function switchConfessionTab(tab){
+ const isPost=tab==="post";
+ $("postPanel").classList.toggle("active",isPost);
+ $("feedPanel").classList.toggle("active",!isPost);
+ $("postTab").classList.toggle("active",isPost);
+ $("feedTab").classList.toggle("active",!isPost);
+}
+$("postTab").onclick=()=>switchConfessionTab("post");
+$("feedTab").onclick=()=>switchConfessionTab("feed");
 
+function openConfession(){
+ $("dropdown").classList.remove("show");
+ showScreen("confession");
+ switchConfessionTab("feed");
+}
 function openNickname(){
- const saved=localStorage.getItem(NAME_KEY)||"";
- $("nickname").value=saved;
+ $("nickname").value=localStorage.getItem(NAME_KEY)||"";
  $("nicknameModal").classList.add("show");
 }
-
 async function enterChat(){
  $("welcomeModal").classList.remove("show");
  showScreen("chat");
-
  if(joined)return;
-
  const saved=localStorage.getItem(NAME_KEY);
-
- if(saved && saved.trim()){
+ if(saved&&saved.trim()){
   nickname=saved.trim();
   $("nickname").value=nickname;
   await joinCommunity();
- }else{
-  openNickname();
- }
+ }else openNickname();
 }
-
 $("welcomeConfession").onclick=()=>{
  $("welcomeModal").classList.remove("show");
- showScreen("confession");
+ openConfession();
 };
-
 $("welcomeChat").onclick=enterChat;
-
-$("confessionOpen").onclick=()=>{
- showScreen("confession");
-};
-
+$("confessionOpen").onclick=openConfession;
 $("backButton").onclick=()=>{
  showScreen("chat");
  if(!joined)enterChat();
 };
-
-$("confessionText").addEventListener("input",()=>{
- $("charCount").textContent=$("confessionText").value.length;
+$("menuButton").onclick=()=>$("dropdown").classList.toggle("show");
+document.addEventListener("click",e=>{
+ if(!e.target.closest(".menu-wrap"))$("dropdown").classList.remove("show");
 });
 
-function addMessage(id,m){
- if(!m || blocked[m.uid])return;
-
- const area=$("messages");
- area.querySelector(".empty")?.remove();
-
- const box=document.createElement("div");
- box.className="message"+(m.uid===uid?" mine":"");
-
- const name=document.createElement("div");
- name.className="name";
- name.textContent=m.nickname||"Anonymous";
-
- const text=document.createElement("div");
- text.textContent=m.text||"";
-
- const time=document.createElement("div");
- time.className="time";
- time.textContent=m.createdAt
-  ?new Date(m.createdAt).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"})
-  :"";
-
- box.append(name,text,time);
-
- if(m.uid!==uid){
-  const tools=document.createElement("div");
-  tools.style.marginTop="7px";
-
-  const b=document.createElement("button");
-  b.textContent="🚫 Block";
-  b.className="small-btn";
-  b.onclick=()=>blockUser(m.uid,m.nickname);
-
-  const report=document.createElement("button");
-  report.textContent="Report";
-  report.className="small-btn";
-  report.style.marginLeft="5px";
-  report.onclick=()=>reportUser(m.uid,id);
-
-  tools.append(b,report);
-  box.append(tools);
- }
-
- area.append(box);
- area.scrollTop=area.scrollHeight;
+/* VISITOR STATISTICS */
+function localDateKeys(){
+ const d=new Date();
+ const yyyy=d.getFullYear();
+ const mm=String(d.getMonth()+1).padStart(2,"0");
+ const dd=String(d.getDate()).padStart(2,"0");
+ return {day:`${yyyy}-${mm}-${dd}`,month:`${yyyy}-${mm}`};
 }
-
-function listenMessages(){
- if(messageUnsub)messageUnsub();
-
- messageUnsub=onValue(ref(db,"communityMessages"),snap=>{
-  const area=$("messages");
-  area.innerHTML="";
-
-  if(!snap.exists()){
-   area.innerHTML='<div class="empty">এখনো কোনো মেসেজ নেই। তুমিই শুরু করো!</div>';
-   return;
-  }
-
-  const entries=Object.entries(snap.val())
-   .filter(([id,m])=>m && Number(m.createdAt)>=joinedAt)
-   .sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
-
-  if(!entries.length){
-   area.innerHTML='<div class="empty">নতুন চ্যাট শুরু হয়েছে। প্রথম মেসেজটি তুমিই পাঠাও!</div>';
-   return;
-  }
-
-  entries.forEach(([id,m])=>addMessage(id,m));
-
- },e=>{
-  console.error("Chat read error:",e);
-  $("connectionStatus").textContent=" • Connection error";
+async function readOnce(path){
+ const r=ref(db,path);
+ return await new Promise((resolve,reject)=>{
+  onValue(r,resolve,reject,{onlyOnce:true});
  });
 }
+async function registerVisitor(){
+ if(!uid)return;
+ const keys=localDateKeys();
+ try{
+  const paths=[
+   `visitorStats/total/${uid}`,
+   `visitorStats/daily/${keys.day}/${uid}`,
+   `visitorStats/monthly/${keys.month}/${uid}`
+  ];
+  for(const path of paths){
+   const snap=await readOnce(path);
+   if(!snap.exists())await set(ref(db,path),true);
+  }
+ }catch(e){console.error("Visitor stats error:",e)}
+}
+function countChildren(value){return value?Object.keys(value).length:0}
+async function showStats(){
+ $("dropdown").classList.remove("show");
+ $("statsModal").classList.add("show");
+ $("totalVisitors").textContent="…";
+ $("todayVisitors").textContent="…";
+ $("monthVisitors").textContent="…";
+ const keys=localDateKeys();
+ try{
+  const [total,today,month]=await Promise.all([
+   readOnce("visitorStats/total"),
+   readOnce(`visitorStats/daily/${keys.day}`),
+   readOnce(`visitorStats/monthly/${keys.month}`)
+  ]);
+  $("totalVisitors").textContent=countChildren(total.val()).toLocaleString("en-US");
+  $("todayVisitors").textContent=countChildren(today.val()).toLocaleString("en-US");
+  $("monthVisitors").textContent=countChildren(month.val()).toLocaleString("en-US");
+ }catch(e){
+  console.error("Statistics read error:",e);
+  $("totalVisitors").textContent="—";
+  $("todayVisitors").textContent="—";
+  $("monthVisitors").textContent="—";
+ }
+}
+$("totalVisitorsButton").onclick=showStats;
+$("todayVisitorsButton").onclick=showStats;
+$("monthVisitorsButton").onclick=showStats;
+$("closeStats").onclick=()=>$("statsModal").classList.remove("show");
 
+/* CHAT */
+function addMessage(id,m){
+ if(!m||blocked[m.uid])return;
+ const area=$("messages");
+ area.querySelector(".empty")?.remove();
+ const box=document.createElement("div");
+ box.className="message"+(m.uid===uid?" mine":"");
+ const name=document.createElement("div");
+ name.className="name";name.textContent=m.nickname||"Anonymous";
+ const text=document.createElement("div");text.textContent=m.text||"";
+ const time=document.createElement("div");
+ time.className="time";
+ time.textContent=m.createdAt?new Date(m.createdAt).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";
+ box.append(name,text,time);
+ if(m.uid!==uid){
+  const tools=document.createElement("div");tools.style.marginTop="7px";
+  const b=document.createElement("button");b.textContent="🚫 Block";b.className="small-btn";
+  b.onclick=()=>blockUser(m.uid,m.nickname);
+  const report=document.createElement("button");report.textContent="Report";report.className="small-btn";report.style.marginLeft="5px";
+  report.onclick=()=>reportUser(m.uid,id);
+  tools.append(b,report);box.append(tools);
+ }
+ area.append(box);area.scrollTop=area.scrollHeight;
+}
+function listenMessages(){
+ if(messageUnsub)messageUnsub();
+ messageUnsub=onValue(ref(db,"communityMessages"),snap=>{
+  const area=$("messages");area.innerHTML="";
+  if(!snap.exists()){area.innerHTML='<div class="empty">এখনো কোনো মেসেজ নেই। তুমিই শুরু করো!</div>';return}
+  const entries=Object.entries(snap.val()).filter(([id,m])=>m&&Number(m.createdAt)>=joinedAt).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0));
+  if(!entries.length){area.innerHTML='<div class="empty">নতুন চ্যাট শুরু হয়েছে। প্রথম মেসেজটি তুমিই পাঠাও!</div>';return}
+  entries.forEach(([id,m])=>addMessage(id,m));
+ },e=>{$("connectionStatus").textContent=" • Connection error";console.error(e)});
+}
 async function sendMessage(){
  const text=$("messageInput").value.trim();
  if(!text||!joined||!uid)return;
  if(text.length>500)return;
-
  $("messageInput").value="";
-
- try{
-  await set(push(ref(db,"communityMessages")),{
-   uid,nickname,text,createdAt:Date.now()
-  });
- }catch(e){
-  console.error(e);
-  alert("মেসেজ পাঠানো যায়নি। আবার চেষ্টা করো।");
- }
+ try{await set(push(ref(db,"communityMessages")),{uid,nickname,text,createdAt:Date.now()})}
+ catch(e){console.error(e);alert("মেসেজ পাঠানো যায়নি। আবার চেষ্টা করো।")}
 }
-
 $("sendButton").onclick=sendMessage;
-
-$("messageInput").onkeydown=e=>{
- if(e.key==="Enter"){
-  e.preventDefault();
-  sendMessage();
- }
-};
-
+$("messageInput").onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();sendMessage()}};
 function listenOnline(){
  if(onlineUnsub)onlineUnsub();
-
- onlineUnsub=onValue(ref(db,"presence"),snap=>{
-  const data=snap.val()||{};
-  $("onlineCount").textContent=Object.keys(data).length;
- },e=>console.error(e));
+ onlineUnsub=onValue(ref(db,"presence"),snap=>{$("onlineCount").textContent=countChildren(snap.val())},e=>console.error(e));
 }
-
 async function joinCommunity(){
  const enteredName=$("nickname").value.trim();
  if(enteredName)nickname=enteredName;
-
  if(!nickname)return alert("Nickname লিখো।");
  if(!uid)return;
-
  if(nickname.length>20)return alert("Nickname ২০ অক্ষরের মধ্যে রাখো।");
-
  localStorage.setItem(NAME_KEY,nickname);
  $("joinButton").disabled=true;
-
  try{
   sessionId=push(ref(db,"presence")).key;
   sessionRef=ref(db,"presence/"+sessionId);
   joinedAt=Date.now();
-
   await onDisconnect(sessionRef).remove();
-
   await set(sessionRef,{uid,nickname,joinedAt});
-
   joined=true;
   $("nicknameModal").classList.remove("show");
   $("connectionStatus").textContent=" • Connected";
-
-  listenMessages();
-  listenOnline();
-
+  listenMessages();listenOnline();
  }catch(e){
-  console.error(e);
-  $("connectionStatus").textContent=" • Connection error";
+  console.error(e);$("connectionStatus").textContent=" • Connection error";
   alert("Join করা যায়নি। Firebase Rules পরীক্ষা করো।");
- }finally{
-  $("joinButton").disabled=false;
- }
+ }finally{$("joinButton").disabled=false}
 }
-
 $("joinButton").onclick=joinCommunity;
-
 function blockUser(target,name){
  if(!target||target===uid)return;
-
- blocked[target]=true;
- localStorage.setItem(BLOCK_KEY,JSON.stringify(blocked));
-
+ blocked[target]=true;localStorage.setItem(BLOCK_KEY,JSON.stringify(blocked));
  alert((name||"এই ব্যবহারকারী")+" ব্লক করা হয়েছে।");
-
- if(messageUnsub){
-  messageUnsub();
-  messageUnsub=null;
- }
+ if(messageUnsub){messageUnsub();messageUnsub=null}
  listenMessages();
 }
-
 $("blockButton").onclick=()=>{
  const target=prompt("যার UID ব্লক করতে চাও, তার UID লিখো।");
  if(target)blockUser(target,"ব্যবহারকারী");
 };
-
 async function leaveCommunity(){
- if(sessionRef){
-  try{await remove(sessionRef);}
-  catch(e){console.error(e);}
- }
-
- joined=false;
- sessionRef=null;
-
- if(messageUnsub){messageUnsub();messageUnsub=null;}
- if(onlineUnsub){onlineUnsub();onlineUnsub=null;}
-
+ if(sessionRef){try{await remove(sessionRef)}catch(e){console.error(e)}}
+ joined=false;sessionRef=null;
+ if(messageUnsub){messageUnsub();messageUnsub=null}
+ if(onlineUnsub){onlineUnsub();onlineUnsub=null}
  $("messages").innerHTML='<div class="empty">তুমি কমিউনিটি থেকে বের হয়েছো।</div>';
  $("connectionStatus").textContent=" • Left";
-
  openNickname();
 }
-
 $("leaveButton").onclick=leaveCommunity;
-
 async function reportUser(target,messageId){
  if(!confirm("এই মেসেজটি Report করতে চাও?"))return;
-
  try{
-  await set(push(ref(db,"reports")),{
-   reporterUid:uid,
-   reportedUid:target,
-   messageId,
-   createdAt:Date.now()
-  });
+  await set(push(ref(db,"reports")),{reporterUid:uid,reportedUid:target,messageId,createdAt:Date.now()});
   alert("Report জমা হয়েছে।");
- }catch(e){
-  console.error(e);
-  alert("Report জমা দেওয়া যায়নি।");
- }
+ }catch(e){console.error(e);alert("Report জমা দেওয়া যায়নি।")}
 }
 
-/* POST CONFESSION */
-
+/* CONFESSION POST */
+$("confessionText").addEventListener("input",()=>{
+ $("charCount").textContent=$("confessionText").value.length;
+});
 async function postConfession(){
  const text=$("confessionText").value.trim();
  const place=$("confessionPlace").value.trim();
-
+ const category=$("confessionType").value;
+ const recipient=$("confessionRecipient").value.trim();
+ const anonymous=$("anonymousCheck").checked;
  if(!uid)return alert("একটু অপেক্ষা করো, সংযোগ হচ্ছে।");
  if(!text)return alert("তোমার Confession লিখো।");
  if(text.length>1000)return;
-
+ if(recipient.length>40)return;
  $("postButton").disabled=true;
-
  try{
-  await set(push(ref(db,"confessions")),{
-   uid,
-   text,
-   place,
-   createdAt:Date.now()
-  });
-
+  await set(push(ref(db,"confessions")),{uid,text,place,category,recipient,anonymous,createdAt:Date.now()});
   $("confessionText").value="";
   $("confessionPlace").value="";
+  $("confessionRecipient").value="";
+  $("confessionType").value="সাধারণ Confession";
+  $("anonymousCheck").checked=true;
   $("charCount").textContent="0";
-
   alert("তোমার Confession পোস্ট হয়েছে! ❤️");
-
+  switchConfessionTab("feed");
  }catch(e){
   console.error("Confession post error:",e);
-  alert("পোস্ট হয়নি। Firebase Rules পরীক্ষা করো।");
- }finally{
-  $("postButton").disabled=false;
- }
+  alert("পোস্ট হয়নি। Firebase Rules আপডেট করতে হবে।");
+ }finally{$("postButton").disabled=false}
 }
-
 $("postButton").onclick=postConfession;
 
-/* RENDER CONFESSION POSTS */
-
+/* FEED */
 function renderPosts(data){
- const area=$("posts");
- area.innerHTML="";
-
+ const area=$("posts");area.innerHTML="";
  const entries=Object.entries(data||{})
-  .filter(([id,p])=>p && typeof p==="object" && typeof p.text==="string")
+  .filter(([id,p])=>p&&typeof p==="object"&&typeof p.text==="string")
   .sort((a,b)=>(Number(b[1].createdAt)||0)-(Number(a[1].createdAt)||0));
-
  if(!entries.length){
   area.innerHTML='<div class="empty">এখনো কোনো Confession নেই। প্রথম গল্পটি তোমার হতে পারে। 💗</div>';
   return;
  }
-
  entries.forEach(([id,p])=>{
-  const card=document.createElement("div");
-  card.className="post";
-
-  const text=document.createElement("div");
-  text.className="post-text";
-  text.textContent=p.text;
-
-  card.append(text);
-
-  if(p.place){
-   const place=document.createElement("div");
-   place.className="post-place";
-   place.textContent="📍 "+p.place;
-   card.append(place);
+  const card=document.createElement("article");card.className="post";
+  const top=document.createElement("div");top.className="post-top";
+  const category=document.createElement("span");category.className="post-category";category.textContent=p.category||"Confession";
+  const date=document.createElement("span");date.className="post-date";
+  date.textContent=p.createdAt?new Date(p.createdAt).toLocaleDateString("bn-BD"):"";
+  top.append(category,date);card.append(top);
+  if(p.recipient){
+   const to=document.createElement("div");to.className="post-recipient";
+   to.textContent="💌 যার জন্য: "+p.recipient;card.append(to);
   }
-
-  const reactions=document.createElement("div");
-  reactions.className="reactions";
-
+  const text=document.createElement("div");text.className="post-text";text.textContent=p.text;card.append(text);
+  if(p.place){
+   const place=document.createElement("div");place.className="post-place";
+   place.textContent="📍 "+p.place;card.append(place);
+  }
+  const reactions=document.createElement("div");reactions.className="reactions";
   ["❤️","😢","😮"].forEach(emoji=>{
    const users=(p.reactions||{})[emoji]||{};
    const selected=!!users[uid];
-
    const b=document.createElement("button");
    b.className="react"+(selected?" selected":"");
    b.textContent=emoji+" "+Object.keys(users).length;
-
    b.onclick=async()=>{
     const r=ref(db,`confessions/${id}/reactions/${emoji}/${uid}`);
-
-    try{
-     if(selected)await remove(r);
-     else await set(r,true);
-    }catch(e){
-     console.error("Reaction error:",e);
-     alert("Reaction দেওয়া যায়নি।");
-    }
+    try{if(selected)await remove(r);else await set(r,true)}
+    catch(e){console.error(e);alert("Reaction দেওয়া যায়নি।")}
    };
-
    reactions.append(b);
   });
-
-  card.append(reactions);
-  area.append(card);
+  card.append(reactions);area.append(card);
  });
 }
-
-/* FIXED LIVE CONFESSION LISTENER */
-
 function listenConfessions(){
- if(confessionUnsub){
-  confessionUnsub();
-  confessionUnsub=null;
- }
-
+ if(confessionUnsub){confessionUnsub();confessionUnsub=null}
  const area=$("posts");
  area.innerHTML='<div class="empty">Confession লোড হচ্ছে...</div>';
-
- confessionUnsub=onValue(
-  ref(db,"confessions"),
-
-  snap=>{
-   console.log("Confessions data:",snap.val());
-   renderPosts(snap.val()||{});
-  },
-
-  error=>{
-   console.error("Confession read error:",error);
-   area.innerHTML=
-    '<div class="empty">⚠️ Confession লোড করা যায়নি। Firebase Read Permission বা সংযোগ পরীক্ষা করো।</div>';
-  }
- );
+ confessionUnsub=onValue(ref(db,"confessions"),snap=>{
+  renderPosts(snap.val()||{});
+ },error=>{
+  console.error("Confession read error:",error);
+  area.innerHTML='<div class="empty">⚠️ Confession লোড করা যায়নি। Firebase Rules পরীক্ষা করো।</div>';
+ });
 }
 
 onAuthStateChanged(auth,async user=>{
  if(!user){
-  try{
-   await signInAnonymously(auth);
-  }catch(e){
-   console.error("Firebase login error:",e);
-   alert("Firebase login হয়নি।");
-  }
+  try{await signInAnonymously(auth)}
+  catch(e){console.error(e);alert("Firebase login হয়নি।")}
   return;
  }
-
  uid=user.uid;
-
+ await registerVisitor();
  listenConfessions();
-
  $("welcomeModal").classList.add("show");
 });
-
 </script>
 </body>
  </html>
