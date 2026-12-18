@@ -18,601 +18,220 @@
  --line:#eeeaf3;
  --bg:#faf9fc;
 }
-
 *{box-sizing:border-box}
-
 html,body{
- margin:0;
- width:100%;
- height:100%;
- overflow:hidden;
+ margin:0;width:100%;height:100%;overflow:hidden;
 }
-
 body{
- background:var(--bg);
- color:var(--ink);
- font-family:"Hind Siliguri",Arial,sans-serif;
- font-size:15px;
+ background:var(--bg);color:var(--ink);
+ font-family:"Hind Siliguri",Arial,sans-serif;font-size:15px;
 }
-
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
 .app{
- width:100%;
- max-width:760px;
- height:100vh;
- height:100dvh;
- margin:auto;
- background:#fff;
- display:flex;
- flex-direction:column;
- overflow:hidden;
- box-shadow:0 0 30px #26113b0b;
+ width:100%;max-width:760px;height:100vh;height:100dvh;
+ margin:auto;background:#fff;display:flex;flex-direction:column;
+ overflow:hidden;box-shadow:0 0 30px #26113b0b;
 }
-
 header{
- flex-shrink:0;
- position:sticky;
- top:0;
- z-index:10;
- background:#ffffffed;
- backdrop-filter:blur(12px);
- border-bottom:1px solid var(--line);
- padding:12px 16px;
- display:flex;
- align-items:center;
- justify-content:space-between;
+ flex-shrink:0;position:sticky;top:0;z-index:10;
+ background:#ffffffed;backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--line);padding:12px 16px;
+ display:flex;align-items:center;justify-content:space-between;
 }
-
-.brand{
- font-size:27px;
- font-weight:700;
- color:var(--purple);
- letter-spacing:-1px;
-}
+.brand{font-size:27px;font-weight:700;color:var(--purple);letter-spacing:-1px}
 .brand span{color:#b58be8}
-
 .head-actions{display:flex;gap:8px}
-
 .iconbtn{
- border:0;
- background:var(--pale);
- color:var(--purple);
- width:40px;
- height:40px;
- border-radius:14px;
- font-size:19px;
+ border:0;background:var(--pale);color:var(--purple);
+ width:40px;height:40px;border-radius:14px;font-size:19px;
 }
-
 .nav{
- flex-shrink:0;
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:8px;
- padding:10px 12px;
- background:#fff;
- border-bottom:1px solid var(--line);
- position:sticky;
- top:65px;
- z-index:8;
+ flex-shrink:0;display:grid;grid-template-columns:repeat(4,1fr);
+ gap:8px;padding:10px 12px;background:#fff;
+ border-bottom:1px solid var(--line);position:sticky;top:65px;z-index:8;
 }
-
 .nav button{
- border:0;
- background:#f7f4fb;
- color:#655b72;
- border-radius:13px;
- padding:10px 4px;
- font-weight:600;
+ border:0;background:#f7f4fb;color:#655b72;border-radius:13px;
+ padding:10px 4px;font-weight:600;
 }
-
-.nav button.active{
- background:var(--purple);
- color:#fff;
-}
-
-/* Main screen layout */
+.nav button.active{background:var(--purple);color:#fff}
 main{
- flex:1 1 auto;
- min-height:0;
- width:100%;
- overflow:hidden;
- display:flex;
- flex-direction:column;
+ flex:1 1 auto;min-height:0;width:100%;
+ overflow:hidden;display:flex;flex-direction:column;
 }
-
 .screen{display:none}
-
 .screen.active{
- display:flex;
- flex-direction:column;
- flex:1 1 auto;
- min-height:0;
- width:100%;
- overflow-y:auto;
- overflow-x:hidden;
+ display:flex;flex-direction:column;flex:1 1 auto;
+ min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;
 }
-
-/* Feed screen */
 #feedScreen.active{
- display:flex;
- flex-direction:column;
- flex:1 1 auto;
- min-height:0;
- height:100%;
- overflow:hidden;
+ display:flex;flex-direction:column;flex:1 1 auto;
+ min-height:0;height:100%;overflow:hidden;
 }
-
-.section-head{
- flex-shrink:0;
- padding:16px 16px 8px;
-}
-
-.section-head h2{
- font-size:20px;
- margin:0;
- color:var(--ink);
-}
-
-.section-head p{
- margin:3px 0 0;
- color:var(--muted);
- font-size:13px;
-}
-
+.section-head{flex-shrink:0;padding:16px 16px 8px}
+.section-head h2{font-size:20px;margin:0;color:var(--ink)}
+.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}
 .composer{
- flex-shrink:0;
- margin:12px 14px;
- padding:13px;
- border:1px solid var(--line);
- border-radius:18px;
- display:flex;
- gap:10px;
- align-items:center;
- background:#fff;
+ flex-shrink:0;margin:12px 14px;padding:13px;
+ border:1px solid var(--line);border-radius:18px;
+ display:flex;gap:10px;align-items:center;background:#fff;
 }
-
 .avatar{
- width:42px;
- height:42px;
- border-radius:50%;
- background:var(--pale);
- color:var(--purple);
- display:grid;
- place-items:center;
- font-size:20px;
- overflow:hidden;
- flex-shrink:0;
+ width:42px;height:42px;border-radius:50%;background:var(--pale);
+ color:var(--purple);display:grid;place-items:center;
+ font-size:20px;overflow:hidden;flex-shrink:0;
 }
-
-.avatar img{
- width:100%;
- height:100%;
- object-fit:cover;
-}
-
+.avatar img{width:100%;height:100%;object-fit:cover}
 .composer button{
- border:0;
- background:#f7f4fb;
- color:#81768e;
- text-align:left;
- padding:12px 14px;
- border-radius:24px;
- flex:1;
+ border:0;background:#f7f4fb;color:#81768e;text-align:left;
+ padding:12px 14px;border-radius:24px;flex:1;
 }
-
-/* Main scrolling area - fixed */
+.notice{
+ margin:0 14px 8px;padding:9px 12px;
+ background:#fff8e9;border:1px solid #f5e7c6;
+ border-radius:12px;color:#8b6728;font-size:12px;
+ text-align:center;flex-shrink:0;
+}
 .feed{
- flex:1 1 0;
- height:0;
- min-height:0;
- width:100%;
- padding:2px 12px 28px;
- overflow-y:auto;
- overflow-x:hidden;
- -webkit-overflow-scrolling:touch;
- overscroll-behavior-y:contain;
- touch-action:pan-y;
- scrollbar-width:none;
+ flex:1 1 0;height:0;min-height:0;width:100%;
+ padding:2px 12px 28px;overflow-y:auto;overflow-x:hidden;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+ touch-action:pan-y;scrollbar-width:none;
 }
-
 .feed::-webkit-scrollbar{display:none}
-
 .post{
- background:#fff;
- border:1px solid var(--line);
- border-radius:18px;
- margin:10px 0;
- padding:15px;
- box-shadow:0 4px 18px #27103d08;
+ background:#fff;border:1px solid var(--line);border-radius:18px;
+ margin:10px 0;padding:15px;box-shadow:0 4px 18px #27103d08;
 }
-
-.posthead{
- display:flex;
- align-items:center;
- gap:10px;
- margin-bottom:12px;
-}
-
+.posthead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .postwho{flex:1;min-width:0}
 .postname{font-weight:600;font-size:14px}
 .postmeta{font-size:12px;color:var(--muted)}
-
-.dots{
- border:0;
- background:transparent;
- color:#8c819b;
- font-size:22px;
-}
-
+.dots{border:0;background:transparent;color:#8c819b;font-size:22px}
 .posttext{
- font-size:17px;
- line-height:1.8;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
+ font-size:17px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere;
 }
-
 .tag{
- display:inline-block;
- margin-top:9px;
- color:var(--purple);
- background:#f6f1fc;
- border-radius:20px;
- padding:3px 10px;
- font-size:12px;
+ display:inline-block;margin-top:9px;color:var(--purple);
+ background:#f6f1fc;border-radius:20px;padding:3px 10px;font-size:12px;
 }
-
 .postcounts{
- display:flex;
- justify-content:space-between;
- gap:8px;
- color:var(--muted);
- font-size:12px;
- padding:12px 0 9px;
- border-bottom:1px solid var(--line);
- margin-top:8px;
+ display:flex;justify-content:space-between;gap:8px;
+ color:var(--muted);font-size:12px;padding:12px 0 9px;
+ border-bottom:1px solid var(--line);margin-top:8px;
 }
-
-.postactions{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:6px;
- padding-top:9px;
-}
-
+.postactions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:9px}
 .postactions button{
- border:0;
- background:#fff;
- color:#655b72;
- border-radius:10px;
- padding:8px 2px;
+ border:0;background:#fff;color:#655b72;border-radius:10px;padding:8px 2px;
 }
-
-.postactions button.selected{
- color:var(--purple);
- background:#f5effc;
-}
-
-.comments{
- border-top:1px solid var(--line);
- margin-top:10px;
- padding-top:12px;
-}
-
-.comment{
- background:#f8f6fb;
- border-radius:12px;
- padding:9px 11px;
- margin:8px 0;
-}
-
-.comment strong{
- font-size:12px;
- color:var(--purple);
-}
-
-.comment p{
- margin:3px 0;
- line-height:1.6;
- white-space:pre-wrap;
-}
-
+.postactions button.selected{color:var(--purple);background:#f5effc}
+.comments{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.comment{background:#f8f6fb;border-radius:12px;padding:9px 11px;margin:8px 0}
+.comment strong{font-size:12px;color:var(--purple)}
+.comment p{margin:3px 0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 .reply{
- margin:6px 0 4px 16px;
- padding:8px 10px;
- border-left:2px solid #d8c6ee;
- background:#fff;
- border-radius:8px;
- font-size:13px;
+ margin:6px 0 4px 16px;padding:8px 10px;
+ border-left:2px solid #d8c6ee;background:#fff;border-radius:8px;font-size:13px;
 }
-
-.commentform{
- display:flex;
- gap:7px;
- margin-top:10px;
-}
-
+.commentform{display:flex;gap:7px;margin-top:10px}
 .commentform input,.field{
- min-width:0;
- width:100%;
- border:1px solid #e7e1ef;
- border-radius:12px;
- padding:11px 12px;
- outline:none;
- background:#fff;
- color:var(--ink);
+ min-width:0;width:100%;border:1px solid #e7e1ef;
+ border-radius:12px;padding:11px 12px;outline:none;
+ background:#fff;color:var(--ink);
 }
-
 .commentform button,.primary{
- border:0;
- background:var(--purple);
- color:white;
- border-radius:12px;
- padding:10px 15px;
- font-weight:600;
+ border:0;background:var(--purple);color:white;
+ border-radius:12px;padding:10px 15px;font-weight:600;
 }
-
 .panel{padding:16px}
-
 .card{
- border:1px solid var(--line);
- border-radius:18px;
- padding:16px;
- background:#fff;
- margin-bottom:14px;
+ border:1px solid var(--line);border-radius:18px;
+ padding:16px;background:#fff;margin-bottom:14px;
 }
-
 .card h3{margin:0 0 12px}
-
 .field{margin:6px 0 12px}
 .textarea{min-height:130px;resize:vertical}
-
-.label{
- font-size:13px;
- font-weight:600;
- color:#554b64;
-}
-
-.checkrow{
- display:flex;
- align-items:center;
- gap:8px;
- margin:8px 0 14px;
-}
-
+.label{font-size:13px;font-weight:600;color:#554b64}
+.checkrow{display:flex;align-items:center;gap:8px;margin:8px 0 14px}
 .wide{width:100%}
 .muted{color:var(--muted);font-size:13px}
-
 .profiletop{
- flex-shrink:0;
- padding:22px 16px;
- text-align:center;
+ flex-shrink:0;padding:22px 16px;text-align:center;
  background:linear-gradient(180deg,#f7f2fd,#fff);
 }
-
-.profiletop .avatar{
- width:76px;
- height:76px;
- margin:0 auto 8px;
- font-size:30px;
-}
-
+.profiletop .avatar{width:76px;height:76px;margin:0 auto 8px;font-size:30px}
 .profiletop h2{margin:0}
-
-.profilegrid{
- display:grid;
- grid-template-columns:repeat(2,1fr);
- gap:9px;
- margin:12px 0;
-}
-
-.statbox{
- background:#f7f3fb;
- border-radius:14px;
- padding:12px;
- text-align:center;
-}
-
-.statbox b{
- display:block;
- color:var(--purple);
- font-size:22px;
-}
-
+.profilegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.statbox{background:#f7f3fb;border-radius:14px;padding:12px;text-align:center}
+.statbox b{display:block;color:var(--purple);font-size:22px}
 .chatlist{
- flex:1;
- min-height:0;
- overflow-y:auto;
- -webkit-overflow-scrolling:touch;
- padding:12px;
+ flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px;
 }
-
 .chatmsg{
- padding:10px 12px;
- border-radius:14px;
- background:#f6f2fa;
- margin:8px 0;
- max-width:86%;
- overflow-wrap:anywhere;
+ padding:10px 12px;border-radius:14px;background:#f6f2fa;
+ margin:8px 0;max-width:86%;overflow-wrap:anywhere;
 }
-
-.chatmsg.mine{
- margin-left:auto;
- background:#eee4fa;
-}
-
-.chatmsg small{
- display:block;
- color:var(--muted);
- font-size:11px;
-}
-
+.chatmsg.mine{margin-left:auto;background:#eee4fa}
+.chatmsg small{display:block;color:var(--muted);font-size:11px}
 .chatbar{
- flex-shrink:0;
- position:sticky;
- bottom:0;
- background:#fff;
- border-top:1px solid var(--line);
- padding:10px;
- display:flex;
- gap:8px;
+ flex-shrink:0;position:sticky;bottom:0;background:#fff;
+ border-top:1px solid var(--line);padding:10px;display:flex;gap:8px;
 }
-
 .overlay{
- position:fixed;
- inset:0;
- background:#170d25a8;
- display:none;
- align-items:center;
- justify-content:center;
- padding:16px;
- z-index:30;
+ position:fixed;inset:0;background:#170d25a8;display:none;
+ align-items:center;justify-content:center;padding:16px;z-index:30;
 }
-
 .overlay.show{display:flex}
-
 .modal{
- width:min(440px,100%);
- max-height:92dvh;
- overflow:auto;
- background:#fff;
- border-radius:22px;
- padding:21px;
+ width:min(440px,100%);max-height:92dvh;overflow:auto;
+ background:#fff;border-radius:22px;padding:21px;
  box-shadow:0 20px 70px #16092335;
 }
-
-.modal h2{
- margin:0 0 5px;
- color:var(--purple);
- text-align:center;
-}
-
-.modal .muted{
- text-align:center;
- margin:0 0 16px;
-}
-
-.switchline{
- text-align:center;
- margin-top:12px;
- font-size:13px;
-}
-
-.linkbtn{
- border:0;
- background:none;
- color:var(--purple);
- font-weight:700;
-}
-
+.modal h2{margin:0 0 5px;color:var(--purple);text-align:center}
+.modal .muted{text-align:center;margin:0 0 16px}
+.switchline{text-align:center;margin-top:12px;font-size:13px}
+.linkbtn{border:0;background:none;color:var(--purple);font-weight:700}
 .google{
- width:100%;
- border:1px solid #e5deed;
- background:#fff;
- border-radius:12px;
- padding:11px;
- margin-top:9px;
- color:#393344;
- font-weight:600;
+ width:100%;border:1px solid #e5deed;background:#fff;
+ border-radius:12px;padding:11px;margin-top:9px;color:#393344;font-weight:600;
 }
-
-.divider{
- text-align:center;
- color:#9a91a4;
- margin:10px;
-}
-
-.error{
- color:#b4234c;
- font-size:13px;
- min-height:18px;
-}
-
-.empty{
- text-align:center;
- padding:35px 15px;
- color:var(--muted);
-}
-
+.divider{text-align:center;color:#9a91a4;margin:10px}
+.error{color:#b4234c;font-size:13px;min-height:18px}
+.empty{text-align:center;padding:35px 15px;color:var(--muted);line-height:1.8}
 .menu{
- position:fixed;
- right:14px;
- top:65px;
- background:white;
- border:1px solid var(--line);
- box-shadow:0 8px 28px #28113d20;
- border-radius:14px;
- padding:7px;
- z-index:20;
- display:none;
- min-width:190px;
+ position:fixed;right:14px;top:65px;background:white;
+ border:1px solid var(--line);box-shadow:0 8px 28px #28113d20;
+ border-radius:14px;padding:7px;z-index:20;display:none;min-width:190px;
 }
-
 .menu.show{display:block}
-
 .menu button{
- display:block;
- width:100%;
- border:0;
- background:white;
- text-align:left;
- padding:11px;
- border-radius:9px;
- color:var(--ink);
+ display:block;width:100%;border:0;background:white;
+ text-align:left;padding:11px;border-radius:9px;color:var(--ink);
 }
-
 footer{
- flex-shrink:0;
- text-align:center;
- color:#aaa3b1;
- font-size:11px;
- padding:18px;
+ flex-shrink:0;text-align:center;color:#aaa3b1;
+ font-size:11px;padding:12px 18px;
 }
-
-/* Full screen feed mode */
-.app.feed-full header,
-.app.feed-full .nav,
-.app.feed-full .section-head,
-.app.feed-full .composer,
-.app.feed-full footer{
- display:none!important;
-}
-
+.footer-joke{display:block;color:#9b86b1;margin-top:4px;font-size:11px}
+.app.feed-full header,.app.feed-full .nav,
+.app.feed-full .section-head,.app.feed-full .composer,
+.app.feed-full .notice,.app.feed-full footer{display:none!important}
 .app.feed-full main{
- flex:1 1 auto;
- height:100%;
- min-height:0;
- overflow:hidden;
+ flex:1 1 auto;height:100%;min-height:0;overflow:hidden;
 }
-
 .app.feed-full #feedScreen{
- display:flex;
- height:100%;
- min-height:0;
- padding-top:8px;
- overflow:hidden;
+ display:flex;height:100%;min-height:0;padding-top:8px;overflow:hidden;
 }
-
 .app.feed-full .feed{
- flex:1 1 0;
- height:0;
- min-height:0;
- max-height:none;
- overflow-y:auto;
- overflow-x:hidden;
- -webkit-overflow-scrolling:touch;
- overscroll-behavior-y:contain;
- touch-action:pan-y;
+ flex:1 1 0;height:0;min-height:0;max-height:none;
+ overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+ overscroll-behavior-y:contain;touch-action:pan-y;
 }
-
 @media(min-width:760px){
  .app{min-height:100dvh}
- .feed{
-  padding-left:18px;
-  padding-right:18px;
- }
+ .feed{padding-left:18px;padding-right:18px}
  .post{padding:18px}
 }
 </style>
@@ -620,7 +239,6 @@ footer{
 
 <body>
 <div class="app" id="app">
-
 <header>
  <div class="brand">HeyU <span>♥</span></div>
  <div class="head-actions">
@@ -644,29 +262,25 @@ footer{
 </div>
 
 <main>
-
 <section class="screen active" id="feedScreen">
  <div class="section-head">
   <h2>আজকের অনুভূতি</h2>
-  <p>মনের কথা, নিজের মতো করে।</p>
+  <p>কারও পোস্ট পড়ে নিজের জীবনের কথা মনে পড়ে গেলে, দায় কিন্তু আমাদের না! 😜</p>
  </div>
-
  <div class="composer">
   <div class="avatar" id="miniAvatar">♥</div>
-  <button id="composeOpen">তোমার মনের কথা শেয়ার করো...</button>
+  <button id="composeOpen">লিখে ফেলো, বুকের ভেতর Draft জমিয়ে লাভ কী! 😆</button>
  </div>
-
  <div class="feed" id="feed">
-  <div class="empty">Feed লোড হচ্ছে...</div>
+  <div class="empty">একটু ধৈর্য ধরো, অনুভূতিগুলো আসছে! 😂</div>
  </div>
 </section>
 
 <section class="screen" id="postScreen">
  <div class="section-head">
   <h2>নতুন Confession</h2>
-  <p>তোমার অনুভূতিটুকু লিখে রাখো।</p>
+  <p>মনের কথা লিখে ফেলো, শুধু উপন্যাস লিখতে বসো না! 😂</p>
  </div>
-
  <div class="panel">
   <div class="card">
    <label class="label">পোস্টের ধরন</label>
@@ -677,38 +291,33 @@ footer{
     <option>একতরফা অনুভূতি</option>
     <option>গোপন মনের কথা</option>
    </select>
-
    <label class="label">কার জন্য? (ঐচ্ছিক)</label>
-   <input class="field" id="recipient" maxlength="40" placeholder="নাম বা ডাকনাম">
-
+   <input class="field" id="recipient" maxlength="40" placeholder="নাম না লিখলেও চলবে, রহস্য থাকুক! 🤫">
    <label class="label">তোমার মনের কথা</label>
-   <textarea class="field textarea" id="postText" maxlength="1000" placeholder="এখানে লিখো..."></textarea>
-
+   <textarea class="field textarea" id="postText" maxlength="1000" placeholder="যা বলার বলে ফেলো, মনের ভেতর জমিয়ে রেখে লাভ কী! 🙈"></textarea>
    <label class="label">জায়গা (ঐচ্ছিক)</label>
-   <input class="field" id="place" maxlength="60" placeholder="শহর বা সাধারণ জায়গা">
-
+   <input class="field" id="place" maxlength="60" placeholder="শুধু শহর বা সাধারণ জায়গা লিখো; ব্যক্তিগত ঠিকানা নয়।">
    <label class="checkrow">
     <input type="checkbox" id="anonymous" checked>
     পরিচয় গোপন রেখে পোস্ট করব
    </label>
-
-   <button class="primary wide" id="publishBtn">প্রকাশ করো</button>
+   <button class="primary wide" id="publishBtn">ভেবে দেখেছো তো? এবার প্রকাশ করো! 🤭</button>
   </div>
+  <p class="muted" style="text-align:center">তোমার মনের কথা শুনতে আমরা রাজি, কিন্তু অন্যের আসল পরিচয় ফাঁস করে 'ফাঁসওয়ালা' হওয়ার দরকার নাই। 😄</p>
  </div>
 </section>
 
 <section class="screen" id="inboxScreen">
  <div class="section-head">
   <h2>Community Inbox</h2>
-  <p>HeyU কমিউনিটির সবার সঙ্গে কথা বলো।</p>
+  <p>কথা বলো, শুধু Seen দিয়ে জীবন চলে না! 😂</p>
  </div>
-
+ <div class="notice">বাড়ির ঠিকানা ফাঁস করলে কিন্তু আমরা দাওয়াত খেতে চলে যাব। 😂</div>
  <div class="chatlist" id="chatList">
-  <div class="empty">চ্যাট লোড হচ্ছে...</div>
+  <div class="empty">একটু অপেক্ষা করো, কথাবার্তা আসছে! 😁</div>
  </div>
-
  <div class="chatbar">
-  <input class="field" id="chatInput" maxlength="500" placeholder="মেসেজ লিখো..." style="margin:0">
+  <input class="field" id="chatInput" maxlength="500" placeholder="কিছু বলো, Inbox-টা এত নীরব কেন? 🤐" style="margin:0">
   <button class="primary" id="sendChat">পাঠাও</button>
  </div>
 </section>
@@ -717,46 +326,42 @@ footer{
  <div class="profiletop">
   <div class="avatar" id="profileAvatar">♥</div>
   <h2 id="profileName">HeyU User</h2>
-  <p class="muted" id="profileBio">নিজের সম্পর্কে কিছু লিখো</p>
+  <p class="muted" id="profileBio">Bio এখনো খালি, এত রহস্য কেন? 🕵️</p>
   <button class="primary" id="editProfile">প্রোফাইল সম্পাদনা</button>
  </div>
-
  <div class="panel">
   <div class="profilegrid">
    <div class="statbox"><b id="myPostCount">0</b>আমার পোস্ট</div>
    <div class="statbox"><b id="myCommentCount">0</b>আমার কমেন্ট</div>
   </div>
-
   <div class="card">
    <h3>আমার Confessions</h3>
    <div id="myPosts">
-    <div class="empty">তোমার পোস্ট এখানে দেখা যাবে।</div>
+    <div class="empty">তোমার পোস্টের অপেক্ষায় Feed এখনো সিঙ্গেল! 💔</div>
    </div>
   </div>
  </div>
 </section>
-
 </main>
 
-<footer>HeyU · মনের কথা, নিজের মতো</footer>
+<footer>
+ HeyU · মনের কথা, নিজের মতো
+ <span class="footer-joke">মনের কথা বলো, তবে অন্যের গোপন কথা নয়! 😉</span>
+</footer>
 </div>
 
 <div class="overlay show" id="authOverlay">
  <div class="modal">
   <h2>HeyU ♥</h2>
   <p class="muted">তোমার নিজের অ্যাকাউন্টে স্বাগতম</p>
-
   <input class="field" id="authName" maxlength="24" placeholder="তোমার নাম (Registration-এর জন্য)">
   <input class="field" id="authEmail" type="email" autocomplete="email" placeholder="ইমেইল">
   <input class="field" id="authPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
-
   <button class="primary wide" id="emailAction">অ্যাকাউন্ট তৈরি করো</button>
-
   <div class="switchline">
    <span id="switchText">আগে অ্যাকাউন্ট আছে?</span>
    <button class="linkbtn" id="switchMode">Login</button>
   </div>
-
   <div class="divider">অথবা</div>
   <button class="google" id="googleAction">Google দিয়ে চালিয়ে যাও</button>
   <div class="error" id="authError"></div>
@@ -770,7 +375,7 @@ footer{
   <p class="muted">তোমার প্রোফাইলের তথ্য আপডেট করো</p>
   <input class="field" id="editName" maxlength="24" placeholder="নাম">
   <input class="field" id="editPhoto" type="url" placeholder="প্রোফাইল ছবির URL (ঐচ্ছিক)">
-  <textarea class="field" id="editBio" maxlength="120" placeholder="ছোট Bio" style="min-height:80px"></textarea>
+  <textarea class="field" id="editBio" maxlength="120" placeholder="নিজের পরিচয় দাও, তবে আত্মজীবনী লিখতে বসো না! 😁" style="min-height:80px"></textarea>
   <button class="primary wide" id="saveProfile">Save</button>
   <button class="google" id="closeProfile">বন্ধ করো</button>
   <div class="error" id="profileError"></div>
@@ -793,32 +398,26 @@ footer{
  <div class="modal">
   <h2>HeyU ♥</h2>
   <p class="muted">বাংলা Community & Confession Platform</p>
-
   <div class="card">
    <b>Hey U Official Page</b>
    <p><a href="https://www.facebook.com/profile.php?id=61597498960244" target="_blank" rel="noopener">Facebook Page</a></p>
-
    <b>Founder: Md. Bulbul Ahmed</b>
    <p><a href="https://www.facebook.com/Mohammadsheikh0" target="_blank" rel="noopener">Facebook Profile</a></p>
-
    <b>CEO: Sujoy Hasan Joy</b>
    <p><a href="https://www.facebook.com/sujoyhasanjoy" target="_blank" rel="noopener">Facebook Profile</a></p>
   </div>
-
   <button class="google" id="closeAbout">বন্ধ করো</button>
  </div>
 </div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-
 import{
  getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
  signInWithEmailAndPassword,GoogleAuthProvider,signInWithPopup,
  linkWithCredential,EmailAuthProvider,linkWithPopup,
  updateProfile,signOut
 }from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-
 import{
  getDatabase,ref,push,set,update,onValue,remove,get
 }from"https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -839,14 +438,14 @@ const auth=getAuth(app);
 const db=getDatabase(app);
 const $=id=>document.getElementById(id);
 
-let user=null,profile={},feedData={},chatData={},loginMode=false,unsubs=[],listenersStarted=false;
-
+let user=null,profile={},feedData={},chatData={},loginMode=false,unsubs=[];
 const provider=new GoogleAuthProvider();
 provider.setCustomParameters({prompt:"select_account"});
 
 function msg(id,s){$(id).textContent=s}
 function open(id){$(id).classList.add("show")}
 function close(id){$(id).classList.remove("show")}
+function closeMenu(){$("menu").classList.remove("show")}
 
 function safe(s){
  return String(s??"").replace(/[&<>"']/g,c=>({
@@ -863,40 +462,31 @@ function switchMode(v){
  $("authPassword").autocomplete=v?"current-password":"new-password";
  msg("authError","");
 }
-
 $("switchMode").onclick=()=>switchMode(!loginMode);
 
 async function ensureProfile(u,nameHint=""){
  const snap=await get(ref(db,"profiles/"+u.uid));
-
  if(snap.exists()){
   profile=snap.val();
  }else{
   profile={
    displayName:nameHint||u.displayName||"HeyU User",
-   photoURL:u.photoURL||"",
-   bio:"",
-   createdAt:Date.now()
+   photoURL:u.photoURL||"",bio:"",createdAt:Date.now()
   };
   await set(ref(db,"profiles/"+u.uid),profile);
  }
-
  if(nameHint&&(!profile.displayName||profile.displayName==="HeyU User")){
   profile.displayName=nameHint;
   await update(ref(db,"profiles/"+u.uid),{displayName:nameHint});
  }
-
  renderProfile();
 }
 
 function renderProfile(){
  const name=profile.displayName||user?.displayName||"HeyU User";
  $("profileName").textContent=name;
- $("profileBio").textContent=profile.bio||"নিজের সম্পর্কে কিছু লিখো";
-
- const avatar=profile.photoURL?
-  `<img src="${safe(profile.photoURL)}" alt="">`:"♥";
-
+ $("profileBio").textContent=profile.bio||"Bio এখনো খালি, এত রহস্য কেন? 🕵️";
+ const avatar=profile.photoURL?`<img src="${safe(profile.photoURL)}" alt="">`:"♥";
  $("profileAvatar").innerHTML=avatar;
  $("miniAvatar").innerHTML=avatar;
 }
@@ -914,75 +504,50 @@ $("emailAction").onclick=async()=>{
  const email=$("authEmail").value.trim();
  const password=$("authPassword").value;
  const name=$("authName").value.trim();
-
  msg("authError","");
-
  if(!email||!password)return msg("authError","ইমেইল ও পাসওয়ার্ড লিখো।");
  if(password.length<6)return msg("authError","পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
  if(!loginMode&&!name)return msg("authError","তোমার নাম লিখো।");
-
  $("emailAction").disabled=true;
-
  try{
   let cred;
-
   if(loginMode){
    cred=await signInWithEmailAndPassword(auth,email,password);
   }else{
    const old=auth.currentUser;
-
    if(old?.isAnonymous){
     const ec=EmailAuthProvider.credential(email,password);
     cred=await linkWithCredential(old,ec);
    }else{
     cred=await createUserWithEmailAndPassword(auth,email,password);
    }
-
    await updateProfile(cred.user,{displayName:name});
   }
-
   await finishAuth(cred.user,name);
  }catch(e){
   msg("authError",e.message||"Login করা যায়নি। আবার চেষ্টা করো।");
- }finally{
-  $("emailAction").disabled=false;
- }
+ }finally{$("emailAction").disabled=false}
 };
 
 $("googleAction").onclick=async()=>{
  msg("authError","");
-
  try{
   const old=auth.currentUser;
-  let cred;
-
-  if(old?.isAnonymous){
-   cred=await linkWithPopup(old,provider);
-  }else{
-   cred=await signInWithPopup(auth,provider);
-  }
-
+  const cred=old?.isAnonymous?
+   await linkWithPopup(old,provider):await signInWithPopup(auth,provider);
   await finishAuth(cred.user);
- }catch(e){
-  msg("authError",e.message||"Google Login হয়নি।");
- }
+ }catch(e){msg("authError",e.message||"Google Login হয়নি।")}
 };
 
 onAuthStateChanged(auth,async u=>{
  if(!u){
-  user=null;
-  open("authOverlay");
-  return;
+  user=null;open("authOverlay");return;
  }
-
  if(u.isAnonymous){
-  open("authOverlay");
-  return;
+  open("authOverlay");return;
  }
-
- try{
-  await finishAuth(u);
- }catch(e){
+ try{await finishAuth(u)}
+ catch(e){
   console.error(e);
   msg("authError","প্রোফাইল লোড হয়নি: "+(e.message||"Firebase Rules পরীক্ষা করো।"));
  }
@@ -991,31 +556,24 @@ onAuthStateChanged(auth,async u=>{
 function startListeners(){
  unsubs.forEach(f=>f());
  unsubs=[];
- listenersStarted=true;
-
  unsubs.push(onValue(ref(db,"confessions"),snap=>{
   const raw=snap.val();
   feedData=raw&&typeof raw==="object"?raw:{};
-  console.log("HeyU confession records:",Object.keys(feedData).length);
   renderAll();
  },error=>{
   console.error("Confessions read failed:",error);
   $("feed").innerHTML='<div class="empty">Confession লোড করা যায়নি। Firebase Rules বা Login পরীক্ষা করো।<br>'+safe(error.message)+'</div>';
  }));
-
  unsubs.push(onValue(ref(db,"communityMessages"),snap=>{
   chatData=snap.val()||{};
   renderChat();
  },error=>{
   console.error(error);
-  $("chatList").innerHTML='<div class="empty">Inbox লোড করা যায়নি।</div>';
+  $("chatList").innerHTML='<div class="empty">Inbox লোড করা যায়নি। Firebase Rules পরীক্ষা করো।</div>';
  }));
-
  unsubs.push(onValue(ref(db,"profiles/"+user.uid),snap=>{
   if(snap.exists()){
-   profile=snap.val();
-   renderProfile();
-   renderAll();
+   profile=snap.val();renderProfile();renderAll();
   }
  },error=>console.warn("Profile listener:",error)));
 }
@@ -1024,58 +582,39 @@ function nav(screen){
  document.querySelectorAll(".screen").forEach(x=>{
   x.classList.toggle("active",x.id===screen+"Screen");
  });
-
  document.querySelectorAll(".nav button").forEach(x=>{
   x.classList.toggle("active",x.dataset.screen===screen);
  });
-
  $("app").classList.remove("feed-full");
- $("menu").classList.remove("show");
-
+ closeMenu();
  if(screen==="profile")renderProfilePosts();
 }
-
 document.querySelectorAll(".nav button").forEach(b=>{
  b.onclick=()=>nav(b.dataset.screen);
 });
-
 $("profileQuick").onclick=()=>nav("profile");
 $("composeOpen").onclick=()=>nav("post");
 $("menuBtn").onclick=()=>$("menu").classList.toggle("show");
 $("myPostsBtn").onclick=()=>nav("profile");
-
-$("aboutBtn").onclick=()=>{
- closeMenu();
- open("aboutModal");
-};
-
-function closeMenu(){
- $("menu").classList.remove("show");
-}
+$("aboutBtn").onclick=()=>{closeMenu();open("aboutModal")};
 
 $("statsBtn").onclick=async()=>{
- closeMenu();
- open("statsModal");
-
+ closeMenu();open("statsModal");
  try{
+  const day=new Date().toISOString().slice(0,10);
   const[a,b]=await Promise.all([
    get(ref(db,"visitorStats/total")),
-   get(ref(db,"visitorStats/daily/"+new Date().toISOString().slice(0,10)))
+   get(ref(db,"visitorStats/daily/"+day))
   ]);
-
   msg("totalStats",Object.keys(a.val()||{}).length);
   msg("todayStats",Object.keys(b.val()||{}).length);
- }catch(e){
-  msg("totalStats","—");
-  msg("todayStats","—");
- }
+ }catch(e){msg("totalStats","—");msg("todayStats","—")}
 };
 
 $("logoutBtn").onclick=async()=>{
  closeMenu();
  if(confirm("Logout করতে চাও?"))await signOut(auth);
 };
-
 $("closeStats").onclick=()=>close("statsModal");
 $("closeAbout").onclick=()=>close("aboutModal");
 
@@ -1085,40 +624,29 @@ $("editProfile").onclick=()=>{
  $("editBio").value=profile.bio||"";
  open("profileModal");
 };
-
 $("closeProfile").onclick=()=>close("profileModal");
 
 $("saveProfile").onclick=async()=>{
  const displayName=$("editName").value.trim();
  const photoURL=$("editPhoto").value.trim();
  const bio=$("editBio").value.trim();
-
  if(!displayName)return msg("profileError","নাম লিখো।");
-
  try{
   await update(ref(db,"profiles/"+user.uid),{displayName,photoURL,bio});
   await updateProfile(user,{displayName,photoURL:photoURL||null});
-
   profile={...profile,displayName,photoURL,bio};
-  renderProfile();
-  close("profileModal");
- }catch(e){
-  msg("profileError","আপডেট হয়নি: "+e.message);
- }
+  renderProfile();close("profileModal");
+ }catch(e){msg("profileError","আপডেট হয়নি: "+e.message)}
 };
 
 async function registerVisit(){
  if(!user)return;
-
  const d=new Date();
  const day=[
-  d.getFullYear(),
-  String(d.getMonth()+1).padStart(2,"0"),
+  d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),
   String(d.getDate()).padStart(2,"0")
  ].join("-");
-
  const month=day.slice(0,7);
-
  for(const p of [
   "visitorStats/total/"+user.uid,
   "visitorStats/daily/"+day+"/"+user.uid,
@@ -1127,56 +655,39 @@ async function registerVisit(){
   try{
    const s=await get(ref(db,p));
    if(!s.exists())await set(ref(db,p),true);
-  }catch(e){
-   console.warn("Visit counter:",e.message);
-  }
+  }catch(e){console.warn("Visit counter:",e.message)}
  }
 }
 
 $("publishBtn").onclick=async()=>{
  const text=$("postText").value.trim();
-
- if(!text)return alert("Confession লিখো।");
-
+ if(!text)return alert("মনের কথা না লিখে পোস্ট করলে পোস্টও তো অভিমান করবে! 😅");
  const post={
-  uid:user.uid,
-  text,
-  place:$("place").value.trim(),
-  category:$("category").value,
-  recipient:$("recipient").value.trim(),
+  uid:user.uid,text,place:$("place").value.trim(),
+  category:$("category").value,recipient:$("recipient").value.trim(),
   anonymous:$("anonymous").checked,
-  authorName:profile.displayName||"HeyU User",
-  createdAt:Date.now()
+  authorName:profile.displayName||"HeyU User",createdAt:Date.now()
  };
-
  $("publishBtn").disabled=true;
-
  try{
   await set(push(ref(db,"confessions")),post);
-
   $("postText").value="";
   $("place").value="";
   $("recipient").value="";
   $("anonymous").checked=true;
-
   nav("feed");
+  alert("পোস্ট প্রকাশ হয়েছে! এবার Feed-এ একটু তারকাখ্যাতি উপভোগ করো। 😁");
  }catch(e){
-  console.error(e);
-  alert("পোস্ট হয়নি: "+e.message);
- }finally{
-  $("publishBtn").disabled=false;
- }
+  console.error(e);alert("পোস্ট হয়নি: "+e.message);
+ }finally{$("publishBtn").disabled=false}
 };
 
 function renderPost(id,p,own=false){
  const card=document.createElement("article");
  card.className="post";
-
  const who=p.anonymous?"Anonymous Confession":(p.authorName||"HeyU User");
-
  const date=p.createdAt?
   new Date(Number(p.createdAt)).toLocaleString("bn-BD",{dateStyle:"medium",timeStyle:"short"}):"";
-
  card.innerHTML=`
  <div class="posthead">
   <div class="avatar">♥</div>
@@ -1186,133 +697,94 @@ function renderPost(id,p,own=false){
   </div>
   <button class="dots" aria-label="More">•••</button>
  </div>
-
  <div class="posttext">${safe(p.text)}</div>
-
  ${p.recipient?`<div class="tag">যার জন্য: ${safe(p.recipient)}</div>`:""}
  ${p.place?`<div class="postmeta" style="margin-top:8px">⌖ ${safe(p.place)}</div>`:""}
-
  <div class="postcounts">
-  <span class="reactcount"></span>
-  <span class="commentcount"></span>
+  <span class="reactcount"></span><span class="commentcount"></span>
  </div>
-
  <div class="postactions">
   <button data-react="❤️">♡ React</button>
   <button class="commentToggle">▢ Comment</button>
   <button class="shareBtn">↗ Share</button>
  </div>
-
  <div class="comments hidden">
   <div class="commentlist"></div>
   <form class="commentform">
-   <input maxlength="500" placeholder="কমেন্ট লিখো..." required>
+   <input maxlength="500" placeholder="কমেন্ট করো, শুধু মনে মনে বললে হবে? 😜" required>
    <button>পাঠাও</button>
   </form>
- </div>
- `;
+ </div>`;
 
  const reactions=p.reactions||{};
-
- const total=Object.values(reactions).reduce(
-  (n,x)=>n+Object.keys(x||{}).length,0
- );
-
+ const total=Object.values(reactions).reduce((n,x)=>n+Object.keys(x||{}).length,0);
  card.querySelector(".reactcount").textContent="♥ "+total+" reactions";
  card.querySelector(".commentcount").textContent=Object.keys(p.comments||{}).length+" comments";
 
  const rb=card.querySelector('[data-react]');
-
  if(reactions["❤️"]?.[user.uid]){
-  rb.classList.add("selected");
-  rb.textContent="♥ React";
+  rb.classList.add("selected");rb.textContent="♥ React";
  }
-
  rb.onclick=async()=>{
   const r=ref(db,`confessions/${id}/reactions/❤️/${user.uid}`);
-
   try{
    if(reactions["❤️"]?.[user.uid])await remove(r);
    else await set(r,true);
-  }catch(e){
-   alert("Reaction দেওয়া যায়নি: "+e.message);
-  }
+  }catch(e){alert("Reaction দেওয়া যায়নি: "+e.message)}
  };
 
  const area=card.querySelector(".comments");
  const list=card.querySelector(".commentlist");
-
  card.querySelector(".commentToggle").onclick=()=>{
   area.classList.toggle("hidden");
   renderComments(list,id,p.comments||{});
  };
-
  card.querySelector(".commentform").onsubmit=async e=>{
   e.preventDefault();
-
   const input=e.currentTarget.querySelector("input");
   const text=input.value.trim();
-
   if(!text)return;
-
   try{
    await set(push(ref(db,`confessions/${id}/comments`)),{
-    uid:user.uid,
-    nickname:profile.displayName||"HeyU User",
-    text,
-    createdAt:Date.now()
+    uid:user.uid,nickname:profile.displayName||"HeyU User",
+    text,createdAt:Date.now()
    });
-
    input.value="";
-  }catch(err){
-   alert("কমেন্ট পাঠানো যায়নি: "+err.message);
-  }
+  }catch(err){alert("কমেন্ট পাঠানো যায়নি: "+err.message)}
  };
-
  card.querySelector(".shareBtn").onclick=async()=>{
   const url=location.href.split("#")[0]+"#post-"+id;
-
   try{
    if(navigator.share){
-    await navigator.share({
-     title:"HeyU Confession",
-     text:p.text,
-     url
-    });
+    await navigator.share({title:"HeyU Confession",text:p.text,url});
    }else{
     await navigator.clipboard.writeText(url);
-    alert("লিংক কপি হয়েছে");
+    alert("লিংক কপি হয়েছে! এবার বন্ধুকে পাঠিয়ে দাও। 😁");
    }
   }catch(e){}
  };
-
  card.querySelector(".dots").onclick=()=>{
-  if(own&&confirm("নিজের পোস্টটি মুছতে চাও?")){
+  if(own&&confirm("নিজের পোস্টটি মুছতে চাও? একবার মুছলে কিন্তু আর দেখা যাবে না!")){
    remove(ref(db,"confessions/"+id)).catch(e=>alert("পোস্ট মোছা যায়নি: "+e.message));
   }else if(!own){
-   alert("এটি অন্য ব্যবহারকারীর পোস্ট।");
+   alert("এটি অন্য ব্যবহারকারীর পোস্ট। অন্যের পোস্টে হাত দিও না! 🙂");
   }
  };
-
  return card;
 }
 
 function renderComments(list,id,comments){
  list.innerHTML="";
-
  const entries=Object.entries(comments||{}).sort(
   (a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)
  );
-
  if(!entries.length){
-  list.innerHTML='<div class="muted">এখনো কোনো কমেন্ট নেই।</div>';
+  list.innerHTML='<div class="muted">এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটা করে ইতিহাস গড়ো! 😁</div>';
   return;
  }
-
  entries.forEach(([cid,c])=>{
   const el=document.createElement("div");
   el.className="comment";
-
   el.innerHTML=`
    <strong>${safe(c.nickname||"HeyU User")}</strong>
    <p>${safe(c.text)}</p>
@@ -1320,46 +792,30 @@ function renderComments(list,id,comments){
    <button class="linkbtn replyBtn">Reply</button>
    <div class="replies"></div>
    <form class="commentform hidden">
-    <input maxlength="400" placeholder="উত্তর লিখো..." required>
+    <input maxlength="400" placeholder="উত্তর লিখো... শুধু মনে মনে নয়! 😜" required>
     <button>পাঠাও</button>
-   </form>
-  `;
-
+   </form>`;
   const form=el.querySelector("form");
-
-  el.querySelector(".replyBtn").onclick=()=>{
-   form.classList.toggle("hidden");
-  };
-
+  el.querySelector(".replyBtn").onclick=()=>form.classList.toggle("hidden");
   form.onsubmit=async e=>{
    e.preventDefault();
-
    const input=form.querySelector("input");
    const text=input.value.trim();
-
    if(!text)return;
-
    try{
     await set(push(ref(db,`confessions/${id}/comments/${cid}/replies`)),{
-     uid:user.uid,
-     nickname:profile.displayName||"HeyU User",
-     text,
-     createdAt:Date.now()
+     uid:user.uid,nickname:profile.displayName||"HeyU User",
+     text,createdAt:Date.now()
     });
-
     input.value="";
-   }catch(err){
-    alert("Reply পাঠানো যায়নি: "+err.message);
-   }
+   }catch(err){alert("Reply পাঠানো যায়নি: "+err.message)}
   };
-
   Object.values(c.replies||{}).forEach(r=>{
    const d=document.createElement("div");
    d.className="reply";
    d.textContent=(r.nickname||"HeyU User")+": "+(r.text||"");
    el.querySelector(".replies").append(d);
   });
-
   list.append(el);
  });
 }
@@ -1368,116 +824,94 @@ function renderAll(){
  const entries=Object.entries(feedData||{})
   .filter(([id,p])=>p&&typeof p==="object"&&typeof p.text==="string"&&p.text.trim().length>0)
   .sort((a,b)=>(Number(b[1].createdAt)||0)-(Number(a[1].createdAt)||0));
-
  const feed=$("feed");
+ const previousScroll=feed.scrollTop;
  feed.innerHTML="";
-
  if(!entries.length){
-  feed.innerHTML='<div class="empty">এখনো কোনো Confession নেই। প্রথম পোস্টটি তোমার হতে পারে।</div>';
+  feed.innerHTML='<div class="empty">এখনো কেউ মনের কথা খুলে বলেনি! সবাই কি এত লাজুক? 🙈<br>প্রথম পোস্টটি তোমার হতে পারে।</div>';
  }else{
-  entries.forEach(([id,p])=>{
-   feed.append(renderPost(id,p,p.uid===user?.uid));
-  });
+  entries.forEach(([id,p])=>feed.append(renderPost(id,p,p.uid===user?.uid)));
+  feed.scrollTop=previousScroll;
  }
-
  renderProfilePosts();
 }
 
 function renderProfilePosts(){
  if(!user)return;
-
  const mine=Object.entries(feedData||{})
   .filter(([id,p])=>p&&p.uid===user.uid&&typeof p.text==="string")
   .sort((a,b)=>(Number(b[1].createdAt)||0)-(Number(a[1].createdAt)||0));
-
  $("myPostCount").textContent=mine.length;
  $("myPosts").innerHTML="";
-
  if(!mine.length){
-  $("myPosts").innerHTML='<div class="empty">এখনো কোনো পোস্ট করোনি।</div>';
+  $("myPosts").innerHTML='<div class="empty">তোমার পোস্টের অপেক্ষায় Feed এখনো সিঙ্গেল! 💔</div>';
  }
-
- mine.forEach(([id,p])=>{
-  $("myPosts").append(renderPost(id,p,true));
- });
-
+ mine.forEach(([id,p])=>$("myPosts").append(renderPost(id,p,true)));
  let comments=0;
-
  Object.values(feedData||{}).forEach(p=>{
-  Object.values(p.comments||{}).forEach(c=>{
-   if(c.uid===user.uid)comments++;
-  });
+  Object.values(p.comments||{}).forEach(c=>{if(c.uid===user.uid)comments++});
  });
-
  $("myCommentCount").textContent=comments;
 }
 
 function renderChat(){
  const area=$("chatList");
  area.innerHTML="";
-
  const entries=Object.entries(chatData||{})
-  .sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0))
-  .slice(-100);
-
+  .sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(-100);
  if(!entries.length){
-  area.innerHTML='<div class="empty">কমিউনিটিতে এখনো কোনো মেসেজ নেই।</div>';
+  area.innerHTML='<div class="empty">এত নীরবতা কেন? সবাই কি পরীক্ষার হলে বসে আছো? 🤐</div>';
   return;
  }
-
  entries.forEach(([id,m])=>{
   const d=document.createElement("div");
   d.className="chatmsg"+(m.uid===user.uid?" mine":"");
-
-  const n=document.createElement("b");
-  n.textContent=m.nickname||"HeyU User";
-
-  const t=document.createElement("div");
-  t.textContent=m.text||"";
-
+  const n=document.createElement("b");n.textContent=m.nickname||"HeyU User";
+  const t=document.createElement("div");t.textContent=m.text||"";
   const tm=document.createElement("small");
   tm.textContent=m.createdAt?
    new Date(m.createdAt).toLocaleTimeString("bn-BD",{hour:"2-digit",minute:"2-digit"}):"";
-
-  d.append(n,t,tm);
-  area.append(d);
+  d.append(n,t,tm);area.append(d);
  });
-
  area.scrollTop=area.scrollHeight;
 }
 
 $("sendChat").onclick=async()=>{
  const input=$("chatInput");
  const text=input.value.trim();
-
  if(!text)return;
-
  try{
   await set(push(ref(db,"communityMessages")),{
-   uid:user.uid,
-   nickname:profile.displayName||"HeyU User",
-   text,
-   createdAt:Date.now()
+   uid:user.uid,nickname:profile.displayName||"HeyU User",
+   text,createdAt:Date.now()
   });
-
   input.value="";
- }catch(e){
-  alert("মেসেজ পাঠানো যায়নি: "+e.message);
- }
+ }catch(e){alert("মেসেজ পাঠানো যায়নি: "+e.message)}
 };
-
 $("chatInput").onkeydown=e=>{
  if(e.key==="Enter")$("sendChat").click();
 };
 
-/* Full-screen feed scroll handler */
+/* Feed scrolling */
 const feedElement=$("feed");
-
 feedElement.addEventListener("scroll",()=>{
  const isScrolling=feedElement.scrollTop>50;
  $("app").classList.toggle("feed-full",isScrolling);
 },{passive:true});
 
+/* Close menu when tapping outside */
+document.addEventListener("click",e=>{
+ if(!$("menu").contains(e.target)&&e.target!==$("menuBtn")){
+  closeMenu();
+ }
+});
+
+/* Close modal when tapping backdrop */
+document.querySelectorAll(".overlay").forEach(overlay=>{
+ overlay.addEventListener("click",e=>{
+  if(e.target===overlay&&overlay.id!=="authOverlay")close(overlay.id);
+ });
+});
 </script>
 </body>
-  </html>
+ </html>
