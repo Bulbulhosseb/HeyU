@@ -21,7 +21,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial,sans-serif;background:#171020;color:white;min-height:100dvh;font-size:14px}
 button{cursor:pointer;font-family:inherit}
-.app{max-width:650px;margin:auto;height:100dvh;display:flex;flex-direction:column;background:#21172d;overflow:hidden}
+.app{max-width:650px;margin:auto;height:100dvh;height:100svh;display:flex;flex-direction:column;background:#21172d;overflow:hidden;position:relative}
 header{padding:11px 14px;background:#291b38;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #493454;flex-shrink:0;position:relative;z-index:5}
 .brand{font-size:22px;font-weight:bold;color:#f5a5dc}
 .status{font-size:11px;color:#9be8b1;margin-top:3px}
@@ -29,7 +29,7 @@ header{padding:11px 14px;background:#291b38;display:flex;align-items:center;just
 .small-btn{border:1px solid #a65b9b;background:#472b50;color:#ffd7f4;padding:8px 11px;border-radius:20px;font-size:12px}
 .menu-wrap{position:relative}
 .menu-btn{width:36px;height:36px;border:1px solid #65446d;background:#382844;color:white;border-radius:50%;font-size:21px}
-.dropdown{display:none;position:absolute;right:0;top:44px;width:210px;background:#30203d;border:1px solid #76517c;border-radius:14px;padding:7px;box-shadow:0 12px 30px #0009;z-index:10}
+.dropdown{display:none;position:absolute;right:0;top:44px;width:220px;background:#30203d;border:1px solid #76517c;border-radius:14px;padding:7px;box-shadow:0 12px 30px #0009;z-index:20}
 .dropdown.show{display:block}
 .dropdown button{display:block;width:100%;padding:12px 10px;text-align:left;color:#f6dff0;background:transparent;border:0;border-radius:9px;font-size:13px}
 #chatScreen,#confessionScreen{display:none;flex:1;min-height:0;flex-direction:column}
@@ -48,7 +48,6 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
 .action{flex:1;border:1px solid #62456c;border-radius:18px;padding:9px;color:white;background:#382844;font-size:12px}
 .leave{background:#873d59;border-color:#a94e6d}
 .notice{font-size:10px;text-align:center;color:#bca9c8;padding:6px}
-.back{border:0;background:transparent;color:#ffd7f4;text-align:left;padding:10px 0;font-size:13px}
 
 /* CONFESSION */
 #confessionScreen{background:#1c1427;overflow:hidden}
@@ -60,6 +59,8 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
 .confession-tab.active{background:linear-gradient(110deg,#bd4f9d,#e77bbd);border-color:#e77bbd;color:white;box-shadow:0 4px 14px #d66ab433}
 .confession-panel{display:none;flex:1;min-height:0;overflow-y:auto}
 .confession-panel.active{display:block}
+#postPanel.active{overflow-y:auto}
+#feedPanel.active{overflow-y:auto;overscroll-behavior:contain;scroll-behavior:smooth}
 .confession-content{padding:14px}
 .form-card{background:#30203c;border:1px solid #604268;border-radius:18px;padding:15px;box-shadow:0 8px 24px #09050f35}
 .form-title{font-size:16px;color:#ffd9f0;margin-bottom:5px}
@@ -88,13 +89,39 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
 .reactions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;padding-top:10px;border-top:1px solid #50365c}
 .react{background:#50365c;color:white;border:1px solid #70517b;border-radius:20px;padding:7px 11px;font-size:12px}
 .react.selected{background:#a44e91}
+.comment-toggle{background:#50365c;color:#f8e6f5;border:1px solid #70517b;border-radius:20px;padding:7px 12px;font-size:12px}
+.comment-area{display:none;margin-top:12px;padding-top:12px;border-top:1px solid #50365c}
+.comment-area.open{display:block}
+.comment-list{display:flex;flex-direction:column;gap:9px;margin-bottom:12px}
+.comment-item{background:#24182e;border:1px solid #4d3658;border-radius:12px;padding:9px 11px}
+.comment-name{font-size:11px;color:#f4a9dc;margin-bottom:5px}
+.comment-text{font-size:12px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.comment-date{font-size:9px;color:#a995b2;text-align:right;margin-top:5px}
+.comment-delete{border:0;background:transparent;color:#eaa4c9;font-size:10px;margin-top:5px}
+.comment-form{display:flex;gap:7px}
+.comment-input{flex:1;width:0;padding:10px;font-size:12px}
+.comment-send{border:0;border-radius:12px;padding:0 14px;background:#c85ca8;color:white;font-weight:bold}
 .empty{text-align:center;color:#bca9c8;padding:25px 10px;font-size:13px;line-height:1.8}
 .confession-footer{color:#ad9ab7;text-align:center;font-size:10px;line-height:1.8;padding:12px 10px 20px}
+
+/* FULL SCREEN SCROLL MODE */
+.app.feed-scrolling>header{display:none}
+.app.feed-scrolling .confession-header,
+.app.feed-scrolling .confession-tabs,
+.app.feed-scrolling .feed-top,
+.app.feed-scrolling .feed-subtitle,
+.app.feed-scrolling .confession-footer{display:none}
+.app.feed-scrolling #confessionScreen{flex:1;min-height:0}
+.app.feed-scrolling #feedPanel{flex:1;min-height:0;height:100%;display:block}
+.app.feed-scrolling .posts{padding:10px 10px 25px}
+.app.feed-scrolling .post{border-radius:14px;margin-bottom:12px;padding:15px}
+.feed-exit{display:none;position:absolute;top:10px;left:10px;z-index:15;border:1px solid #79517e;background:#30203deF;color:white;border-radius:22px;padding:8px 13px;font-size:12px;box-shadow:0 4px 15px #0007}
+.app.feed-scrolling .feed-exit{display:block}
 
 /* MODALS */
 .modal{position:fixed;inset:0;background:#100a18dc;display:none;align-items:center;justify-content:center;padding:18px;z-index:30;backdrop-filter:blur(7px)}
 .modal.show{display:flex}
-.modal-box{width:100%;max-width:370px;background:linear-gradient(150deg,#392345,#24172f);padding:21px;border:1px solid #79517e;border-radius:20px;box-shadow:0 15px 50px #0008;max-height:85dvh;overflow-y:auto}
+.modal-box{width:100%;max-width:390px;background:linear-gradient(150deg,#392345,#24172f);padding:21px;border:1px solid #79517e;border-radius:20px;box-shadow:0 15px 50px #0008;max-height:88dvh;overflow-y:auto}
 .modal-box h3{text-align:center;color:#ffd8f0;margin-bottom:10px;font-size:19px}
 .modal-box p{font-size:12px;margin-bottom:15px;color:#d9c5df;line-height:1.8;text-align:center}
 .modal-primary{padding:12px;border:0;border-radius:22px;background:linear-gradient(110deg,#c653a0,#e77bbd);color:white;width:100%;font-weight:bold;margin-bottom:9px}
@@ -105,12 +132,27 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
 .stat-number{font-size:25px;font-weight:bold;color:#f3a7dc;margin:8px 0}
 .stat-label{font-size:11px;color:#d8c1df}
 .stats-note{font-size:10px;color:#aa96b5;text-align:center;margin-top:12px}
+.about-logo{text-align:center;font-size:32px;margin-bottom:5px}
+.about-title{text-align:center;color:#f5a5dc;font-size:24px;font-weight:bold}
+.about-intro{text-align:center;color:#d9c5df;font-size:12px;line-height:1.8;margin:10px 0 18px}
+.about-section{border-top:1px solid #604268;padding-top:14px;margin-top:14px}
+.about-section h4{color:#ffd8f0;font-size:14px;margin-bottom:12px}
+.about-link{display:flex;align-items:center;gap:10px;padding:11px;background:#382844;border:1px solid #604268;border-radius:12px;margin-bottom:9px;color:#f8e8f5;text-decoration:none}
+.about-link .fb-icon{font-size:22px}
+.about-link small{display:block;color:#bda9c9;font-size:10px;margin-top:3px}
+.owner-card{display:flex;align-items:center;gap:11px;background:#382844;border:1px solid #604268;border-radius:13px;padding:12px;margin-bottom:9px}
+.owner-avatar{width:40px;height:40px;flex-shrink:0;border-radius:50%;background:#62416b;display:grid;place-items:center;font-size:20px}
+.owner-info{flex:1;min-width:0}
+.owner-name{font-size:13px;font-weight:bold;color:#ffe1f3}
+.owner-role{font-size:10px;color:#e7a9d4;margin-top:4px}
+.owner-facebook{color:#7eb9ff;text-decoration:none;font-size:11px;display:inline-block;margin-top:6px;overflow-wrap:anywhere}
 @media(max-width:380px){.confession-heading{font-size:20px}.confession-content{padding:11px}.form-card{padding:12px}}
 </style>
 </head>
 
 <body>
-<div class="app">
+<div class="app" id="app">
+
 <header>
  <div>
   <div class="brand">HeyU</div>
@@ -121,6 +163,7 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
   <div class="menu-wrap">
    <button class="menu-btn" id="menuButton" aria-label="Menu">⋮</button>
    <div class="dropdown" id="dropdown">
+    <button id="aboutButton">💜 About Website</button>
     <button id="totalVisitorsButton">👥 মোট ভিজিটর</button>
     <button id="todayVisitorsButton">📅 আজকের ভিজিটর</button>
     <button id="monthVisitorsButton">📊 এই মাসের ভিজিটর</button>
@@ -128,6 +171,8 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
   </div>
  </div>
 </header>
+
+<button class="feed-exit" id="feedExit">← Feed Menu</button>
 
 <section id="chatScreen" class="active">
  <div class="online-bar">🟢 Online: <b id="onlineCount">0</b> জন <span id="connectionStatus"></span></div>
@@ -233,6 +278,49 @@ input::placeholder,textarea::placeholder{color:#bba9c4}
  </div>
 </div>
 
+<div class="modal" id="aboutModal">
+ <div class="modal-box">
+  <div class="about-logo">💜</div>
+  <div class="about-title">HeyU</div>
+  <p class="about-intro">
+   HeyU একটি বাংলা Community Chat ও Confession Platform।
+   এখানে মানুষ নিজেদের অনুভূতি ও মনের কথা শেয়ার করতে পারে।
+  </p>
+
+  <div class="about-section">
+   <h4>🌐 Our Official Facebook Page</h4>
+   <a class="about-link" href="https://www.facebook.com/profile.php?id=61597498960244" target="_blank" rel="noopener noreferrer">
+    <span class="fb-icon">📘</span>
+    <span><b>Hey U</b><small>Official Facebook Page</small></span>
+   </a>
+  </div>
+
+  <div class="about-section">
+   <h4>👑 Meet Our Owners</h4>
+
+   <div class="owner-card">
+    <div class="owner-avatar">👨</div>
+    <div class="owner-info">
+     <div class="owner-name">Md. Bulbul Ahmed</div>
+     <div class="owner-role">Founder</div>
+     <a class="owner-facebook" href="https://www.facebook.com/Mohammadsheikh0" target="_blank" rel="noopener noreferrer">📘 Facebook Profile ↗</a>
+    </div>
+   </div>
+
+   <div class="owner-card">
+    <div class="owner-avatar">👨</div>
+    <div class="owner-info">
+     <div class="owner-name">Sujoy Hasan Joy</div>
+     <div class="owner-role">CEO</div>
+     <a class="owner-facebook" href="https://www.facebook.com/sujoyhasanjoy" target="_blank" rel="noopener noreferrer">📘 Facebook Profile ↗</a>
+    </div>
+   </div>
+  </div>
+
+  <button class="modal-secondary" id="closeAbout" style="margin-top:16px">বন্ধ করো</button>
+ </div>
+</div>
+
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInAnonymously,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -263,12 +351,14 @@ const NAME_KEY="heyu_nickname";
 const BLOCK_KEY="heyu_blocked";
 try{blocked=JSON.parse(localStorage.getItem(BLOCK_KEY)||"{}")}catch{blocked={}}
 
-/* SCREEN & CONFESSION TABS */
+/* SCREEN */
 function showScreen(name){
+ $("app").classList.remove("feed-scrolling");
  $("chatScreen").classList.toggle("active",name==="chat");
  $("confessionScreen").classList.toggle("active",name==="confession");
 }
 function switchConfessionTab(tab){
+ $("app").classList.remove("feed-scrolling");
  const isPost=tab==="post";
  $("postPanel").classList.toggle("active",isPost);
  $("feedPanel").classList.toggle("active",!isPost);
@@ -282,6 +372,7 @@ function openConfession(){
  $("dropdown").classList.remove("show");
  showScreen("confession");
  switchConfessionTab("feed");
+ $("feedPanel").scrollTop=0;
 }
 function openNickname(){
  $("nickname").value=localStorage.getItem(NAME_KEY)||"";
@@ -308,10 +399,36 @@ $("backButton").onclick=()=>{
  showScreen("chat");
  if(!joined)enterChat();
 };
+$("feedExit").onclick=()=>{
+ $("app").classList.remove("feed-scrolling");
+ $("feedPanel").scrollTop=0;
+};
 $("menuButton").onclick=()=>$("dropdown").classList.toggle("show");
 document.addEventListener("click",e=>{
  if(!e.target.closest(".menu-wrap"))$("dropdown").classList.remove("show");
 });
+
+/* FULL SCREEN FEED ON SCROLL */
+let scrollTimer=null;
+$("feedPanel").addEventListener("scroll",()=>{
+ const panel=$("feedPanel");
+ if(panel.scrollTop>35){
+  $("app").classList.add("feed-scrolling");
+ }else{
+  $("app").classList.remove("feed-scrolling");
+ }
+ clearTimeout(scrollTimer);
+ scrollTimer=setTimeout(()=>{
+  if(panel.scrollTop<=35)$("app").classList.remove("feed-scrolling");
+ },120);
+},{passive:true});
+
+/* ABOUT */
+$("aboutButton").onclick=()=>{
+ $("dropdown").classList.remove("show");
+ $("aboutModal").classList.add("show");
+};
+$("closeAbout").onclick=()=>$("aboutModal").classList.remove("show");
 
 /* VISITOR STATISTICS */
 function localDateKeys(){
@@ -497,12 +614,100 @@ async function postConfession(){
   $("charCount").textContent="0";
   alert("তোমার Confession পোস্ট হয়েছে! ❤️");
   switchConfessionTab("feed");
+  $("feedPanel").scrollTop=0;
  }catch(e){
   console.error("Confession post error:",e);
-  alert("পোস্ট হয়নি। Firebase Rules আপডেট করতে হবে।");
+  alert("পোস্ট হয়নি। Firebase Rules পরীক্ষা করো।");
  }finally{$("postButton").disabled=false}
 }
 $("postButton").onclick=postConfession;
+
+/* COMMENTS */
+function createComment(id,commentId,c){
+ const item=document.createElement("div");
+ item.className="comment-item";
+
+ const name=document.createElement("div");
+ name.className="comment-name";
+ name.textContent=c.nickname||"HeyU User";
+
+ const text=document.createElement("div");
+ text.className="comment-text";
+ text.textContent=c.text||"";
+
+ const date=document.createElement("div");
+ date.className="comment-date";
+ date.textContent=c.createdAt?new Date(c.createdAt).toLocaleString("bn-BD"):"";
+
+ item.append(name,text,date);
+
+ if(c.uid===uid){
+  const del=document.createElement("button");
+  del.className="comment-delete";
+  del.textContent="নিজের কমেন্ট মুছুন";
+  del.onclick=async()=>{
+   if(!confirm("এই কমেন্টটি মুছে ফেলতে চাও?"))return;
+   try{
+    await remove(ref(db,`confessions/${id}/comments/${commentId}`));
+   }catch(e){
+    console.error(e);
+    alert("কমেন্ট মুছতে পারিনি।");
+   }
+  };
+  item.append(del);
+ }
+ return item;
+}
+
+function listenComments(id,list){
+ const commentsRef=ref(db,`confessions/${id}/comments`);
+ onValue(commentsRef,snap=>{
+  list.innerHTML="";
+  const comments=snap.val()||{};
+  const entries=Object.entries(comments)
+   .filter(([key,c])=>c&&typeof c.text==="string")
+   .sort((a,b)=>(Number(a[1].createdAt)||0)-(Number(b[1].createdAt)||0));
+
+  if(!entries.length){
+   const empty=document.createElement("div");
+   empty.className="empty";
+   empty.textContent="এখনো কোনো কমেন্ট নেই। প্রথম কমেন্টটি করো! 💬";
+   list.append(empty);
+  }else{
+   entries.forEach(([commentId,c])=>{
+    list.append(createComment(id,commentId,c));
+   });
+  }
+ },error=>{
+  console.error("Comment read error:",error);
+  list.textContent="কমেন্ট লোড করা যায়নি।";
+ });
+}
+
+async function sendComment(id,input,button){
+ const text=input.value.trim();
+ if(!text)return alert("কমেন্ট লিখো।");
+ if(text.length>500)return alert("কমেন্ট ৫০০ অক্ষরের মধ্যে রাখো।");
+ if(!uid)return alert("সংযোগ হচ্ছে, একটু অপেক্ষা করো।");
+
+ const commentNickname=(localStorage.getItem(NAME_KEY)||"HeyU User").trim().slice(0,20);
+ button.disabled=true;
+ try{
+  const newComment=push(ref(db,`confessions/${id}/comments`));
+  await set(newComment,{
+   uid,
+   nickname:commentNickname||"HeyU User",
+   text,
+   createdAt:Date.now()
+  });
+  input.value="";
+ }catch(e){
+  console.error("Comment send error:",e);
+  alert("কমেন্ট পাঠানো যায়নি। Firebase Rules-এ Comments permission যোগ করো।");
+ }finally{
+  button.disabled=false;
+ }
+}
 
 /* FEED */
 function renderPosts(data){
@@ -510,27 +715,35 @@ function renderPosts(data){
  const entries=Object.entries(data||{})
   .filter(([id,p])=>p&&typeof p==="object"&&typeof p.text==="string")
   .sort((a,b)=>(Number(b[1].createdAt)||0)-(Number(a[1].createdAt)||0));
+
  if(!entries.length){
   area.innerHTML='<div class="empty">এখনো কোনো Confession নেই। প্রথম গল্পটি তোমার হতে পারে। 💗</div>';
   return;
  }
+
  entries.forEach(([id,p])=>{
   const card=document.createElement("article");card.className="post";
+
   const top=document.createElement("div");top.className="post-top";
   const category=document.createElement("span");category.className="post-category";category.textContent=p.category||"Confession";
   const date=document.createElement("span");date.className="post-date";
   date.textContent=p.createdAt?new Date(p.createdAt).toLocaleDateString("bn-BD"):"";
   top.append(category,date);card.append(top);
+
   if(p.recipient){
    const to=document.createElement("div");to.className="post-recipient";
    to.textContent="💌 যার জন্য: "+p.recipient;card.append(to);
   }
+
   const text=document.createElement("div");text.className="post-text";text.textContent=p.text;card.append(text);
+
   if(p.place){
    const place=document.createElement("div");place.className="post-place";
    place.textContent="📍 "+p.place;card.append(place);
   }
+
   const reactions=document.createElement("div");reactions.className="reactions";
+
   ["❤️","😢","😮"].forEach(emoji=>{
    const users=(p.reactions||{})[emoji]||{};
    const selected=!!users[uid];
@@ -544,9 +757,56 @@ function renderPosts(data){
    };
    reactions.append(b);
   });
-  card.append(reactions);area.append(card);
+
+  const commentCount=Object.keys(p.comments||{}).length;
+  const commentToggle=document.createElement("button");
+  commentToggle.className="comment-toggle";
+  commentToggle.textContent="💬 Comment "+commentCount;
+  reactions.append(commentToggle);
+  card.append(reactions);
+
+  const commentArea=document.createElement("div");
+  commentArea.className="comment-area";
+
+  const commentList=document.createElement("div");
+  commentList.className="comment-list";
+  commentArea.append(commentList);
+
+  const commentForm=document.createElement("form");
+  commentForm.className="comment-form";
+
+  const commentInput=document.createElement("input");
+  commentInput.className="comment-input";
+  commentInput.maxLength=500;
+  commentInput.placeholder="তোমার কমেন্ট লিখো...";
+
+  const commentSend=document.createElement("button");
+  commentSend.className="comment-send";
+  commentSend.type="submit";
+  commentSend.textContent="পাঠাও";
+
+  commentForm.append(commentInput,commentSend);
+  commentArea.append(commentForm);
+  card.append(commentArea);
+
+  let commentsStarted=false;
+  commentToggle.onclick=()=>{
+   const opened=commentArea.classList.toggle("open");
+   if(opened&&!commentsStarted){
+    commentsStarted=true;
+    listenComments(id,commentList);
+   }
+  };
+
+  commentForm.onsubmit=e=>{
+   e.preventDefault();
+   sendComment(id,commentInput,commentSend);
+  };
+
+  area.append(card);
  });
 }
+
 function listenConfessions(){
  if(confessionUnsub){confessionUnsub();confessionUnsub=null}
  const area=$("posts");
@@ -572,4 +832,4 @@ onAuthStateChanged(auth,async user=>{
 });
 </script>
 </body>
- </html>
+                                     </html>
