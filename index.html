@@ -149,7 +149,7 @@ import{getAuth,onAuthStateChanged,setPersistence,browserLocalPersistence,createU
 import{getDatabase,ref,push,set,update,get,remove,onValue,onDisconnect}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCF-CrooRb7KQ2Em9wC_eSoF9jQ1n4dcgE",
+ apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35aP4",
  authDomain:"blood-network-9189f.firebaseapp.com",
  databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",
  projectId:"blood-network-9189f",
@@ -171,7 +171,7 @@ const show=id=>$(id).classList.add("show"),hide=id=>$(id).classList.remove("show
 const avatar=url=>url?`<img src="${esc(url)}" alt="">`:"♥";
 
 function go(id,addHistory=true){
- if(!$ (id))return;
+ if(!$(id))return;
  if(addHistory&&id!==currentPage){
   history.pushState({heyuPage:id},"","#"+id);
   pageStack.push(id);
