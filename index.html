@@ -3,103 +3,135 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#7650c8">
+<meta name="theme-color" content="#6542b5">
 <meta name="description" content="HeyU — অনুভূতির গল্প, নতুন সংযোগ">
-<link rel="manifest" href="/manifest.json">
+<title>HeyU — অনুভূতির গল্প, নতুন সংযোগ</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<title>HeyU — অনুভূতির গল্প, নতুন সংযোগ</title>
 <style>
-:root{--purple:#7650c8;--purple2:#9876df;--lav:#eee7fb;--lav2:#f7f3fc;--pink:#f9edf5;--bg:#f5f1fa;--paper:#fff;--ink:#2d2639;--muted:#82798f;--line:#eae3f1;--shadow:0 8px 28px #49336b0c;--danger:#bd4962}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--ink)}body{font-size:15px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}.hidden{display:none!important}
-body.dark{--bg:#171321;--paper:#211b2d;--ink:#f3edf9;--muted:#b4a9c2;--line:#382d48;--lav:#352747;--lav2:#2b2338;--pink:#392637;--shadow:0 8px 28px #0003}
-.app{max-width:900px;min-height:100dvh;margin:auto;background:var(--bg);display:flex;flex-direction:column}
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(14px);padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:32px;font-weight:700;line-height:1;color:var(--purple);letter-spacing:-1px}.tagline{font-size:12px;color:var(--muted);margin-top:3px}.head-actions{display:flex;gap:8px}.iconbtn{width:40px;height:40px;border:0;border-radius:14px;background:var(--lav);color:var(--purple);font-size:19px}
-nav{position:sticky;top:65px;z-index:9;display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:var(--paper);border-bottom:1px solid var(--line);scrollbar-width:none}nav::-webkit-scrollbar{display:none}nav button{white-space:nowrap;border:0;border-radius:13px;padding:9px 15px;background:var(--lav2);color:var(--muted);font-weight:600}nav button.active{background:linear-gradient(135deg,var(--purple),var(--purple2));color:white}
-main{flex:1;min-height:65vh}.screen{display:none;max-width:850px;margin:auto;padding-bottom:30px}.screen.active{display:block}.hero{padding:23px 17px 8px}.hero h1,.hero h2{margin:0;font-size:25px}.hero p{margin:4px 0;color:var(--muted)}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:15px;margin:12px;box-shadow:var(--shadow)}.composer{display:flex;gap:10px;align-items:center}.avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:var(--lav);color:var(--purple);overflow:hidden;font-size:20px}.avatar img{width:100%;height:100%;object-fit:cover}.composer button{flex:1;text-align:left;padding:13px 16px;border:0;border-radius:25px;background:var(--lav2);color:var(--muted)}
-.post{background:var(--paper);border:1px solid var(--line);border-radius:19px;margin:12px;padding:16px;box-shadow:var(--shadow)}.posthead{display:flex;align-items:center;gap:10px}.postwho{flex:1;min-width:0}.postname{font-weight:700}.meta{font-size:12px;color:var(--muted)}.posttext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;margin:13px 0}.postphoto{width:100%;max-height:440px;object-fit:cover;border-radius:14px}.pill{display:inline-block;padding:4px 10px;border-radius:20px;background:var(--lav);color:var(--purple);font-size:12px;margin-top:7px}.counts{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding:10px 0}.actions{display:flex;gap:7px;padding-top:9px}.actions button{flex:1;border:0;border-radius:11px;background:var(--lav2);color:var(--muted);padding:9px 3px}.actions button.selected{background:var(--lav);color:var(--purple)}.comments{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}.comment{background:var(--lav2);padding:10px;border-radius:12px;margin:8px 0}.comment p{margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}.reply{margin:7px 0 0 14px;border-left:2px solid var(--purple2);padding:8px;background:var(--paper);border-radius:8px;font-size:13px}
-.field{display:block;width:100%;padding:12px 13px;margin:7px 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);outline:none;min-width:0}.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #7650c81c}textarea.field{min-height:125px;resize:vertical}label{font-size:13px;font-weight:600;color:var(--muted)}.primary,.secondary,.danger{border:0;border-radius:12px;padding:10px 15px;font-weight:600}.primary{background:linear-gradient(135deg,var(--purple),var(--purple2));color:white}.secondary{background:var(--lav);color:var(--purple);border:1px solid var(--line)}.danger{background:#fae9ed;color:var(--danger)}.wide{width:100%}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:8px;align-items:center}.row>*{min-width:0}.empty{text-align:center;padding:35px 16px;color:var(--muted);line-height:1.8}
-.profile-cover{height:118px;background:linear-gradient(130deg,#d9c8f5,#f6dce9,#eee5fb);border-radius:18px 18px 0 0}.profile-head{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin:12px}.profile-info{text-align:center;padding:0 16px 17px}.profile-info .avatar{width:84px;height:84px;margin:-42px auto 8px;border:4px solid var(--paper);font-size:29px}.profile-info h2{margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px}.stat{background:var(--lav2);border:1px solid var(--line);border-radius:14px;text-align:center;padding:11px 4px;color:var(--muted);font-size:12px}.stat b{display:block;font-size:22px;color:var(--purple)}
-.item{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--line)}.item:last-child{border:0}.iteminfo{flex:1;min-width:0}.chatbox{min-height:220px;max-height:55vh;overflow:auto;padding:10px}.bubble{max-width:84%;width:max-content;background:var(--lav2);border-radius:15px;padding:10px 13px;margin:8px 0;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:var(--lav)}.bubble small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.chatbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--paper)}.chatbar input{flex:1;margin:0}.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.menu-grid button{text-align:left;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--lav2);color:var(--ink)}.menu-grid b{display:block;color:var(--purple)}footer{text-align:center;padding:13px;color:var(--muted);font-size:11px}
-.overlay{display:none;position:fixed;inset:0;z-index:50;background:#160d25b8;backdrop-filter:blur(5px);align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}.modal{width:min(460px,100%);max-height:91dvh;overflow:auto;background:var(--paper);border-radius:21px;padding:21px;box-shadow:0 20px 60px #0003}.modal h2{text-align:center;color:var(--purple);margin:0 0 5px}.modal .muted{text-align:center}.letter{line-height:2;white-space:pre-wrap;background:var(--lav2);padding:17px;border-radius:15px}
-@media(min-width:700px){.screen{padding-left:14px;padding-right:14px}.post{margin:13px 12px}.app{box-shadow:0 0 35px #2a17420b}}
-
-/* HeyU premium visual refresh */
-:root{--purple:#6541b8;--purple2:#9670e8;--lav:#eee8ff;--lav2:#f8f5ff;--pink:#ffeaf3;--bg:#f5f3fa;--paper:#fff;--ink:#282238;--muted:#817a91;--line:#ece7f3;--shadow:0 12px 34px rgba(53,35,86,.075);--danger:#c94c68}
-*{-webkit-tap-highlight-color:transparent}html,body{width:100%;max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:pan-x pan-y}body{font-size:15px;letter-spacing:.05px}button,input,textarea,select{font-size:16px}button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}button:active{transform:scale(.97)}
-.app{max-width:980px;min-height:100dvh;background:linear-gradient(180deg,#f8f6fc 0%,#f3eff9 100%)}
-header{padding:14px 18px;background:rgba(255,255,255,.92);border-bottom:1px solid #eee8f5;box-shadow:0 4px 20px rgba(54,37,83,.035)}
-.brand-wrap{display:flex;align-items:center;gap:10px}.brand-mark{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#6742bd,#a27bea);color:#fff;font-size:25px;font-weight:700;box-shadow:0 7px 16px #7650c833}.brand{font-size:30px;font-weight:700;letter-spacing:-1.2px;background:linear-gradient(100deg,#5835a9,#9a72e5);-webkit-background-clip:text;background-clip:text;color:transparent}.tagline{font-size:12px;color:#82798f;margin-top:2px}.head-actions{gap:9px}.iconbtn{width:43px;height:43px;border-radius:15px;background:#f0eaff;color:#6743b9;border:1px solid #e6dcfa;box-shadow:0 4px 10px #4c31850d;font-size:19px}.iconbtn.letter-btn{background:linear-gradient(145deg,#fff0f6,#f4eaff);color:#a64e89;border-color:#f2ddeb}
-nav{top:70px;padding:10px 14px;background:rgba(255,255,255,.96);gap:8px;border-bottom:1px solid #eee8f5}nav button{padding:10px 17px;border-radius:14px;background:#f5f1fb;color:#756c83;font-size:14px}nav button.active{background:linear-gradient(120deg,#6240b5,#9570e5);box-shadow:0 7px 16px #7650c833;color:white}
-main{width:100%}.screen{max-width:900px;padding-bottom:36px}.hero{padding:27px 18px 12px}.hero h1,.hero h2{font-size:27px;letter-spacing:-.25px;color:#2c2440}.hero p{font-size:14px;color:#847b92;line-height:1.7}.panel,.post{border-radius:22px;border:1px solid rgba(230,222,241,.9);box-shadow:var(--shadow);padding:17px;margin:13px;background:#fff}.composer{padding:15px;border-radius:20px}.composer button{background:#f6f2fc;border:1px solid #eee7f6;padding:14px 17px;color:#82798e}
-.primary{background:linear-gradient(115deg,#6240b5,#956ee2);color:#fff;border:0;box-shadow:0 7px 15px #6845ba2c;border-radius:14px;padding:11px 17px}.secondary{background:linear-gradient(135deg,#fff,#f5f0ff);color:#6743b9;border:1px solid #e7ddf7;border-radius:14px;padding:10px 15px;box-shadow:0 4px 10px #5e3e8e0c}.danger{border-radius:13px}.field{border-radius:14px;padding:13px 14px;border-color:#e9e2f1;background:#fff}.field:focus{border-color:#8c69d2;box-shadow:0 0 0 4px #7650c817}.post{padding:18px}.posttext{font-size:16px;line-height:1.9;color:#393248}.actions button{padding:11px 5px;border-radius:13px;background:#f6f3fb;color:#6e6380;font-weight:600}.actions button.selected{background:#eee7ff;color:#6944ba}.pill{background:#f0eaff;color:#6844b9;border-radius:30px;padding:5px 12px}.profile-head{border-radius:22px;box-shadow:var(--shadow)}.profile-cover{height:145px;background:linear-gradient(120deg,#6e4abc,#b38fe8 55%,#f4c9df)!important}.profile-info h2{font-size:23px}.stats{gap:10px}.stat{background:linear-gradient(145deg,#fff,#f7f3ff);border-radius:17px;padding:14px 5px}.stat b{color:#6944b9}.menu-grid button{border-radius:17px;background:linear-gradient(145deg,#fff,#f7f3fc);padding:16px;border-color:#eee7f5;box-shadow:0 5px 14px #4b34730b}.menu-grid b{color:#6742b8}.modal{border-radius:25px;padding:23px}.letter{background:linear-gradient(145deg,#faf7ff,#fff3f8);border:1px solid #f0e6f4}.about-card{background:linear-gradient(135deg,#fff,#f7f2ff);border:1px solid #e9e0f4;border-radius:20px;padding:18px;margin:13px;box-shadow:var(--shadow)}.about-card h3{margin:0 0 8px;color:#6843b9}.about-card p{line-height:1.85;color:#6f667d}.about-links{display:flex;flex-wrap:wrap;gap:9px}.about-links a{display:inline-flex;padding:9px 13px;border-radius:12px;background:#eee8ff;color:#6440b5;font-weight:600}
-.home-ai{margin:13px;padding:19px;border-radius:23px;background:radial-gradient(circle at 90% 10%,#b99be9 0,transparent 34%),linear-gradient(120deg,#35205f,#6845b6 60%,#946fe0);color:#fff;position:relative;overflow:hidden;box-shadow:0 14px 30px #4e328c35}.home-ai:after{content:'✦';position:absolute;right:20px;top:12px;font-size:66px;color:#ffffff24}.home-ai .ai-kicker{font-size:11px;letter-spacing:1.5px;color:#e6d9ff;font-weight:700}.home-ai h3{font-size:22px;margin:5px 0;color:#fff}.home-ai p{max-width:75%;font-size:13px;line-height:1.7;color:#eee6ff;margin:0 0 13px}.home-ai button{position:relative;z-index:1;background:#fff;color:#6540b5;border:0;border-radius:13px;padding:10px 17px;font-weight:700;box-shadow:0 6px 15px #1d123344}
-footer{color:#9991a7;padding:18px}.empty{color:#898096}
-@media(min-width:700px){.hero{padding-left:22px}.post{margin:14px 16px}.home-ai{margin:14px 16px;padding:23px}.panel{margin:14px 16px}}
-@media(max-width:390px){.brand{font-size:27px}.brand-mark{width:39px;height:39px}.iconbtn{width:40px;height:40px}nav button{padding:9px 13px;font-size:13px}}
-
-/* HeyU signature redesign — warm editorial, layered lavender, refined cards */
-:root{--purple:#6542b5;--purple2:#9878df;--lav:#eee8fb;--lav2:#f8f5fc;--pink:#fcecf4;--bg:#f2eff8;--paper:#fff;--ink:#292238;--muted:#82798f;--line:#ebe5f2;--shadow:0 14px 38px rgba(48,31,78,.075)}
-body{background:radial-gradient(ellipse at 8% 0%,#e8def9 0,transparent 34%),radial-gradient(ellipse at 95% 22%,#f9e6f0 0,transparent 29%),#f3f0f8}
-.app{max-width:1040px;background:transparent;box-shadow:0 0 70px rgba(61,39,95,.055)}
-header{padding:15px 20px;background:rgba(255,255,255,.88);backdrop-filter:blur(22px);border-bottom:1px solid rgba(231,223,241,.8);box-shadow:0 8px 28px rgba(56,39,82,.045)}
-.brand-wrap{gap:12px}.brand-mark{width:46px;height:46px;border-radius:17px;background:linear-gradient(145deg,#4d2c91,#8e6bd6 68%,#c0a7ef);font-size:26px;box-shadow:0 9px 22px #6240ad40;position:relative}.brand-mark:after{content:"";position:absolute;inset:3px;border:1px solid #ffffff65;border-radius:14px}.brand{font-size:32px;letter-spacing:-1.4px}.tagline{font-size:12px;letter-spacing:.15px}
-.head-actions{gap:8px}.iconbtn{width:42px;height:42px;border-radius:15px;background:linear-gradient(145deg,#f5f0ff,#ece4fb);border:1px solid #e6ddf4;box-shadow:0 5px 14px #4c31850c}.iconbtn.letter-btn{background:linear-gradient(145deg,#fff3f7,#f5e9fb);color:#a24e8a;border-color:#f0dce9}
-nav{top:76px;margin:0 auto;width:100%;padding:11px 16px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);border-bottom:1px solid #eae3f1;gap:8px}nav button{padding:10px 17px;border-radius:14px;background:transparent;color:#81778f;font-weight:600}nav button.active{background:linear-gradient(120deg,#57349f,#8e6bd5);box-shadow:0 8px 18px #6542b533}
-.screen{max-width:920px}.hero{padding:30px 20px 13px}.hero h1,.hero h2{font-size:29px;line-height:1.25;letter-spacing:-.5px;color:#302544}.hero p{font-size:14px;line-height:1.85;max-width:620px}
-.panel,.post{border:1px solid rgba(230,222,240,.9);border-radius:24px;background:rgba(255,255,255,.94);box-shadow:0 13px 34px rgba(54,37,83,.065);padding:18px;margin:14px}.post{padding:19px}.posthead .avatar{box-shadow:0 0 0 4px #f5f0fc}.posttext{font-size:16px;line-height:1.95;color:#393149}.counts{border-color:#f0ebf5}.actions{gap:8px}.actions button{border:1px solid #eee8f4;background:#faf8fd;border-radius:13px;padding:11px 4px}.actions button.selected{background:#eee7fc;border-color:#e1d5f4;color:#6340b2}
-.composer{padding:15px;border-radius:21px}.composer .avatar{width:46px;height:46px;flex-basis:46px}.composer button{border-radius:16px;background:#f8f5fc;border:1px solid #eee7f5;padding:14px 16px}
-.primary,.secondary,.danger{border-radius:14px;padding:11px 17px;font-weight:700}.primary{background:linear-gradient(120deg,#5e3aaa,#8c68d1);box-shadow:0 8px 17px #6948b52b}.secondary{background:linear-gradient(145deg,#fff,#f4effb);border:1px solid #e8e0f2;color:#6341ad}.danger{background:#fff0f2;color:#b84962}.field{border-radius:15px;background:#fff;border:1px solid #e9e2f0;padding:13px 15px}.field:focus{border-color:#9b7cdb;box-shadow:0 0 0 4px #8e6bd51a}
-.home-ai{display:flex;align-items:center;gap:12px;margin:10px 14px 15px;padding:12px 14px;border-radius:19px;background:linear-gradient(110deg,#342052,#59408c 58%,#7960b0);box-shadow:0 10px 24px #4d367d28;min-height:78px}.home-ai:after{display:none}.ai-orb{width:43px;height:43px;flex:0 0 43px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#d9c7ff,#fff0fa);color:#6541ad;font-size:24px;box-shadow:inset 0 1px 0 #fff}.ai-copy{min-width:0;flex:1}.home-ai .ai-kicker{font-size:9px;letter-spacing:1.4px;color:#d9c9f8}.home-ai h3{font-size:16px;margin:1px 0 0;line-height:1.3}.home-ai p{font-size:11px;line-height:1.35;margin:2px 0 0;max-width:none;color:#e7def7}.home-ai button{flex:0 0 auto;padding:9px 12px;border-radius:12px;font-size:12px;box-shadow:none}
-.profile-head{border-radius:25px;overflow:hidden;box-shadow:var(--shadow);border:1px solid #e9e1f1}.profile-cover{height:160px;background:radial-gradient(circle at 80% 15%,#f6d8e8,transparent 30%),linear-gradient(120deg,#4f328d,#9677d6 55%,#d5b9ee)!important;position:relative}.profile-cover:after{content:"HeyU";position:absolute;right:20px;bottom:8px;font-size:38px;font-weight:700;color:#ffffff38;letter-spacing:-2px}.profile-info{padding-bottom:20px}.profile-info .avatar{width:90px;height:90px;box-shadow:0 6px 20px #3d2a5a22}.stats{gap:10px}.stat{border-radius:18px;background:linear-gradient(145deg,#fff,#f7f3fc);border:1px solid #eee8f4;padding:15px 5px}.stat b{font-size:24px;color:#6341b0}
-.menu-grid button{border-radius:18px;background:linear-gradient(145deg,#fff,#f7f3fb);padding:17px;border:1px solid #eee7f3;box-shadow:0 7px 18px #47316e0b}.about-card{border-radius:24px;padding:20px;margin:14px;background:linear-gradient(145deg,#fff 0%,#f8f4fd 72%,#fff3f7);border:1px solid #eae2f1;box-shadow:var(--shadow)}.about-card h3{font-size:20px;letter-spacing:-.2px}.about-card p{font-size:14px;line-height:1.95}.about-links a{border-radius:13px;background:#eee8fa;border:1px solid #e5dcf3;text-decoration:none;font-size:13px}.modal{border-radius:26px;border:1px solid #eee7f3;box-shadow:0 24px 80px #160d2545}.overlay{background:rgba(28,18,44,.62);backdrop-filter:blur(9px)}
-footer{padding:22px;color:#8c829a}
-@media(max-width:480px){header{padding:12px 13px}.brand{font-size:29px}.hero{padding:24px 16px 10px}.hero h1,.hero h2{font-size:25px}.home-ai{margin:9px 12px 13px;padding:11px 12px;gap:10px}.ai-orb{width:39px;height:39px;flex-basis:39px}.home-ai h3{font-size:15px}.home-ai button{padding:8px 10px;font-size:11px}.panel,.post{margin:11px 12px;padding:15px}.actions button{font-size:12px}}
-
-
-/* Final polish: compact AI, feature icons and founder cards */
-.home-ai{margin:9px 13px 13px;padding:10px 12px;min-height:0;border-radius:17px;gap:10px;box-shadow:0 7px 22px rgba(72,45,122,.08)}
-.home-ai .ai-orb{width:34px;height:34px;min-width:34px;font-size:16px;border-radius:12px}
-.home-ai .ai-kicker{font-size:9px;letter-spacing:1.2px}
-.home-ai h3{font-size:14px;margin:0;line-height:1.25}
-.home-ai p{font-size:11px;margin:1px 0 0}
-.home-ai>button{padding:7px 10px;border-radius:11px;font-size:11px;white-space:nowrap}
-nav button{display:inline-flex;align-items:center;gap:6px}
-.nav-ico{font-size:14px;line-height:1}
-.feature-title{display:flex;align-items:center;gap:8px}
-.feature-title .mini-ico{width:28px;height:28px;display:inline-grid;place-items:center;border-radius:10px;background:var(--lav);color:var(--purple);font-size:14px}
-.about-team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:14px}
-.team-card{min-width:0;text-align:center;padding:15px 9px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--paper),var(--lav2));box-shadow:var(--shadow)}
-.team-avatar{width:68px;height:68px;margin:0 auto 9px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#6844bd,#b89be9);color:#fff;font-size:22px;font-weight:700;border:3px solid #fff;box-shadow:0 5px 15px #6743b52b}
-.team-card h4{font-size:14px;margin:0 0 2px;line-height:1.4;overflow-wrap:anywhere}
-.team-card p{font-size:11px;margin:0 0 9px;color:var(--muted)}
-.team-card a{display:inline-flex;align-items:center;gap:5px;padding:7px 9px;border-radius:10px;background:var(--lav);color:var(--purple);font-size:11px;font-weight:700;text-decoration:none}
-.about-card h3{display:flex;align-items:center;gap:8px}
-.menu-grid button{display:flex;flex-direction:column;gap:6px;min-height:82px}
-.menu-grid button b{display:flex;align-items:center;gap:7px}
-@media(max-width:360px){.about-team{grid-template-columns:1fr}.team-card{display:flex;align-items:center;text-align:left;gap:10px}.team-avatar{margin:0;flex:0 0 54px;width:54px;height:54px}.team-card a{margin-left:auto}}
-
+:root{--p:#6542b5;--p2:#9878df;--bg:#f3eff9;--card:#fff;--ink:#30263e;--muted:#81778e;--line:#ebe4f2;--soft:#f4effb;--shadow:0 12px 34px #39245d10}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(circle at 5% 0%,#e8def9,transparent 35%),radial-gradient(circle at 95% 20%,#f9e6f0,transparent 30%),var(--bg);font-family:'Hind Siliguri',sans-serif;color:var(--ink);font-size:15px}
+body.dark{--bg:#171321;--card:#241d30;--ink:#f5effb;--muted:#b9adc7;--line:#3c304c;--soft:#342a43;background:#171321}
+button,input,textarea,select{font:inherit;font-size:16px}button{cursor:pointer}button:disabled{opacity:.5}.hidden{display:none!important}
+.app{max-width:1000px;min-height:100dvh;margin:auto}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(18px);padding:12px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brandwrap{display:flex;align-items:center;gap:10px}.mark{width:43px;height:43px;border-radius:15px;background:linear-gradient(140deg,#4e2d91,#a080e5);color:white;display:grid;place-items:center;font-size:25px;font-weight:bold}.brand{font-size:30px;font-weight:700;color:var(--p);line-height:1}.tag{font-size:12px;color:var(--muted)}
+.headactions{display:flex;gap:7px}.icon{width:41px;height:41px;border:1px solid var(--line);border-radius:14px;background:var(--soft);color:var(--p);font-size:19px}
+nav{position:sticky;top:67px;z-index:9;display:flex;gap:6px;overflow:auto;padding:9px;background:var(--card);border-bottom:1px solid var(--line);scrollbar-width:none}
+nav button{white-space:nowrap;border:0;border-radius:12px;background:var(--soft);color:var(--muted);padding:9px 13px;font-weight:600}
+nav button.active{background:linear-gradient(120deg,var(--p),var(--p2));color:white}
+main{max-width:900px;margin:auto}.screen{display:none;padding-bottom:30px}.screen.active{display:block}
+.hero{padding:24px 17px 10px}.hero h2,.hero h1{margin:0;font-size:25px}.hero p{color:var(--muted);margin:5px 0;line-height:1.7}
+.panel,.post{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:15px;margin:12px;box-shadow:var(--shadow)}
+.field{display:block;width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);margin:7px 0 13px;outline:none}
+textarea.field{min-height:120px;resize:vertical}.field:focus{border-color:var(--p);box-shadow:0 0 0 3px #7650c81c}
+label{font-size:13px;color:var(--muted);font-weight:600}
+.primary,.secondary,.danger{border:0;border-radius:12px;padding:10px 15px;font-weight:700}
+.primary{background:linear-gradient(120deg,var(--p),var(--p2));color:white;box-shadow:0 6px 14px #6845ba2a}
+.secondary{background:var(--soft);color:var(--p);border:1px solid var(--line)}
+.danger{background:#fae9ed;color:#b84962}.wide{width:100%}
+.muted,.meta{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;gap:8px}.row>*{min-width:0}
+.avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;background:var(--soft);color:var(--p);display:grid;place-items:center;overflow:hidden;font-size:20px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.composer{display:flex;align-items:center;gap:10px}.composer button{flex:1;text-align:left;border:0;border-radius:15px;padding:14px;background:var(--soft);color:var(--muted)}
+.posthead{display:flex;align-items:center;gap:10px}.postwho{flex:1;min-width:0}.postname{font-weight:700}
+.posttext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.9;margin:13px 0}
+.postphoto{width:100%;max-height:430px;object-fit:cover;border-radius:14px}
+.pill{display:inline-block;background:var(--soft);color:var(--p);padding:4px 10px;border-radius:20px;font-size:12px;margin:5px 0}
+.counts{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;color:var(--muted);font-size:12px}
+.actions{display:flex;gap:6px;padding-top:9px}.actions button{flex:1;border:0;border-radius:11px;background:var(--soft);color:var(--muted);padding:10px 2px;font-size:13px}.actions button.selected{color:var(--p);background:#eee7fc}
+.comments{border-top:1px solid var(--line);margin-top:10px;padding-top:10px}.comment{background:var(--soft);padding:10px;border-radius:12px;margin:8px 0}.comment p{margin:4px 0;white-space:pre-wrap}.reply{margin:7px 0 0 12px;padding:8px;border-left:2px solid var(--p2);font-size:13px}
+.empty{text-align:center;padding:30px 12px;color:var(--muted);line-height:1.8}
+.home-ai{display:flex;align-items:center;gap:10px;margin:10px 12px;padding:12px;border-radius:17px;background:linear-gradient(110deg,#342052,#59408c,#7960b0);color:white}
+.ai-orb{width:39px;height:39px;flex:0 0 39px;border-radius:13px;background:#eee5ff;color:#6541ad;display:grid;place-items:center;font-size:22px}
+.ai-copy{flex:1;min-width:0}.ai-copy small{font-size:9px;letter-spacing:1px;color:#e0d4fa}.ai-copy b{display:block;font-size:15px}.ai-copy p{font-size:11px;margin:0;color:#e9e0f8}
+.home-ai button{border:0;border-radius:10px;padding:8px 11px;background:white;color:#6542b5;font-weight:bold}
+.item{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.iteminfo{flex:1;min-width:0}
+.profile-head{margin:12px;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.cover{height:140px;background:linear-gradient(120deg,#4f328d,#9677d6,#f0c8df)}
+.profile-info{text-align:center;padding:0 15px 18px}.profile-info .avatar{width:86px;height:86px;margin:-42px auto 8px;border:4px solid var(--card);font-size:28px}
+.profile-info h2{margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px}.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:center;padding:12px 3px;color:var(--muted);font-size:12px}.stat b{display:block;color:var(--p);font-size:22px}
+.about-card{background:var(--card);border:1px solid var(--line);border-radius:20px;margin:12px;padding:17px;box-shadow:var(--shadow)}.about-card p{line-height:1.8;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.teamcard{text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:15px;padding:12px 5px}.teamavatar{width:55px;height:55px;margin:auto auto 7px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--p),var(--p2));color:white;font-size:20px;font-weight:bold}.teamcard b{font-size:12px;overflow-wrap:anywhere}.teamcard p{font-size:11px;margin:2px}.teamcard a,.aboutlink{display:inline-block;margin-top:6px;text-decoration:none;color:var(--p);background:var(--card);padding:6px 9px;border-radius:9px;font-size:11px}
+.chatbox{min-height:200px;max-height:55vh;overflow:auto;padding:10px}.bubble{max-width:85%;width:max-content;background:var(--soft);padding:10px 12px;border-radius:14px;margin:7px 0;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#e9defa;color:#39235d}.bubble small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+.chatbar{display:flex;gap:7px;padding:9px;border-top:1px solid var(--line)}.chatbar input{flex:1;margin:0;min-width:0}
+.overlay{display:none;position:fixed;inset:0;z-index:50;background:#160d25a8;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}
+.modal{width:min(350px,100%);max-height:90dvh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:19px;box-shadow:0 20px 60px #0003}
+.modal h2{text-align:center;color:var(--p);margin:0 0 5px}.modal .muted{text-align:center}
+.letter{white-space:pre-wrap;line-height:1.9;background:var(--soft);padding:14px;border-radius:14px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:11px}
+@media(min-width:700px){.screen{padding:0 12px 30px}.panel,.post{margin:14px}.home-ai{margin:12px 14px}}
+@media(max-width:380px){nav button{padding:8px 10px;font-size:13px}.team{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <div class="app">
-<header><div class="brand-wrap"><div class="brand-mark">H</div><div><div class="brand">HeyU</div><div class="tagline">অনুভূতির গল্প, নতুন সংযোগ</div></div></div><div class="head-actions"><button class="iconbtn" id="bell" aria-label="Notifications" title="Notifications">♧</button><button class="iconbtn letter-btn" id="letterTop" aria-label="A Letter to You" title="A Letter to You">✉</button><button class="iconbtn" id="menu" aria-label="Menu" title="Menu">☷</button></div></header>
-<nav id="nav"><button class="active" data-page="feed"><span class="nav-ico">⌂</span>Feed</button><button data-page="friends"><span class="nav-ico">♧</span>Friends</button><button data-page="create"><span class="nav-ico">✎</span>Post</button><button data-page="inbox"><span class="nav-ico">▣</span>Inbox</button><button data-page="profile"><span class="nav-ico">◉</span>Profile</button></nav>
+<header>
+ <div class="brandwrap"><div class="mark">H</div><div><div class="brand">HeyU</div><div class="tag">অনুভূতির গল্প, নতুন সংযোগ</div></div></div>
+ <div class="headactions"><button class="icon" id="bell">♧</button><button class="icon" id="letterTop">✉</button><button class="icon" id="menu">☷</button></div>
+</header>
+<nav id="nav">
+ <button class="active" data-page="feed">⌂ Feed</button><button data-page="friends">♧ Friends</button><button data-page="create">✎ Post</button><button data-page="inbox">▣ Inbox</button><button data-page="profile">◉ Profile</button>
+</nav>
 <main>
-<section class="screen active" id="feed"><div class="hero"><h1>যেখানে অনুভূতি পায় নিজের ভাষা</h1><p>তোমার গল্প, তোমার অনুভব—শেয়ার করো নিজের মতো করে।</p></div><div class="home-ai"><div class="ai-orb">✦</div><div class="ai-copy"><div class="ai-kicker">HEYU AI</div><h3>HeartSpace AI</h3><p>কথা বলো, মনটা হালকা করো।</p></div><button id="heartspaceHome" aria-label="HeartSpace AI খুলুন">খুলুন ↗</button></div><div class="panel composer"><div class="avatar" id="miniAvatar">♥</div><button id="compose">তোমার মনের কথা লিখবে?</button></div><div id="feedList"><div class="empty">পোস্ট লোড হচ্ছে...</div></div></section>
-<section class="screen" id="create"><div class="hero"><h2 class="feature-title"><span class="mini-ico">✎</span>নতুন Confession</h2><p>যা বলতে চাও, সম্মান ও যত্ন নিয়ে লিখো।</p></div><div class="panel"><label>ধরন</label><select id="category" class="field"><option>সাধারণ</option><option>ভালোবাসার</option><option>হারানো ভালোবাসা</option><option>একতরফা অনুভূতি</option><option>গোপন মনের কথা</option></select><label>কার জন্য? (ঐচ্ছিক)</label><input id="recipient" class="field" maxlength="50" placeholder="নাম বা পরিচয়"><label>মনের কথা</label><textarea id="postText" class="field" maxlength="2000" placeholder="এখানে লিখো..."></textarea><label>ছবি (ঐচ্ছিক)</label><input id="postImage" class="field" type="file" accept="image/jpeg,image/png,image/webp"><label>স্থান (ঐচ্ছিক)</label><input id="place" class="field" maxlength="80" placeholder="যেমন: Gazipur"><label class="row"><input id="anonymous" type="checkbox" checked> পরিচয় গোপন রেখে পোস্ট করব</label><button id="publish" class="primary wide">প্রকাশ করো</button><p id="publishStatus" class="muted"></p></div></section>
-<section class="screen" id="friends"><div class="hero"><h2 class="feature-title"><span class="mini-ico">♧</span>Friends</h2><p>নতুন মানুষের সঙ্গে সম্মানজনক বন্ধুত্ব।</p></div><div class="panel"><input id="peopleSearch" class="field" maxlength="30" placeholder="নাম দিয়ে খুঁজো"><div id="people"></div><h3>Friend Requests</h3><div id="requests"></div><h3>আমার বন্ধুরা</h3><div id="friendList"></div></div></section>
-<section class="screen" id="inbox"><div class="hero"><h2 class="feature-title"><span class="mini-ico">▣</span>Inbox</h2><p>ব্যক্তিগত কথোপকথন শুধু বন্ধুদের সঙ্গে।</p></div><div id="inboxHome" class="panel"><h3>Private Messages</h3><div id="privateList"></div><h3>Community Chat</h3><p class="muted">সবার সঙ্গে সাধারণ আলোচনা।</p><button class="primary wide" id="openCommunity">Community Chat খুলুন</button></div><div id="privateView" class="panel hidden"><div class="row"><button class="secondary" id="backPrivate">←</button><b id="privateTitle">Chat</b></div><div id="privateMessages" class="chatbox"></div><div class="chatbar"><input id="privateInput" class="field" maxlength="1000" placeholder="মেসেজ লিখো"><button id="sendPrivate" class="primary">Send</button></div></div></section>
-<section class="screen" id="community"><div class="hero"><h2>Community Chat</h2><p>ব্যক্তিগত তথ্য প্রকাশ কোরো না।</p><button id="leaveCommunity" class="secondary">চ্যাট থেকে বের হও</button></div><div class="panel" style="padding:0"><div id="communityMessages" class="chatbox"></div><div class="chatbar"><input id="communityInput" class="field" maxlength="500" placeholder="মেসেজ লিখো"><button id="sendCommunity" class="primary">Send</button></div></div></section>
-<section class="screen" id="profile"><div class="profile-head"><div class="profile-cover" id="cover"></div><div class="profile-info"><div class="avatar" id="profileAvatar">♥</div><h2 id="profileName">HeyU Member</h2><p id="profileBio" class="muted"></p><p id="profileLocation" class="muted"></p><button id="editProfile" class="primary">প্রোফাইল সম্পাদনা</button><button id="shareProfile" class="secondary">Share Profile</button></div></div><div class="stats"><div class="stat"><b id="postCount">0</b>Posts</div><div class="stat"><b id="friendCount">0</b>Friends</div><div class="stat"><b id="commentCount">0</b>Comments</div></div><div class="panel"><h3>আমার পোস্ট</h3><div id="myPosts"></div></div><div class="about-card"><h3><span class="mini-ico">✦</span> HeyU সম্পর্কে</h3><p>HeyU হলো বাংলা কমিউনিটি, যেখানে মানুষ নিজের অনুভূতি, না-বলা কথা, স্মৃতি আর জীবনের গল্প শেয়ার করতে পারে। পরিচয়ের চেয়ে অনুভূতির মূল্য এখানে বেশি। পারস্পরিক সম্মান, সহমর্মিতা ও ব্যক্তিগত গোপনীয়তা বজায় রেখে সুন্দর একটি কমিউনিটি গড়ে তোলাই আমাদের লক্ষ্য।</p><p><b>অনুভূতির গল্প, নতুন সংযোগ।</b></p><div class="about-team"><div class="team-card"><div class="team-avatar">BA</div><div><h4>Mohammad Bulbul Ahmed</h4><p>Founder & CEO</p><a href="https://www.facebook.com/Mohammadsheikh0" target="_blank" rel="noopener">f Facebook</a></div></div><div class="team-card"><div class="team-avatar">SJ</div><div><h4>Sujoy Hasan Joy</h4><p>CEO</p><a href="https://www.facebook.com/sujoyhasanjoy" target="_blank" rel="noopener">f Facebook</a></div></div></div><div class="about-links" style="margin-top:12px"><a href="https://www.facebook.com/profile.php?id=61597498960244" target="_blank" rel="noopener">◎ HeyU Official Facebook</a></div></div></section>
-<section class="screen" id="notifications"><div class="hero"><h2 class="feature-title"><span class="mini-ico">♧</span>Notifications</h2></div><div class="panel" id="notificationList"></div></section>
-<section class="screen" id="menuPage"><div class="hero"><h2 class="feature-title"><span class="mini-ico">☷</span>Menu</h2><p>HeyU-এর অন্যান্য সুবিধা</p></div><div class="panel menu-grid"><button id="openSettings"><b>⚙ Settings</b><span class="muted">থিম ও ভাষা</span></button><button id="shareApp"><b>↗ Share HeyU</b><span class="muted">বন্ধুদের সঙ্গে শেয়ার</span></button><button id="logout"><b>⇥ Logout</b><span class="muted">অ্যাকাউন্ট থেকে বের হও</span></button></div><div class="about-card"><h3>আমাদের কথা</h3><p>HeyU একটি উন্মুক্ত বাংলা কমিউনিটি—যেখানে অনুভূতি প্রকাশ, নতুন মানুষের সঙ্গে পরিচয় এবং সুন্দর কথোপকথনের সুযোগ তৈরি হয়। আমরা চাই, প্রতিটি সদস্য নিরাপদ ও সম্মানজনক পরিবেশে নিজের গল্প বলতে পারুক।</p><div class="about-links"><a href="https://www.facebook.com/profile.php?id=61597498960244" target="_blank" rel="noopener">HeyU Facebook Page</a><a href="https://www.facebook.com/Mohammadsheikh0" target="_blank" rel="noopener">Founder Facebook</a><a href="https://www.facebook.com/sujoyhasanjoy" target="_blank" rel="noopener">CEO Facebook</a></div></div></section>
-<section class="screen" id="settings"><div class="hero"><h2 class="feature-title"><span class="mini-ico">⚙</span>Settings</h2></div><div class="panel"><label>Theme</label><select id="themeSetting" class="field"><option value="light">Light</option><option value="dark">Dark</option></select><label>Language</label><select id="languageSetting" class="field"><option value="bn">বাংলা</option><option value="en">English (basic)</option></select><label>Text Size</label><select id="sizeSetting" class="field"><option value="15">Normal</option><option value="17">Large</option><option value="19">Extra Large</option></select><button id="saveSettings" class="primary wide">Save Settings</button></div></section>
-</main><footer>HeyU · অনুভূতির গল্প, নতুন সংযোগ</footer></div>
-<div class="overlay" id="authModal"><div class="modal"><h2>Welcome to HeyU</h2><p class="muted">Google অথবা Email দিয়ে চালিয়ে যাও।</p><button id="googleLogin" class="primary wide">Continue with Google</button><p class="muted">অথবা Email দিয়ে প্রবেশ করো</p><input id="email" class="field" type="email" placeholder="Email"><input id="password" class="field" type="password" placeholder="Password"><input id="registerName" class="field" maxlength="24" placeholder="নতুন অ্যাকাউন্টের নাম (নতুন হলে)"><button id="emailLogin" class="primary wide">Login</button><button id="register" class="secondary wide">Create Account</button><p id="authError" class="muted"></p></div></div>
-<div class="overlay" id="setupModal"><div class="modal"><h2>প্রোফাইল তৈরি করো</h2><label>নাম</label><input id="setupName" class="field" maxlength="24"><label>ছবি</label><input id="setupPhoto" class="field" type="file" accept="image/*"><label>Bio</label><input id="setupBio" class="field" maxlength="120" placeholder="নিজের সম্পর্কে ছোট করে"><label>Location</label><input id="setupLocation" class="field" maxlength="80" placeholder="শহর বা এলাকা"><button id="saveSetup" class="primary wide">Continue</button><p id="setupError" class="muted"></p></div></div>
+<section class="screen active" id="feed">
+ <div class="hero"><h1>যেখানে অনুভূতি পায় নিজের ভাষা</h1><p>তোমার গল্প, তোমার অনুভব—শেয়ার করো নিজের মতো করে।</p></div>
+ <div class="home-ai"><div class="ai-orb">✦</div><div class="ai-copy"><small>HEYU AI</small><b>HeartSpace AI</b><p>কথা বলো, মনটা হালকা করো।</p></div><button id="heartspaceHome">খুলুন ↗</button></div>
+ <div class="panel composer"><div class="avatar" id="miniAvatar">♥</div><button id="compose">তোমার মনের কথা লিখবে?</button></div>
+ <div id="feedList"><div class="empty">পোস্ট লোড হচ্ছে...</div></div>
+</section>
+<section class="screen" id="create">
+ <div class="hero"><h2>✎ নতুন Confession</h2><p>যা বলতে চাও, সম্মান ও যত্ন নিয়ে লিখো।</p></div>
+ <div class="panel">
+ <label>ধরন</label><select id="category" class="field"><option>সাধারণ</option><option>ভালোবাসার</option><option>হারানো ভালোবাসা</option><option>একতরফা অনুভূতি</option><option>গোপন মনের কথা</option></select>
+ <label>কার জন্য? (ঐচ্ছিক)</label><input id="recipient" class="field" maxlength="50" placeholder="নাম বা পরিচয়">
+ <label>মনের কথা</label><textarea id="postText" class="field" maxlength="2000" placeholder="এখানে লিখো..."></textarea>
+ <label>ছবি (ঐচ্ছিক)</label><input id="postImage" class="field" type="file" accept="image/jpeg,image/png,image/webp">
+ <label>স্থান (ঐচ্ছিক)</label><input id="place" class="field" maxlength="80" placeholder="যেমন: Gazipur">
+ <label><input id="anonymous" type="checkbox" checked> পরিচয় গোপন রেখে পোস্ট করব</label>
+ <button id="publish" class="primary wide">প্রকাশ করো</button><p id="publishStatus" class="muted"></p>
+ </div>
+</section>
+<section class="screen" id="friends">
+ <div class="hero"><h2>♧ Friends</h2><p>নতুন মানুষের সঙ্গে সম্মানজনক বন্ধুত্ব।</p></div>
+ <div class="panel"><input id="peopleSearch" class="field" maxlength="30" placeholder="নাম দিয়ে খুঁজো"><div id="people"></div><h3>Friend Requests</h3><div id="requests"></div><h3>আমার বন্ধুরা</h3><div id="friendList"></div></div>
+</section>
+<section class="screen" id="inbox">
+ <div class="hero"><h2>▣ Inbox</h2><p>ব্যক্তিগত কথোপকথন শুধু বন্ধুদের সঙ্গে।</p></div>
+ <div id="inboxHome" class="panel"><h3>Private Messages</h3><div id="privateList"></div><h3>Community Chat</h3><p class="muted">সবার সঙ্গে সাধারণ আলোচনা।</p><button class="primary wide" id="openCommunity">Community Chat খুলুন</button></div>
+ <div id="privateView" class="panel hidden"><div class="row"><button class="secondary" id="backPrivate">←</button><b id="privateTitle">Chat</b></div><div id="privateMessages" class="chatbox"></div><div class="chatbar"><input id="privateInput" class="field" maxlength="1000" placeholder="মেসেজ লিখো"><button id="sendPrivate" class="primary">Send</button></div></div>
+</section>
+<section class="screen" id="community">
+ <div class="hero"><h2>Community Chat</h2><p>ব্যক্তিগত তথ্য প্রকাশ কোরো না।</p><button id="leaveCommunity" class="secondary">চ্যাট থেকে বের হও</button></div>
+ <div class="panel" style="padding:0"><div id="communityMessages" class="chatbox"></div><div class="chatbar"><input id="communityInput" class="field" maxlength="500" placeholder="মেসেজ লিখো"><button id="sendCommunity" class="primary">Send</button></div></div>
+</section>
+<section class="screen" id="profile">
+ <div class="profile-head"><div class="cover" id="cover"></div><div class="profile-info"><div class="avatar" id="profileAvatar">♥</div><h2 id="profileName">HeyU Member</h2><p id="profileBio" class="muted"></p><p id="profileLocation" class="muted"></p><button id="editProfile" class="primary">প্রোফাইল সম্পাদনা</button> <button id="shareProfile" class="secondary">Share Profile</button></div></div>
+ <div class="stats"><div class="stat"><b id="postCount">0</b>Posts</div><div class="stat"><b id="friendCount">0</b>Friends</div><div class="stat"><b id="commentCount">0</b>Comments</div></div>
+ <div class="panel"><h3>আমার পোস্ট</h3><div id="myPosts"></div></div>
+ <div class="about-card"><h3>✦ HeyU সম্পর্কে</h3><p>HeyU হলো বাংলা কমিউনিটি, যেখানে মানুষ নিজের অনুভূতি, না-বলা কথা, স্মৃতি আর জীবনের গল্প শেয়ার করতে পারে। পারস্পরিক সম্মান, সহমর্মিতা ও ব্যক্তিগত গোপনীয়তা বজায় রেখে সুন্দর একটি কমিউনিটি গড়ে তোলাই আমাদের লক্ষ্য।</p><div class="team"><div class="teamcard"><div class="teamavatar">BA</div><b>Mohammad Bulbul Ahmed</b><p>Founder & CEO</p><a href="https://www.facebook.com/Mohammadsheikh0" target="_blank" rel="noopener">f Facebook</a></div><div class="teamcard"><div class="teamavatar">SJ</div><b>Sujoy Hasan Joy</b><p>CEO</p><a href="https://www.facebook.com/sujoyhasanjoy" target="_blank" rel="noopener">f Facebook</a></div></div><a class="aboutlink" href="https://www.facebook.com/profile.php?id=61597498960244" target="_blank" rel="noopener">HeyU Official Facebook</a></div>
+</section>
+<section class="screen" id="notifications"><div class="hero"><h2>Notifications</h2></div><div class="panel" id="notificationList"></div></section>
+<section class="screen" id="menuPage">
+ <div class="hero"><h2>☷ Menu</h2></div><div class="panel">
+ <button class="secondary wide" id="openSettings">⚙ Settings</button><br><br><button class="secondary wide" id="shareApp">↗ Share HeyU</button><br><br><button class="danger wide" id="logout">⇥ Logout</button></div>
+ <div class="about-card"><h3>আমাদের কথা</h3><p>HeyU একটি উন্মুক্ত বাংলা কমিউনিটি—যেখানে অনুভূতি প্রকাশ, নতুন মানুষের সঙ্গে পরিচয় এবং সুন্দর কথোপকথনের সুযোগ তৈরি হয়।</p><a class="aboutlink" href="https://www.facebook.com/profile.php?id=61597498960244">HeyU Facebook Page</a></div>
+</section>
+<section class="screen" id="settings"><div class="hero"><h2>⚙ Settings</h2></div><div class="panel"><label>Theme</label><select id="themeSetting" class="field"><option value="light">Light</option><option value="dark">Dark</option></select><label>Text Size</label><select id="sizeSetting" class="field"><option value="15">Normal</option><option value="17">Large</option><option value="19">Extra Large</option></select><button id="saveSettings" class="primary wide">Save Settings</button></div></section>
+</main>
+<footer>HeyU · অনুভূতির গল্প, নতুন সংযোগ</footer>
+</div>
+
+<div class="overlay" id="authModal"><div class="modal">
+<h2>Welcome to HeyU</h2><p class="muted">নাম ও পাসওয়ার্ড দিয়ে প্রবেশ করো</p>
+<label>তোমার নাম</label><input id="loginName" class="field" maxlength="24" placeholder="নাম লিখো">
+<label>পাসওয়ার্ড</label><input id="loginPassword" class="field" type="password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর">
+<label style="display:flex;gap:7px;align-items:flex-start;margin:7px 0 13px"><input id="rulesAgree" type="checkbox" style="margin-top:4px"> আমি কমিউনিটির নিয়ম মেনে চলব এবং অন্যের প্রতি সম্মান দেখাব।</label>
+<button id="loginButton" class="primary wide">Login</button><button id="registerButton" class="secondary wide" style="margin-top:8px">নতুন অ্যাকাউন্ট তৈরি</button>
+<p id="authError" class="muted"></p><p class="muted">নামটি ইউনিক হতে হবে। পাসওয়ার্ড নিরাপদে রাখবে।</p>
+</div></div>
+<div class="overlay" id="setupModal"><div class="modal"><h2>প্রোফাইল তৈরি করো</h2><label>নাম</label><input id="setupName" class="field" maxlength="24"><label>ছবি</label><input id="setupPhoto" class="field" type="file" accept="image/*"><label>Bio</label><input id="setupBio" class="field" maxlength="120"><label>Location</label><input id="setupLocation" class="field" maxlength="80"><button id="saveSetup" class="primary wide">Continue</button><p id="setupError" class="muted"></p></div></div>
 <div class="overlay" id="editModal"><div class="modal"><h2>প্রোফাইল সম্পাদনা</h2><label>নাম</label><input id="editName" class="field" maxlength="24"><label>Profile Picture</label><input id="editPhoto" class="field" type="file" accept="image/*"><label>Cover Photo</label><input id="editCover" class="field" type="file" accept="image/*"><label>Bio</label><textarea id="editBio" class="field" maxlength="120"></textarea><label>Location</label><input id="editLocation" class="field" maxlength="80"><label>Privacy</label><select id="privacy" class="field"><option value="public">Public</option><option value="friends">Friends only</option></select><button id="saveEdit" class="primary wide">Save</button><button id="cancelEdit" class="secondary wide">Cancel</button><p id="editError" class="muted"></p></div></div>
 <div class="overlay" id="letterModal"><div class="modal"><h2>A Letter to You</h2><p class="muted">HeyU থেকে তোমার জন্য</p><div class="letter">প্রিয় HeyU-বাসী,
 
@@ -107,75 +139,403 @@ nav button{display:inline-flex;align-items:center;gap:6px}
 
 HeyU তৈরি হয়েছে সেই কথাগুলোকে সম্মান দিয়ে প্রকাশ করার একটি জায়গা হিসেবে। এখানে নিজের কথা বলো, অন্যের কথা মন দিয়ে পড়ো, আর সবসময় মনে রেখো—প্রতিটি মানুষের অনুভূতি ও ব্যক্তিগত সীমারেখার মূল্য আছে।
 
-নিজের পরিচয় প্রকাশ করবে কি না, সেই সিদ্ধান্ত তোমার। তবে নিরাপদ থেকো, ব্যক্তিগত তথ্য গোপন রেখো এবং সবার সঙ্গে সম্মানজনক আচরণ করো।
+নিরাপদ থেকো, ব্যক্তিগত তথ্য গোপন রেখো এবং সবার সঙ্গে সম্মানজনক আচরণ করো।
 
-অনুভূতির গল্প, নতুন সংযোগ।
+— HeyU Team</div><button id="shareLetter" class="secondary wide" style="margin-top:10px">Share this letter</button><button id="closeLetter" class="primary wide" style="margin-top:8px">বন্ধ করো</button></div></div>
 
-— HeyU Team</div><button id="shareLetter" class="secondary wide" style="margin-top:12px">Share this letter</button><button id="closeLetter" class="primary wide" style="margin-top:8px">বন্ধ করো</button></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import{getAuth,onAuthStateChanged,setPersistence,browserLocalPersistence,GoogleAuthProvider,signInWithPopup,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import{getAuth,onAuthStateChanged,setPersistence,browserLocalPersistence,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,updateProfile}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import{getDatabase,ref,push,set,update,get,remove,onValue,onDisconnect}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-const firebaseConfig={apiKey:"AIzaSyCF-CrooRbK7Q2Em9wC_eSoF9jQ1n4dcgE",authDomain:"blood-network-9189f.firebaseapp.com",databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"blood-network-9189f",storageBucket:"blood-network-9189f.firebasestorage.app",messagingSenderId:"416408288099",appId:"1:416408288099:web:6042c5d1c4d1d79de53156",measurementId:"G-TDH6W79KTM"};
-const CLOUD="s43wgmvh",PRESET="heyu_upload",APP_URL="https://heyu-confession.pages.dev/",HEARTSPACE_URL="https://bulbulhosseb.github.io/SweetTalk-AI/";
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),$=id=>document.getElementById(id);
-let user=null,profile={},posts={},profiles={},friends={},requests={},community={},stops=[],activeFriend="",privateStop=null,communityStop=null,communityJoinedAt=0;
+
+const firebaseConfig={
+ apiKey:"AIzaSyCF-CrooRb7KQ2Em9wC_eSoF9jQ1n4dcgE",
+ authDomain:"blood-network-9189f.firebaseapp.com",
+ databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId:"blood-network-9189f",
+ storageBucket:"blood-network-9189f.firebasestorage.app",
+ messagingSenderId:"416408288099",
+ appId:"1:416408288099:web:6042c5d1c4d1d79de53156",
+ measurementId:"G-TDH6W79KTM"
+};
+const CLOUD="s43wgmvh",PRESET="heyu_upload";
+const APP_URL="https://heyu-confession.pages.dev/";
+const HEARTSPACE_URL="https://bulbulhosseb.github.io/SweetTalk-AI/";
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
+const $=id=>document.getElementById(id);
+let user=null,profile={},posts={},profiles={},friends={},requests={},sentRequests={},stops=[];
+let privateStop=null,communityStop=null,activeFriend="",communityJoinedAt=0;
+let pageStack=["feed"],currentPage="feed";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const show=id=>$(id).classList.add("show"),hide=id=>$(id).classList.remove("show");
-function avatar(url){return url?`<img src="${esc(url)}" alt="">`:"♥"}
-function go(id){document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));}
-document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));$("compose").onclick=()=>go("create");$("bell").onclick=()=>go("notifications");$("menu").onclick=()=>go("menuPage");
-async function uploadImage(file){if(!file)return"";if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("JPG, PNG বা WEBP ছবি ব্যবহার করো।");if(file.size>5*1024*1024)throw Error("ছবির সাইজ ৫ MB-এর কম হতে হবে।");const f=new FormData();f.append("file",file);f.append("upload_preset",PRESET);const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:"POST",body:f});const d=await r.json();if(!r.ok)throw Error(d.error?.message||"ছবি আপলোড হয়নি");return d.secure_url}
-function listen(path,cb){const stop=onValue(ref(db,path),s=>cb(s.val()||{}),e=>{console.error(path,e);if(path==="confessions")$("feedList").innerHTML='<div class="empty">পোস্ট লোড হয়নি। Firebase Rules পরীক্ষা করো: '+esc(e.message)+'</div>'});stops.push(stop)}
-async function finishLogin(u){user=u;const s=await get(ref(db,"profiles/"+u.uid));profile=s.val()||{};if(!profile.displayName){$("setupName").value=u.displayName||"";show("setupModal");return}hide("authModal");hide("setupModal");startListeners();renderProfile()}
-setPersistence(auth,browserLocalPersistence).catch(e=>console.error("Auth persistence:",e)).finally(()=>{onAuthStateChanged(auth,async u=>{if(!u){user=null;stops.forEach(f=>f());stops=[];hide("setupModal");show("authModal");return}hide("authModal");try{await finishLogin(u)}catch(e){console.error("Signed-in session restored, but profile loading failed:",e);$("setupError").textContent="প্রোফাইল লোড হয়নি। ইন্টারনেট ও Firebase Rules পরীক্ষা করো: "+e.message;show("setupModal");hide("authModal")}})});
-$("googleLogin").onclick=async()=>{try{const p=new GoogleAuthProvider();p.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,p)}catch(e){$("authError").textContent="Google Login হয়নি: "+e.message}};
-$("emailLogin").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value)}catch(e){$("authError").textContent=e.message}};
-$("register").onclick=async()=>{try{const name=$("registerName").value.trim();if(!name)throw Error("নতুন অ্যাকাউন্টের জন্য নাম লিখো।");if($("password").value.length<6)throw Error("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");const c=await createUserWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);await updateProfile(c.user,{displayName:name})}catch(e){$("authError").textContent=e.message}};
-$("saveSetup").onclick=async()=>{try{const name=$("setupName").value.trim();if(!name)throw Error("নাম লিখো।");const photo=await uploadImage($("setupPhoto").files[0]);profile={displayName:name,photoURL:photo,bio:$("setupBio").value.trim(),location:$("setupLocation").value.trim(),privacy:"public",createdAt:Date.now()};await set(ref(db,"profiles/"+user.uid),profile);await updateProfile(user,{displayName:name,photoURL:photo||null});hide("setupModal");hide("authModal");startListeners();renderProfile()}catch(e){$("setupError").textContent=e.message}};
-function startListeners(){stops.forEach(f=>f());stops=[];listen("confessions",v=>{posts=v;renderFeed();renderMine()});listen("profiles",v=>{profiles=v;renderPeople();renderFriendList()});listen("friends/"+user.uid,v=>{friends=v;renderFriendList();renderPrivateList();renderPeople()});listen("friendRequests/"+user.uid,v=>{requests=v;renderRequests()});listen("communityMessages",v=>{community=v;renderCommunity()});listen("notifications/"+user.uid,renderNotifications);listen("profiles/"+user.uid,v=>{if(v){profile=v;renderProfile()}});presenceOn()}
-function renderProfile(){if(!profile)return;$("profileName").textContent=profile.displayName||"HeyU Member";$("profileBio").textContent=profile.bio||"";$("profileLocation").textContent=profile.location||"";$("profileAvatar").innerHTML=avatar(profile.photoURL);$("miniAvatar").innerHTML=avatar(profile.photoURL);$("cover").style.background=profile.coverURL?`center/cover no-repeat url("${profile.coverURL}")`:"linear-gradient(130deg,#d9c8f5,#f6dce9,#eee5fb)"}
-function presenceOn(){const r=ref(db,"presence/"+user.uid);set(r,{name:profile.displayName||"HeyU Member",at:Date.now()}).catch(()=>{});onDisconnect(r).remove().catch(()=>{})}
-function renderFeed(){const a=$("feedList");a.innerHTML="";const list=Object.entries(posts).filter(([id,p])=>p&&typeof p.text==="string"&&p.text.trim()).sort((x,y)=>(Number(y[1].createdAt)||0)-(Number(x[1].createdAt)||0));if(!list.length){a.innerHTML='<div class="empty">এখনো কোনো পোস্ট নেই। প্রথম অনুভূতিটি তুমি লিখতে পারো।</div>';return}list.forEach(([id,p])=>a.append(makePost(id,p)))}
-function makePost(id,p){const own=!!user&&p.uid===user.uid,who=p.anonymous?"Anonymous Confession":(p.authorName||profiles[p.uid]?.displayName||"HeyU Member"),el=document.createElement("article");el.className="post";const reacts=p.reactions||{},likes=Object.values(reacts).reduce((n,x)=>n+Object.keys(x||{}).length,0),comments=p.comments||{};el.innerHTML=`<div class="posthead"><div class="avatar">${p.anonymous?"♥":avatar(profiles[p.uid]?.photoURL)}</div><div class="postwho"><div class="postname">${esc(who)}</div><div class="meta">${esc(p.category||"Confession")} · ${p.createdAt?new Date(Number(p.createdAt)).toLocaleString("bn-BD"):""}</div></div>${own?'<button class="danger delete">Delete</button>':""}</div><div class="posttext">${esc(p.text)}</div>${p.imageURL?`<img class="postphoto" src="${esc(p.imageURL)}" loading="lazy">`:""}${p.recipient?`<div class="pill">যার জন্য: ${esc(p.recipient)}</div>`:""}${p.place?`<div class="meta">⌖ ${esc(p.place)}</div>`:""}<div class="counts"><span>♥ ${likes} reactions</span><span>${Object.keys(comments).length} comments</span></div><div class="actions"><button class="like">♥ React</button><button class="toggle">▢ Comment</button><button class="share">↗ Share</button></div><div class="comments hidden"><div class="commentlist"></div><form class="row commentform"><input class="field" maxlength="500" required placeholder="কমেন্ট লিখো..." style="margin:0"><button class="primary">Send</button></form></div>`;
-const like=el.querySelector(".like");if(user&&reacts["❤️"]?.[user.uid]){like.classList.add("selected");like.textContent="♥ Reacted"}like.onclick=async()=>{try{const r=ref(db,`confessions/${id}/reactions/❤️/${user.uid}`);if(reacts["❤️"]?.[user.uid])await remove(r);else await set(r,true)}catch(e){alert("Reaction হয়নি: "+e.message)}};
-el.querySelector(".toggle").onclick=()=>{const box=el.querySelector(".comments");box.classList.toggle("hidden");renderComments()};function renderComments(){const list=el.querySelector(".commentlist");list.innerHTML="";Object.entries(comments).forEach(([cid,c])=>{const d=document.createElement("div");d.className="comment";d.innerHTML=`<b>${esc(c.nickname||"HeyU Member")}</b><p>${esc(c.text)}</p><button class="secondary replytoggle">Reply</button><div class="replies"></div><form class="row replyform hidden"><input class="field" maxlength="400" required placeholder="উত্তর লিখো..." style="margin:0"><button class="primary">Send</button></form>`;d.querySelector(".replytoggle").onclick=()=>d.querySelector(".replyform").classList.toggle("hidden");d.querySelector(".replyform").onsubmit=async e=>{e.preventDefault();const i=e.currentTarget.querySelector("input"),t=i.value.trim();if(!t)return;try{await set(push(ref(db,`confessions/${id}/comments/${cid}/replies`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value=""}catch(err){alert("Reply হয়নি: "+err.message)}};Object.values(c.replies||{}).forEach(r=>{const x=document.createElement("div");x.className="reply";x.textContent=(r.nickname||"HeyU Member")+": "+(r.text||"");d.querySelector(".replies").append(x)});list.append(d)})}
-el.querySelector(".commentform").onsubmit=async e=>{e.preventDefault();const i=e.currentTarget.querySelector("input"),t=i.value.trim();if(!t)return;try{await set(push(ref(db,`confessions/${id}/comments`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value=""}catch(err){alert("Comment হয়নি: "+err.message)}};
-el.querySelector(".share").onclick=()=>share({title:"HeyU",text:p.text,url:APP_URL+"#post-"+id});
-if(own)el.querySelector(".delete").onclick=async()=>{if(confirm("নিজের পোস্টটি মুছবে?"))try{await remove(ref(db,"confessions/"+id))}catch(e){alert(e.message)}};return el}
-async function share(data){try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url||APP_URL);alert("লিংক কপি হয়েছে")}}catch(e){if(e.name!=="AbortError")alert("Share করা যায়নি")}}
-$("publish").onclick=async()=>{const text=$("postText").value.trim();if(!text)return alert("মনের কথা লিখো।");const b=$("publish");b.disabled=true;try{$("publishStatus").textContent="পোস্ট তৈরি হচ্ছে...";const imageURL=await uploadImage($("postImage").files[0]);const p={uid:user.uid,text,category:$("category").value,recipient:$("recipient").value.trim(),place:$("place").value.trim(),anonymous:$("anonymous").checked,authorName:profile.displayName||"HeyU Member",createdAt:Date.now(),imageURL};await set(push(ref(db,"confessions")),p);["postText","recipient","place","postImage"].forEach(id=>$(id).value="");$("anonymous").checked=true;$("publishStatus").textContent="";go("feed");alert("পোস্ট প্রকাশ হয়েছে।")}catch(e){alert("পোস্ট হয়নি: "+e.message)}finally{b.disabled=false}};
-function renderPeople(){const q=$("peopleSearch").value.trim().toLowerCase(),a=$("people");a.innerHTML="";Object.entries(profiles).forEach(([uid,p])=>{if(uid===user.uid||!p?.displayName||!p.displayName.toLowerCase().includes(q))return;if(p.privacy==="friends"&&!friends[uid])return;const d=document.createElement("div");d.className="item";const av=document.createElement("div");av.className="avatar";av.innerHTML=avatar(p.photoURL);const n=document.createElement("div");n.className="iteminfo";n.innerHTML=`<b>${esc(p.displayName)}</b><div class="meta">${esc(p.bio||"HeyU Member")}</div>`;const b=document.createElement("button");b.className="secondary";if(friends[uid]){b.textContent="Friends";b.disabled=true}else if(requests[uid]){b.textContent="Request sent";b.disabled=true}else{b.textContent="Add Friend";b.onclick=()=>sendRequest(uid)}d.append(av,n,b);a.append(d)});if(!a.children.length)a.innerHTML='<div class="empty">কোনো ব্যবহারকারী পাওয়া যায়নি।</div>'}
+const avatar=url=>url?`<img src="${esc(url)}" alt="">`:"♥";
+
+function go(id,addHistory=true){
+ if(!$ (id))return;
+ if(addHistory&&id!==currentPage){
+  history.pushState({heyuPage:id},"","#"+id);
+  pageStack.push(id);
+ }
+ currentPage=id;
+ document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===id));
+ document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+}
+window.addEventListener("popstate",()=>{
+ if(!$("privateView").classList.contains("hidden")){
+  closePrivate();return;
+ }
+ if(pageStack.length>1)pageStack.pop();
+ const previous=pageStack[pageStack.length-1]||"feed";
+ go(previous,false);
+});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));
+$("compose").onclick=()=>go("create");
+$("bell").onclick=()=>go("notifications");
+$("menu").onclick=()=>go("menuPage");
+$("letterTop").onclick=()=>show("letterModal");
+$("closeLetter").onclick=()=>hide("letterModal");
+$("heartspaceHome").onclick=()=>window.open(HEARTSPACE_URL,"_blank","noopener");
+
+async function usernameEmail(name){
+ const clean=name.trim().toLocaleLowerCase();
+ const bytes=new TextEncoder().encode(clean);
+ const hash=await crypto.subtle.digest("SHA-256",bytes);
+ const hex=[...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("");
+ return hex+"@login.heyu.app";
+}
+function stopListeners(){stops.forEach(f=>f());stops=[];if(privateStop)privateStop();if(communityStop)communityStop();privateStop=null;communityStop=null}
+function listen(path,cb){
+ const stop=onValue(ref(db,path),s=>cb(s.val()||{}),e=>{
+  console.error(path,e);
+  if(path==="confessions")$("feedList").innerHTML='<div class="empty">পোস্ট লোড হয়নি। Firebase Rules পরীক্ষা করো: '+esc(e.message)+'</div>';
+ });
+ stops.push(stop);
+}
+async function uploadImage(file){
+ if(!file)return"";
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("JPG, PNG বা WEBP ছবি ব্যবহার করো।");
+ if(file.size>5*1024*1024)throw Error("ছবির সাইজ ৫ MB-এর কম হতে হবে।");
+ const f=new FormData();f.append("file",file);f.append("upload_preset",PRESET);
+ const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:"POST",body:f});
+ const d=await r.json();if(!r.ok)throw Error(d.error?.message||"ছবি আপলোড হয়নি");return d.secure_url;
+}
+async function finishLogin(u){
+ user=u;
+ const s=await get(ref(db,"profiles/"+u.uid));
+ profile=s.val()||{};
+ if(!profile.displayName){
+  $("setupName").value=u.displayName||"";
+  show("setupModal");hide("authModal");return;
+ }
+ hide("authModal");hide("setupModal");startListeners();renderProfile();
+}
+setPersistence(auth,browserLocalPersistence).then(()=>{
+ onAuthStateChanged(auth,async u=>{
+  if(!u){user=null;profile={};stopListeners();hide("setupModal");show("authModal");return}
+  hide("authModal");
+  try{await finishLogin(u)}
+  catch(e){console.error(e);$("setupError").textContent="প্রোফাইল লোড হয়নি: "+e.message;show("setupModal")}
+ });
+}).catch(e=>{$("authError").textContent="Login সেটআপ হয়নি: "+e.message;show("authModal")});
+
+async function authInput(){
+ const name=$("loginName").value.trim(),password=$("loginPassword").value;
+ if(!name)throw Error("তোমার নাম লিখো।");
+ if(name.length<2)throw Error("নাম কমপক্ষে ২ অক্ষরের হতে হবে।");
+ if(password.length<6)throw Error("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+ if(!$("rulesAgree").checked)throw Error("কমিউনিটির নিয়মে সম্মতি দাও।");
+ return{email:await usernameEmail(name),name,password};
+}
+$("loginButton").onclick=async()=>{
+ const b=$("loginButton");b.disabled=true;
+ try{const a=await authInput();await signInWithEmailAndPassword(auth,a.email,a.password)}
+ catch(e){$("authError").textContent="প্রবেশ করা যায়নি: "+e.message}
+ finally{b.disabled=false}
+};
+$("registerButton").onclick=async()=>{
+ const b=$("registerButton");b.disabled=true;
+ try{
+  const a=await authInput();
+  const c=await createUserWithEmailAndPassword(auth,a.email,a.password);
+  await updateProfile(c.user,{displayName:a.name});
+ }catch(e){$("authError").textContent="অ্যাকাউন্ট তৈরি হয়নি: "+e.message}
+ finally{b.disabled=false}
+};
+$("saveSetup").onclick=async()=>{
+ try{
+  const name=$("setupName").value.trim();if(!name)throw Error("নাম লিখো।");
+  const photo=await uploadImage($("setupPhoto").files[0]);
+  profile={displayName:name,photoURL:photo,bio:$("setupBio").value.trim(),location:$("setupLocation").value.trim(),privacy:"public",createdAt:Date.now()};
+  await set(ref(db,"profiles/"+user.uid),profile);
+  await updateProfile(user,{displayName:name,photoURL:photo||null});
+  hide("setupModal");startListeners();renderProfile();
+ }catch(e){$("setupError").textContent=e.message}
+};
+
+function startListeners(){
+ stopListeners();
+ listen("confessions",v=>{posts=v;renderFeed();renderMine()});
+ listen("profiles",v=>{profiles=v;renderPeople();renderFriendList();renderPrivateList()});
+ listen("friends/"+user.uid,v=>{friends=v;renderFriendList();renderPrivateList();renderPeople()});
+ listen("friendRequests/"+user.uid,v=>{requests=v;renderRequests()});
+ listen("friendRequestsSent/"+user.uid,v=>{sentRequests=v;renderPeople()});
+ listen("communityMessages",v=>{renderCommunity(v)});
+ listen("notifications/"+user.uid,renderNotifications);
+ listen("profiles/"+user.uid,v=>{if(v){profile=v;renderProfile()}});
+ presenceOn();
+}
+function presenceOn(){
+ const r=ref(db,"presence/"+user.uid);
+ set(r,{name:profile.displayName||"HeyU Member",at:Date.now()}).catch(console.error);
+ onDisconnect(r).remove().catch(console.error);
+}
+function renderProfile(){
+ $("profileName").textContent=profile.displayName||"HeyU Member";
+ $("profileBio").textContent=profile.bio||"";
+ $("profileLocation").textContent=profile.location||"";
+ $("profileAvatar").innerHTML=avatar(profile.photoURL);
+ $("miniAvatar").innerHTML=avatar(profile.photoURL);
+ $("cover").style.background=profile.coverURL?`center/cover no-repeat url("${profile.coverURL}")`:"linear-gradient(120deg,#4f328d,#9677d6,#f0c8df)";
+}
+function renderFeed(){
+ const a=$("feedList");a.innerHTML="";
+ const list=Object.entries(posts).filter(([id,p])=>p&&typeof p.text==="string"&&p.text.trim()).sort((x,y)=>(Number(y[1].createdAt)||0)-(Number(x[1].createdAt)||0));
+ if(!list.length){a.innerHTML='<div class="empty">এখনো কোনো পোস্ট নেই। প্রথম অনুভূতিটি তুমি লিখতে পারো।</div>';return}
+ list.forEach(([id,p])=>a.append(makePost(id,p)));
+}
+function makePost(id,p){
+ const own=!!user&&p.uid===user.uid;
+ const who=p.anonymous?"Anonymous Confession":(p.authorName||profiles[p.uid]?.displayName||"HeyU Member");
+ const el=document.createElement("article");el.className="post";
+ const reacts=p.reactions||{},comments=p.comments||{};
+ const likes=Object.values(reacts).reduce((n,x)=>n+Object.keys(x||{}).length,0);
+ el.innerHTML=`<div class="posthead"><div class="avatar">${p.anonymous?"♥":avatar(profiles[p.uid]?.photoURL)}</div><div class="postwho"><div class="postname">${esc(who)}</div><div class="meta">${esc(p.category||"Confession")} · ${p.createdAt?new Date(Number(p.createdAt)).toLocaleString("bn-BD"):""}</div></div>${own?'<button class="danger delete">Delete</button>':""}</div><div class="posttext">${esc(p.text)}</div>${p.imageURL?`<img class="postphoto" src="${esc(p.imageURL)}" loading="lazy">`:""}${p.recipient?`<div class="pill">যার জন্য: ${esc(p.recipient)}</div>`:""}${p.place?`<div class="meta">⌖ ${esc(p.place)}</div>`:""}<div class="counts"><span>♥ ${likes} reactions</span><span>${Object.keys(comments).length} comments</span></div><div class="actions"><button class="like">♥ React</button><button class="toggle">▢ Comment</button><button class="share">↗ Share</button></div><div class="comments hidden"><div class="commentlist"></div><form class="row commentform"><input class="field" maxlength="500" required placeholder="কমেন্ট লিখো..." style="margin:0"><button class="primary">Send</button></form></div>`;
+ const like=el.querySelector(".like");
+ if(user&&reacts["❤️"]?.[user.uid]){like.classList.add("selected");like.textContent="♥ Reacted"}
+ like.onclick=async()=>{
+  try{const r=ref(db,`confessions/${id}/reactions/❤️/${user.uid}`);if(reacts["❤️"]?.[user.uid])await remove(r);else await set(r,true)}
+  catch(e){alert("Reaction হয়নি: "+e.message)}
+ };
+ el.querySelector(".toggle").onclick=()=>{el.querySelector(".comments").classList.toggle("hidden");renderComments()};
+ function renderComments(){
+  const list=el.querySelector(".commentlist");list.innerHTML="";
+  Object.entries(comments).forEach(([cid,c])=>{
+   const d=document.createElement("div");d.className="comment";
+   d.innerHTML=`<b>${esc(c.nickname||"HeyU Member")}</b><p>${esc(c.text)}</p><button class="secondary replytoggle">Reply</button><div class="replies"></div><form class="row replyform hidden"><input class="field" maxlength="400" required placeholder="উত্তর লিখো..." style="margin:0"><button class="primary">Send</button></form>`;
+   d.querySelector(".replytoggle").onclick=()=>d.querySelector(".replyform").classList.toggle("hidden");
+   d.querySelector(".replyform").onsubmit=async e=>{
+    e.preventDefault();const i=e.currentTarget.querySelector("input"),t=i.value.trim();if(!t)return;
+    try{await set(push(ref(db,`confessions/${id}/comments/${cid}/replies`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value=""}
+    catch(err){alert("Reply হয়নি: "+err.message)}
+   };
+   Object.values(c.replies||{}).forEach(r=>{const x=document.createElement("div");x.className="reply";x.textContent=(r.nickname||"Member")+": "+(r.text||"");d.querySelector(".replies").append(x)});
+   list.append(d);
+  });
+ }
+ el.querySelector(".commentform").onsubmit=async e=>{
+  e.preventDefault();const i=e.currentTarget.querySelector("input"),t=i.value.trim();if(!t)return;
+  try{await set(push(ref(db,`confessions/${id}/comments`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value=""}
+  catch(err){alert("Comment হয়নি: "+err.message)}
+ };
+ el.querySelector(".share").onclick=()=>share({title:"HeyU",text:p.text,url:APP_URL+"#post-"+id});
+ if(own)el.querySelector(".delete").onclick=async()=>{if(confirm("নিজের পোস্টটি মুছবে?"))try{await remove(ref(db,"confessions/"+id))}catch(e){alert(e.message)}};
+ return el;
+}
+async function share(data){
+ try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url||APP_URL);alert("লিংক কপি হয়েছে")}}
+ catch(e){if(e.name!=="AbortError")alert("Share করা যায়নি")}
+}
+$("publish").onclick=async()=>{
+ const text=$("postText").value.trim();if(!text)return alert("মনের কথা লিখো।");
+ const b=$("publish");b.disabled=true;
+ try{
+  $("publishStatus").textContent="পোস্ট তৈরি হচ্ছে...";
+  const imageURL=await uploadImage($("postImage").files[0]);
+  const p={uid:user.uid,text,category:$("category").value,recipient:$("recipient").value.trim(),place:$("place").value.trim(),anonymous:$("anonymous").checked,authorName:profile.displayName||"HeyU Member",createdAt:Date.now(),imageURL};
+  await set(push(ref(db,"confessions")),p);
+  ["postText","recipient","place","postImage"].forEach(id=>$(id).value="");
+  $("anonymous").checked=true;$("publishStatus").textContent="";
+  go("feed");alert("পোস্ট প্রকাশ হয়েছে।");
+ }catch(e){alert("পোস্ট হয়নি: "+e.message)}
+ finally{b.disabled=false}
+};
+
+function renderPeople(){
+ const q=$("peopleSearch").value.trim().toLowerCase(),a=$("people");a.innerHTML="";
+ Object.entries(profiles).forEach(([uid,p])=>{
+  if(uid===user.uid||!p?.displayName||!p.displayName.toLowerCase().includes(q))return;
+  if(p.privacy==="friends"&&!friends[uid])return;
+  const d=document.createElement("div");d.className="item";
+  const av=document.createElement("div");av.className="avatar";av.innerHTML=avatar(p.photoURL);
+  const n=document.createElement("div");n.className="iteminfo";n.innerHTML=`<b>${esc(p.displayName)}</b><div class="meta">${esc(p.bio||"HeyU Member")}</div>`;
+  const b=document.createElement("button");b.className="secondary";
+  if(friends[uid]){b.textContent="Friends";b.disabled=true}
+  else if(sentRequests[uid]){b.textContent="Request sent";b.disabled=true}
+  else{b.textContent="Add Friend";b.onclick=()=>sendRequest(uid)}
+  d.append(av,n,b);a.append(d);
+ });
+ if(!a.children.length)a.innerHTML='<div class="empty">কোনো ব্যবহারকারী পাওয়া যায়নি।</div>';
+}
 $("peopleSearch").oninput=renderPeople;
-async function notify(uid,type,text,from){await set(push(ref(db,"notifications/"+uid)),{type,text,from,createdAt:Date.now(),read:false})}
-async function sendRequest(uid){try{await set(ref(db,`friendRequests/${uid}/${user.uid}`),{uid:user.uid,name:profile.displayName,createdAt:Date.now()});await notify(uid,"friend","তোমাকে Friend Request পাঠিয়েছে",user.uid);alert("Friend Request পাঠানো হয়েছে।")}catch(e){alert("Request পাঠানো যায়নি: "+e.message)}}
-function renderRequests(){const a=$("requests");a.innerHTML="";Object.entries(requests).forEach(([uid,r])=>{const d=document.createElement("div");d.className="item";const n=document.createElement("div");n.className="iteminfo";n.textContent=r.name||profiles[uid]?.displayName||"HeyU Member";const yes=document.createElement("button");yes.className="primary";yes.textContent="Accept";const no=document.createElement("button");no.className="secondary";no.textContent="Reject";yes.onclick=()=>acceptRequest(uid);no.onclick=()=>remove(ref(db,`friendRequests/${user.uid}/${uid}`));d.append(n,yes,no);a.append(d)});if(!a.children.length)a.innerHTML='<div class="empty">কোনো অনুরোধ নেই।</div>'}
-async function acceptRequest(uid){try{const now=Date.now();await Promise.all([set(ref(db,`friends/${user.uid}/${uid}`),{since:now}),set(ref(db,`friends/${uid}/${user.uid}`),{since:now}),remove(ref(db,`friendRequests/${user.uid}/${uid}`)),notify(uid,"friend","তোমার Friend Request গ্রহণ করেছে",user.uid)])}catch(e){alert("Friend Request গ্রহণ হয়নি: "+e.message)}}
-function renderFriendList(){const a=$("friendList");a.innerHTML="";Object.keys(friends).forEach(uid=>{const p=profiles[uid]||{},d=document.createElement("div");d.className="item";const n=document.createElement("div");n.className="iteminfo";n.textContent=p.displayName||"HeyU Member";const chat=document.createElement("button");chat.className="primary";chat.textContent="Message";chat.onclick=()=>openPrivate(uid);const un=document.createElement("button");un.className="secondary";un.textContent="Unfriend";un.onclick=async()=>{if(confirm("বন্ধুত্ব বাতিল করবে?"))try{await Promise.all([remove(ref(db,`friends/${user.uid}/${uid}`)),remove(ref(db,`friends/${uid}/${user.uid}`))])}catch(e){alert(e.message)}};d.append(n,chat,un);a.append(d)});$("friendCount").textContent=Object.keys(friends).length;if(!a.children.length)a.innerHTML='<div class="empty">এখনো বন্ধু নেই।</div>'}
-function renderPrivateList(){const a=$("privateList");a.innerHTML="";Object.keys(friends).forEach(uid=>{const d=document.createElement("div");d.className="item";const n=document.createElement("div");n.className="iteminfo";n.textContent=profiles[uid]?.displayName||"Friend";const b=document.createElement("button");b.className="primary";b.textContent="Open";b.onclick=()=>openPrivate(uid);d.append(n,b);a.append(d)});if(!a.children.length)a.innerHTML='<div class="empty">ব্যক্তিগত চ্যাটের জন্য আগে বন্ধু যোগ করো।</div>'}
-function chatKey(a,b){return[a,b].sort().join("_")}
-function openPrivate(uid){if(!friends[uid])return alert("শুধু বন্ধুদের সঙ্গে চ্যাট করা যাবে।");activeFriend=uid;$("privateTitle").textContent=profiles[uid]?.displayName||"Friend";$("inboxHome").classList.add("hidden");$("privateView").classList.remove("hidden");if(privateStop)privateStop();privateStop=onValue(ref(db,`privateChats/${chatKey(user.uid,uid)}/messages`),s=>renderChat($("privateMessages"),s.val()||{}),e=>alert("Chat: "+e.message))}
-function renderChat(area,data){area.innerHTML="";Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(-150).forEach(([id,m])=>{const d=document.createElement("div");d.className="bubble"+(m.uid===user.uid?" mine":"");d.textContent=m.text||"";const sm=document.createElement("small");sm.textContent=(m.uid===user.uid?"তুমি":profiles[m.uid]?.displayName||"Friend")+" · "+(m.createdAt?new Date(m.createdAt).toLocaleTimeString("bn-BD"):"");d.append(sm);area.append(d)});area.scrollTop=area.scrollHeight}
-$("backPrivate").onclick=()=>{$("privateView").classList.add("hidden");$("inboxHome").classList.remove("hidden");if(privateStop)privateStop();privateStop=null};
-$("sendPrivate").onclick=async()=>{const t=$("privateInput").value.trim();if(!t||!activeFriend)return;try{await set(push(ref(db,`privateChats/${chatKey(user.uid,activeFriend)}/messages`)),{uid:user.uid,text:t,createdAt:Date.now()});$("privateInput").value=""}catch(e){alert("মেসেজ পাঠানো যায়নি: "+e.message)}};
-$("openCommunity").onclick=()=>{communityJoinedAt=Date.now();sessionStorage.setItem("heyu_chat_joined",String(communityJoinedAt));go("community");if(communityStop)communityStop();communityStop=onValue(ref(db,"communityMessages"),s=>renderCommunity(s.val()||{}),e=>alert(e.message))};
-$("leaveCommunity").onclick=()=>{if(communityStop)communityStop();communityStop=null;communityJoinedAt=Date.now();go("inbox")};
-function renderCommunity(data){const a=$("communityMessages");a.innerHTML="";const joined=Number(sessionStorage.getItem("heyu_chat_joined")||communityJoinedAt||0);const list=Object.entries(data).filter(([id,m])=>Number(m.createdAt||0)>=joined).sort((x,y)=>(x[1].createdAt||0)-(y[1].createdAt||0)).slice(-100);if(!list.length){a.innerHTML='<div class="empty">এই সেশনে নতুন মেসেজ নেই। কথা শুরু করো।</div>';return}list.forEach(([id,m])=>{const d=document.createElement("div");d.className="bubble"+(m.uid===user.uid?" mine":"");d.textContent=(m.nickname||profiles[m.uid]?.displayName||"Member")+": "+(m.text||"");a.append(d)});a.scrollTop=a.scrollHeight}
-$("sendCommunity").onclick=async()=>{const t=$("communityInput").value.trim();if(!t)return;try{await set(push(ref(db,"communityMessages")),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});$("communityInput").value=""}catch(e){alert("মেসেজ পাঠানো যায়নি: "+e.message)}};
-function renderNotifications(data){const a=$("notificationList");a.innerHTML="";const list=Object.entries(data).sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0));if(!list.length){a.innerHTML='<div class="empty">এখনো কোনো Notification নেই।</div>';return}list.forEach(([id,n])=>{const d=document.createElement("div");d.className="item";const t=document.createElement("div");t.className="iteminfo";t.textContent=n.text||"নতুন Notification";const b=document.createElement("button");b.className="secondary";b.textContent=n.read?"Read":"Mark read";b.onclick=()=>update(ref(db,`notifications/${user.uid}/${id}`),{read:true});d.append(t,b);a.append(d)})}
-function renderMine(){if(!user)return;const mine=Object.entries(posts).filter(([id,p])=>p?.uid===user.uid).sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0));$("postCount").textContent=mine.length;$("myPosts").innerHTML="";if(!mine.length)$("myPosts").innerHTML='<div class="empty">তোমার কোনো পোস্ট নেই।</div>';let n=0;mine.forEach(([id,p])=>{Object.values(p.comments||{}).forEach(c=>{if(c.uid===user.uid)n++});$("myPosts").append(makePost(id,p))});$("commentCount").textContent=n}
-$("editProfile").onclick=()=>{$("editName").value=profile.displayName||"";$("editBio").value=profile.bio||"";$("editLocation").value=profile.location||"";$("privacy").value=profile.privacy||"public";show("editModal")};$("cancelEdit").onclick=()=>hide("editModal");
-$("saveEdit").onclick=async()=>{try{const name=$("editName").value.trim();if(!name)throw Error("নাম লিখো।");const photo=await uploadImage($("editPhoto").files[0]),cover=await uploadImage($("editCover").files[0]),data={displayName:name,bio:$("editBio").value.trim(),location:$("editLocation").value.trim(),privacy:$("privacy").value};if(photo)data.photoURL=photo;if(cover)data.coverURL=cover;await update(ref(db,"profiles/"+user.uid),data);profile={...profile,...data};await updateProfile(user,{displayName:name,photoURL:profile.photoURL||null});renderProfile();hide("editModal")}catch(e){$("editError").textContent=e.message}};
+async function notify(uid,type,text,from){
+ await set(push(ref(db,"notifications/"+uid)),{type,text,from,createdAt:Date.now(),read:false});
+}
+async function sendRequest(uid){
+ try{
+  const data={uid:user.uid,name:profile.displayName,createdAt:Date.now()};
+  await Promise.all([
+   set(ref(db,`friendRequests/${uid}/${user.uid}`),data),
+   set(ref(db,`friendRequestsSent/${user.uid}/${uid}`),data)
+  ]);
+  await notify(uid,"friend","তোমাকে Friend Request পাঠিয়েছে",user.uid);
+  alert("Friend Request পাঠানো হয়েছে।");
+ }catch(e){alert("Request পাঠানো যায়নি: "+e.message)}
+}
+function renderRequests(){
+ const a=$("requests");a.innerHTML="";
+ Object.entries(requests).forEach(([uid,r])=>{
+  const d=document.createElement("div");d.className="item";
+  const n=document.createElement("div");n.className="iteminfo";n.textContent=r.name||profiles[uid]?.displayName||"HeyU Member";
+  const yes=document.createElement("button");yes.className="primary";yes.textContent="Accept";
+  const no=document.createElement("button");no.className="secondary";no.textContent="Reject";
+  yes.onclick=()=>acceptRequest(uid);
+  no.onclick=async()=>{try{await remove(ref(db,`friendRequests/${user.uid}/${uid}`));await remove(ref(db,`friendRequestsSent/${uid}/${user.uid}`))}catch(e){alert(e.message)}};
+  d.append(n,yes,no);a.append(d);
+ });
+ if(!a.children.length)a.innerHTML='<div class="empty">কোনো অনুরোধ নেই।</div>';
+}
+async function acceptRequest(uid){
+ try{
+  const now=Date.now();
+  await Promise.all([
+   set(ref(db,`friends/${user.uid}/${uid}`),{since:now}),
+   set(ref(db,`friends/${uid}/${user.uid}`),{since:now}),
+   remove(ref(db,`friendRequests/${user.uid}/${uid}`)),
+   remove(ref(db,`friendRequestsSent/${uid}/${user.uid}`)),
+   notify(uid,"friend","তোমার Friend Request গ্রহণ করেছে",user.uid)
+  ]);
+ }catch(e){alert("Friend Request গ্রহণ হয়নি: "+e.message)}
+}
+function renderFriendList(){
+ const a=$("friendList");a.innerHTML="";
+ Object.keys(friends).forEach(uid=>{
+  const p=profiles[uid]||{},d=document.createElement("div");d.className="item";
+  const n=document.createElement("div");n.className="iteminfo";n.textContent=p.displayName||"HeyU Member";
+  const chat=document.createElement("button");chat.className="primary";chat.textContent="Message";chat.onclick=()=>openPrivate(uid);
+  const un=document.createElement("button");un.className="secondary";un.textContent="Unfriend";
+  un.onclick=async()=>{if(confirm("বন্ধুত্ব বাতিল করবে?"))try{await Promise.all([remove(ref(db,`friends/${user.uid}/${uid}`)),remove(ref(db,`friends/${uid}/${user.uid}`))])}catch(e){alert(e.message)}};
+  d.append(n,chat,un);a.append(d);
+ });
+ $("friendCount").textContent=Object.keys(friends).length;
+ if(!a.children.length)a.innerHTML='<div class="empty">এখনো বন্ধু নেই।</div>';
+}
+function renderPrivateList(){
+ const a=$("privateList");a.innerHTML="";
+ Object.keys(friends).forEach(uid=>{
+  const d=document.createElement("div");d.className="item";
+  const n=document.createElement("div");n.className="iteminfo";n.textContent=profiles[uid]?.displayName||"Friend";
+  const b=document.createElement("button");b.className="primary";b.textContent="Open";b.onclick=()=>openPrivate(uid);
+  d.append(n,b);a.append(d);
+ });
+ if(!a.children.length)a.innerHTML='<div class="empty">ব্যক্তিগত চ্যাটের জন্য আগে বন্ধু যোগ করো।</div>';
+}
+function chatPath(a,b){const ids=[a,b].sort();return `privateChats/${ids[0]}/${ids[1]}/messages`}
+function openPrivate(uid){
+ if(!friends[uid])return alert("শুধু বন্ধুদের সঙ্গে চ্যাট করা যাবে।");
+ activeFriend=uid;$("privateTitle").textContent=profiles[uid]?.displayName||"Friend";
+ $("inboxHome").classList.add("hidden");$("privateView").classList.remove("hidden");
+ if(privateStop)privateStop();
+ privateStop=onValue(ref(db,chatPath(user.uid,uid)),s=>renderChat($("privateMessages"),s.val()||{}),e=>alert("Chat: "+e.message));
+}
+function closePrivate(){
+ $("privateView").classList.add("hidden");$("inboxHome").classList.remove("hidden");
+ if(privateStop)privateStop();privateStop=null;activeFriend="";
+}
+$("backPrivate").onclick=closePrivate;
+function renderChat(area,data){
+ area.innerHTML="";
+ Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(-150).forEach(([id,m])=>{
+  const d=document.createElement("div");d.className="bubble"+(m.uid===user.uid?" mine":"");d.textContent=m.text||"";
+  const sm=document.createElement("small");sm.textContent=(m.uid===user.uid?"তুমি":profiles[m.uid]?.displayName||"Friend")+" · "+(m.createdAt?new Date(m.createdAt).toLocaleTimeString("bn-BD"):"");
+  d.append(sm);area.append(d);
+ });area.scrollTop=area.scrollHeight;
+}
+$("sendPrivate").onclick=async()=>{
+ const t=$("privateInput").value.trim();if(!t||!activeFriend)return;
+ try{await set(push(ref(db,chatPath(user.uid,activeFriend))),{uid:user.uid,text:t,createdAt:Date.now()});$("privateInput").value=""}
+ catch(e){alert("মেসেজ পাঠানো যায়নি: "+e.message)}
+};
+$("openCommunity").onclick=()=>{
+ communityJoinedAt=Date.now();sessionStorage.setItem("heyu_chat_joined",String(communityJoinedAt));go("community");
+ if(communityStop)communityStop();
+ communityStop=onValue(ref(db,"communityMessages"),s=>renderCommunity(s.val()||{}),e=>alert(e.message));
+};
+$("leaveCommunity").onclick=()=>{if(communityStop)communityStop();communityStop=null;go("inbox")};
+function renderCommunity(data){
+ const a=$("communityMessages");a.innerHTML="";
+ const joined=Number(sessionStorage.getItem("heyu_chat_joined")||communityJoinedAt||0);
+ const list=Object.entries(data).filter(([id,m])=>Number(m.createdAt||0)>=joined).sort((x,y)=>(x[1].createdAt||0)-(y[1].createdAt||0)).slice(-100);
+ if(!list.length){a.innerHTML='<div class="empty">এই সেশনে নতুন মেসেজ নেই। কথা শুরু করো।</div>';return}
+ list.forEach(([id,m])=>{const d=document.createElement("div");d.className="bubble"+(m.uid===user.uid?" mine":"");d.textContent=(m.nickname||profiles[m.uid]?.displayName||"Member")+": "+(m.text||"");a.append(d)});
+ a.scrollTop=a.scrollHeight;
+}
+$("sendCommunity").onclick=async()=>{
+ const t=$("communityInput").value.trim();if(!t)return;
+ try{await set(push(ref(db,"communityMessages")),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});$("communityInput").value=""}
+ catch(e){alert("মেসেজ পাঠানো যায়নি: "+e.message)}
+};
+function renderNotifications(data){
+ const a=$("notificationList");a.innerHTML="";
+ const list=Object.entries(data).sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0));
+ if(!list.length){a.innerHTML='<div class="empty">এখনো কোনো Notification নেই।</div>';return}
+ list.forEach(([id,n])=>{
+  const d=document.createElement("div");d.className="item";
+  const t=document.createElement("div");t.className="iteminfo";t.textContent=n.text||"নতুন Notification";
+  const b=document.createElement("button");b.className="secondary";b.textContent=n.read?"Read":"Mark read";
+  b.onclick=()=>update(ref(db,`notifications/${user.uid}/${id}`),{read:true});
+  d.append(t,b);a.append(d);
+ });
+}
+function renderMine(){
+ if(!user)return;
+ const mine=Object.entries(posts).filter(([id,p])=>p?.uid===user.uid).sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0));
+ $("postCount").textContent=mine.length;$("myPosts").innerHTML="";
+ if(!mine.length)$("myPosts").innerHTML='<div class="empty">তোমার কোনো পোস্ট নেই।</div>';
+ let n=0;mine.forEach(([id,p])=>{Object.values(p.comments||{}).forEach(c=>{if(c.uid===user.uid)n++});$("myPosts").append(makePost(id,p))});
+ $("commentCount").textContent=n;
+}
+$("editProfile").onclick=()=>{
+ $("editName").value=profile.displayName||"";$("editBio").value=profile.bio||"";$("editLocation").value=profile.location||"";$("privacy").value=profile.privacy||"public";show("editModal");
+};
+$("cancelEdit").onclick=()=>hide("editModal");
+$("saveEdit").onclick=async()=>{
+ try{
+  const name=$("editName").value.trim();if(!name)throw Error("নাম লিখো।");
+  const photo=await uploadImage($("editPhoto").files[0]),cover=await uploadImage($("editCover").files[0]);
+  const data={displayName:name,bio:$("editBio").value.trim(),location:$("editLocation").value.trim(),privacy:$("privacy").value};
+  if(photo)data.photoURL=photo;if(cover)data.coverURL=cover;
+  await update(ref(db,"profiles/"+user.uid),data);profile={...profile,...data};
+  await updateProfile(user,{displayName:name,photoURL:profile.photoURL||null});renderProfile();hide("editModal");
+ }catch(e){$("editError").textContent=e.message}
+};
 $("shareProfile").onclick=()=>share({title:"HeyU Profile",text:"HeyU-তে আমার প্রোফাইল দেখো",url:APP_URL+"#profile-"+user.uid});
-$("letterTop").onclick=()=>show("letterModal");$("closeLetter").onclick=()=>hide("letterModal");$("shareLetter").onclick=()=>share({title:"A Letter to You — HeyU",text:"HeyU থেকে তোমার জন্য একটি চিঠি",url:APP_URL});
-$("openSettings").onclick=()=>go("settings");$("shareApp").onclick=()=>share({title:"HeyU",text:"HeyU — অনুভূতির গল্প, নতুন সংযোগ",url:APP_URL});$("heartspaceHome").onclick=()=>window.open(HEARTSPACE_URL,"_blank","noopener");
-$("saveSettings").onclick=()=>{const theme=$("themeSetting").value,size=$("sizeSetting").value,lang=$("languageSetting").value;localStorage.setItem("heyu_theme",theme);localStorage.setItem("heyu_size",size);localStorage.setItem("heyu_lang",lang);document.body.classList.toggle("dark",theme==="dark");document.body.style.fontSize=size+"px";alert("Settings সংরক্ষণ হয়েছে।")};
-$("logout").onclick=async()=>{if(confirm("Logout করতে চাও?")){stops.forEach(f=>f());if(privateStop)privateStop();if(communityStop)communityStop();await signOut(auth)}};
-(function restoreSettings(){const t=localStorage.getItem("heyu_theme")||"light",s=localStorage.getItem("heyu_size")||"15";document.body.classList.toggle("dark",t==="dark");document.body.style.fontSize=s+"px";$("themeSetting").value=t;$("sizeSetting").value=s;$("languageSetting").value=localStorage.getItem("heyu_lang")||"bn"})();
+$("shareLetter").onclick=()=>share({title:"A Letter to You — HeyU",text:"HeyU থেকে তোমার জন্য একটি চিঠি",url:APP_URL});
+$("openSettings").onclick=()=>go("settings");
+$("shareApp").onclick=()=>share({title:"HeyU",text:"HeyU — অনুভূতির গল্প, নতুন সংযোগ",url:APP_URL});
+$("saveSettings").onclick=()=>{
+ const theme=$("themeSetting").value,size=$("sizeSetting").value;
+ localStorage.setItem("heyu_theme",theme);localStorage.setItem("heyu_size",size);
+ document.body.classList.toggle("dark",theme==="dark");document.body.style.fontSize=size+"px";alert("Settings সংরক্ষণ হয়েছে।");
+};
+$("logout").onclick=async()=>{
+ if(confirm("Logout করতে চাও?")){stopListeners();await signOut(auth)}
+};
+(function restoreSettings(){
+ const t=localStorage.getItem("heyu_theme")||"light",s=localStorage.getItem("heyu_size")||"15";
+ document.body.classList.toggle("dark",t==="dark");document.body.style.fontSize=s+"px";
+ $("themeSetting").value=t;$("sizeSetting").value=s;
+})();
 window.addEventListener("unhandledrejection",e=>console.error("HeyU error",e.reason));
-// Keep the app layout stable on mobile; prevent accidental pinch/double-tap zoom.
-document.addEventListener("touchstart",e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
-document.addEventListener("gesturestart",e=>e.preventDefault(),{passive:false});
-let lastTouchEnd=0;document.addEventListener("touchend",e=>{const now=Date.now();if(now-lastTouchEnd<=280)e.preventDefault();lastTouchEnd=now},{passive:false});
 </script>
-</body></html>
+</body>
+</html>
