@@ -399,9 +399,8 @@ const hide=id=>$(id)?.classList.remove("show");
 const avatar=url=>url?`<img src="${esc(url)}" alt="">`:"♥";
 
 let user=null,profile={},posts={},profiles={},friends={},requests={},sentRequests={},stops=[];
-let privateStop=null,randomStop=null;
+let privateStop=null,randomStop=null,randomQueueStop=null;
 let activeFriend="",randomRoomId="",randomPartnerId="",randomQueueing=false;
-let randomPollTimer=null,randomRequestBusy=false;
 let pageStack=["feed"],currentPage="feed",savedIds=new Set();
 
 function go(id,addHistory=true){
@@ -440,3 +439,514 @@ async function usernameEmail(name){
  const hash=await crypto.subtle.digest("SHA-256",bytes);
  return [...new Uint8Array(hash)].map(x=>x.toString(16).padStart(2,"0")).join("")+"@login.heyu.app";
 }
+function stopListeners(){
+ stops.forEach(f=>f());stops=[];
+ if(privateStop)privateStop();
+ if(randomStop)randomStop();
+ if(randomQueueStop)randomQueueStop();
+ privateStop=randomStop=randomQueueStop=null;
+}
+function listen(path,cb){
+ const stop=onValue(ref(db,path),s=>cb(s.val()||{}),e=>{
+  console.error(path,e);
+  if(path==="confessions")$("feedList").innerHTML='<div class="empty">পোস্ট লোড হয়নি। Firebase Rules পরীক্ষা করো: '+esc(e.message)+'</div>';
+ });
+ stops.push(stop);
+}
+async function uploadImage(file){
+ if(!file)return"";
+ if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("JPG, PNG বা WEBP ছবি ব্যবহার করো।");
+ if(file.size>5*1024*1024)throw Error("ছবির সাইজ ৫ MB-এর কম হতে হবে।");
+ const f=new FormData();f.append("file",file);f.append("upload_preset",PRESET);
+ const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/image/upload`,{method:"POST",body:f});
+ const d=await r.json();if(!r.ok)throw Error(d.error?.message||"ছবি আপলোড হয়নি");
+ return d.secure_url;
+}
+
+/* Authentication */
+setPersistence(auth,browserLocalPersistence).then(()=>{
+ onAuthStateChanged(auth,async u=>{
+  if(!u){user=null;profile={};stopListeners();hide("setupModal");show("authModal");return}
+  hide("authModal");
+  try{await finishLogin(u)}catch(e){console.error(e);$("setupError").textContent="প্রোফাইল লোড হয়নি: "+e.message;show("setupModal")}
+ });
+}).catch(e=>{$("authError").textContent="Login সেটআপ হয়নি: "+e.message;show("authModal")});
+
+async function finishLogin(u){
+ user=u;
+ const s=await get(ref(db,"profiles/"+u.uid));profile=s.val()||{};
+ loadSaved();
+ if(!profile.displayName){$("setupName").value=u.displayName||"";show("setupModal");hide("authModal");return}
+ hide("authModal");hide("setupModal");startListeners();renderProfile();
+}
+async function authInput(){
+ const name=$("loginName").value.trim(),password=$("loginPassword").value;
+ if(name.length<2)throw Error("নাম কমপক্ষে ২ অক্ষরের হতে হবে।");
+ if(password.length<6)throw Error("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+ if(!$("rulesAgree").checked)throw Error("কমিউনিটির নিয়মে সম্মতি দাও।");
+ return{email:await usernameEmail(name),name,password};
+}
+$("loginButton").onclick=async()=>{
+ const b=$("loginButton");b.disabled=true;
+ try{const a=await authInput();await signInWithEmailAndPassword(auth,a.email,a.password)}
+ catch(e){$("authError").textContent="প্রবেশ করা যায়নি: "+e.message}
+ finally{b.disabled=false}
+};
+$("registerButton").onclick=async()=>{
+ const b=$("registerButton");b.disabled=true;
+ try{const a=await authInput();const c=await createUserWithEmailAndPassword(auth,a.email,a.password);await updateProfile(c.user,{displayName:a.name})}
+ catch(e){$("authError").textContent="অ্যাকাউন্ট তৈরি হয়নি: "+e.message}
+ finally{b.disabled=false}
+};
+$("saveSetup").onclick=async()=>{
+ try{
+  const name=$("setupName").value.trim();if(!name)throw Error("নাম লিখো।");
+  const photo=await uploadImage($("setupPhoto").files[0]);
+  profile={displayName:name,photoURL:photo,bio:$("setupBio").value.trim(),location:$("setupLocation").value.trim(),privacy:"public",createdAt:Date.now()};
+  await set(ref(db,"profiles/"+user.uid),profile);
+  await updateProfile(user,{displayName:name,photoURL:photo||null});
+  hide("setupModal");startListeners();renderProfile();
+ }catch(e){$("setupError").textContent=e.message}
+};
+
+function startListeners(){
+ stopListeners();
+ listen("confessions",v=>{posts=v;renderFeed();renderMine();renderSaved();renderSearch()});
+ listen("profiles",v=>{profiles=v;renderPeople();renderFriendList();renderPrivateList();renderFeed()});
+ listen("friends/"+user.uid,v=>{friends=v;renderFriendList();renderPrivateList();renderPeople()});
+ listen("friendRequests/"+user.uid,v=>{requests=v;renderRequests()});
+ listen("friendRequestsSent/"+user.uid,v=>{sentRequests=v;renderPeople()});
+ listen("notifications/"+user.uid,renderNotifications);
+ listen("profiles/"+user.uid,v=>{if(v){profile=v;renderProfile()}});
+ presenceOn();
+}
+function presenceOn(){
+ const r=ref(db,"presence/"+user.uid);
+ set(r,{name:profile.displayName||"HeyU Member",at:Date.now()}).catch(console.error);
+ onDisconnect(r).remove().catch(console.error);
+}
+function renderProfile(){
+ $("profileName").textContent=profile.displayName||"HeyU Member";
+ $("profileBio").textContent=profile.bio||"";
+ $("profileLocation").textContent=profile.location||"";
+ $("profileAvatar").innerHTML=avatar(profile.photoURL);
+ $("miniAvatar").innerHTML=avatar(profile.photoURL);
+ $("cover").style.background=profile.coverURL?`center/cover no-repeat url("${profile.coverURL}")`:"linear-gradient(120deg,#4f328d,#9677d6,#f0c8df)";
+}
+
+/* Saved posts */
+function savedKey(){return user?"heyu_saved_"+user.uid:"heyu_saved_guest"}
+function loadSaved(){try{savedIds=new Set(JSON.parse(localStorage.getItem(savedKey())||"[]"))}catch(e){savedIds=new Set()}}
+function saveSaved(){localStorage.setItem(savedKey(),JSON.stringify([...savedIds]))}
+function toggleSaved(id,button){
+ if(savedIds.has(id))savedIds.delete(id);else savedIds.add(id);
+ saveSaved();
+ if(button){button.classList.toggle("selected",savedIds.has(id));button.textContent=savedIds.has(id)?"▣ Saved":"▢ Save"}
+ renderSaved();
+}
+function renderSaved(){
+ const a=$("savedList");if(!a)return;a.innerHTML="";
+ const list=[...savedIds].filter(id=>posts[id]);
+ if(!list.length){a.innerHTML='<div class="empty">এখনো কোনো পোস্ট Save করা হয়নি।</div>';return}
+ list.sort((x,y)=>(posts[y]?.createdAt||0)-(posts[x]?.createdAt||0));
+ list.forEach(id=>a.append(makePost(id,posts[id])));
+}
+
+/* Feed and posts */
+function renderFeed(){
+ const a=$("feedList");a.innerHTML="";
+ const list=Object.entries(posts).filter(([id,p])=>p&&typeof p.text==="string"&&p.text.trim()).sort((x,y)=>(Number(y[1].createdAt)||0)-(Number(x[1].createdAt)||0));
+ if(!list.length){a.innerHTML='<div class="empty">এখনো কোনো পোস্ট নেই। প্রথম অনুভূতিটি তুমি লিখতে পারো।</div>';return}
+ list.forEach(([id,p])=>a.append(makePost(id,p)));
+}
+function makePost(id,p){
+ const own=!!user&&p.uid===user.uid;
+ const who=p.anonymous?"Anonymous Confession":(p.authorName||profiles[p.uid]?.displayName||"HeyU Member");
+ const el=document.createElement("article");el.className="post";el.id="post-"+id;
+ const reacts=p.reactions||{},comments=p.comments||{};
+ const likes=Object.values(reacts).reduce((n,x)=>n+Object.keys(x||{}).length,0);
+ const liked=!!(user&&reacts["❤️"]?.[user.uid]),isSaved=savedIds.has(id);
+ const textLong=String(p.text||"").length>170||String(p.text||"").split("\n").length>4;
+ el.innerHTML=`
+ <div class="posthead"><div class="avatar">${p.anonymous?"♥":avatar(profiles[p.uid]?.photoURL)}</div>
+ <div class="postwho"><div class="postname">${esc(who)}</div><div class="meta">${esc(p.category||"Confession")} · ${p.createdAt?new Date(Number(p.createdAt)).toLocaleString("bn-BD"):""}</div></div>
+ ${own?'<button class="danger delete">Delete</button>':""}</div>
+ <div class="posttext ${textLong?"collapsed":""}">${esc(p.text)}</div>
+ ${textLong?'<button class="see-more">See More</button>':""}
+ ${p.imageURL?`<img class="postphoto" src="${esc(p.imageURL)}" loading="lazy" alt="Post image">`:""}
+ ${p.recipient?`<div class="pill">যার জন্য: ${esc(p.recipient)}</div>`:""}
+ ${p.place?`<div class="meta">⌖ ${esc(p.place)}</div>`:""}
+ <div class="counts"><span>♥ ${likes} reactions</span><span>${Object.keys(comments).length} comments</span></div>
+ <div class="actions"><button class="like ${liked?"selected":""}">${liked?"♥ Reacted":"♥ React"}</button><button class="toggle">▢ Comment</button><button class="save ${isSaved?"selected":""}">${isSaved?"▣ Saved":"▢ Save"}</button><button class="share">↗ Share</button></div>
+ <div class="comments hidden"><div class="commentlist"></div><form class="row commentform"><input class="field" maxlength="500" required placeholder="কমেন্ট লিখো..." style="margin:0"><button class="primary">Send</button></form></div>`;
+ const see=el.querySelector(".see-more");
+ if(see)see.onclick=()=>{const t=el.querySelector(".posttext"),collapsed=t.classList.toggle("collapsed");see.textContent=collapsed?"See More":"See Less"};
+ el.querySelector(".like").onclick=async()=>{
+  try{const r=ref(db,`confessions/${id}/reactions/❤️/${user.uid}`);if(reacts["❤️"]?.[user.uid])await remove(r);else{await set(r,true);if(p.uid&&p.uid!==user.uid)await notify(p.uid,"like","তোমার পোস্টে React করেছে",user.uid,id)}}
+  catch(e){alert("Reaction হয়নি: "+e.message)}
+ };
+ el.querySelector(".toggle").onclick=()=>{el.querySelector(".comments").classList.toggle("hidden");renderComments()};
+ el.querySelector(".save").onclick=e=>toggleSaved(id,e.currentTarget);
+ function renderComments(){
+  const list=el.querySelector(".commentlist");list.innerHTML="";
+  Object.entries(comments).forEach(([cid,c])=>{
+   const d=document.createElement("div");d.className="comment";
+   d.innerHTML=`<b>${esc(c.nickname||"HeyU Member")}</b><p>${esc(c.text)}</p><button class="secondary replytoggle">Reply</button><div class="replies"></div><form class="row replyform hidden"><input class="field" maxlength="400" required placeholder="উত্তর লিখো..." style="margin:0"><button class="primary">Send</button></form>`;
+   d.querySelector(".replytoggle").onclick=()=>d.querySelector(".replyform").classList.toggle("hidden");
+   d.querySelector(".replyform").onsubmit=async e=>{
+    e.preventDefault();const i=e.currentTarget.querySelector("input"),t=i.value.trim();if(!t)return;
+    try{await set(push(ref(db,`confessions/${id}/comments/${cid}/replies`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value="";if(c.uid&&c.uid!==user.uid)await notify(c.uid,"reply","তোমার কমেন্টে Reply দিয়েছে",user.uid,id)}
+    catch(err){alert("Reply হয়নি: "+err.message)}
+   };
+   Object.values(c.replies||{}).forEach(r=>{const x=document.createElement("div");x.className="reply";x.textContent=(r.nickname||"Member")+": "+(r.text||"");d.querySelector(".replies").append(x)});
+   list.append(d);
+  });
+ }
+ el.querySelector(".commentform").onsubmit=async e=>{
+  e.preventDefault();const i=e.currentTarget.querySelector("input"),t=i.value.trim();if(!t)return;
+  try{await set(push(ref(db,`confessions/${id}/comments`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value="";if(p.uid&&p.uid!==user.uid)await notify(p.uid,"comment","তোমার পোস্টে কমেন্ট করেছে",user.uid,id)}
+  catch(err){alert("Comment হয়নি: "+err.message)}
+ };
+ el.querySelector(".share").onclick=()=>share({title:"HeyU",text:p.text,url:APP_URL+"#post-"+id});
+ if(own)el.querySelector(".delete").onclick=async()=>{if(confirm("নিজের পোস্টটি মুছবে?"))try{await remove(ref(db,"confessions/"+id))}catch(e){alert(e.message)}};
+ return el;
+}
+async function share(data){
+ try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url||APP_URL);alert("লিংক কপি হয়েছে")}}
+ catch(e){if(e.name!=="AbortError"){try{await navigator.clipboard.writeText(data.url||APP_URL);alert("লিংক কপি হয়েছে")}catch(err){alert("Share করা যায়নি")}}}
+}
+$("publish").onclick=async()=>{
+ const text=$("postText").value.trim();if(!text)return alert("মনের কথা লিখো।");
+ const b=$("publish");b.disabled=true;
+ try{
+  $("publishStatus").textContent="পোস্ট তৈরি হচ্ছে...";
+  const imageURL=await uploadImage($("postImage").files[0]);
+  const p={uid:user.uid,text,category:$("category").value,recipient:$("recipient").value.trim(),place:$("place").value.trim(),anonymous:$("anonymous").checked,authorName:profile.displayName||"HeyU Member",createdAt:Date.now(),imageURL};
+  await set(push(ref(db,"confessions")),p);
+  ["postText","recipient","place","postImage"].forEach(id=>$(id).value="");
+  $("anonymous").checked=true;$("publishStatus").textContent="";go("feed");alert("পোস্ট প্রকাশ হয়েছে।");
+ }catch(e){alert("পোস্ট হয়নি: "+e.message)}
+ finally{b.disabled=false}
+};
+
+/* Search */
+$("globalSearch").oninput=renderSearch;
+function renderSearch(){
+ const a=$("searchResults"),input=$("globalSearch");if(!a||!input)return;
+ const q=input.value.trim().toLowerCase();a.innerHTML="";
+ if(!q){a.innerHTML='<div class="empty">খোঁজার জন্য নাম বা পোস্টের লেখা লিখো।</div>';return}
+ let found=0;
+ Object.entries(posts).forEach(([id,p])=>{
+  if(!p?.text||!p.text.toLowerCase().includes(q))return;
+  const d=document.createElement("div");d.className="item";const info=document.createElement("div");info.className="iteminfo";
+  info.innerHTML=`<b>${esc(p.anonymous?"Anonymous Confession":p.authorName||"HeyU Member")}</b><div class="meta">${esc(p.text.slice(0,110))}${p.text.length>110?"…":""}</div>`;
+  const b=document.createElement("button");b.className="secondary";b.textContent="দেখো";b.onclick=()=>{go("feed");setTimeout(()=>document.getElementById("post-"+id)?.scrollIntoView({behavior:"smooth"}),100)};
+  d.append(info,b);a.append(d);found++;
+ });
+ Object.entries(profiles).forEach(([uid,p])=>{
+  if(!p?.displayName||!p.displayName.toLowerCase().includes(q))return;
+  const d=document.createElement("div");d.className="item";const av=document.createElement("div");av.className="avatar";av.innerHTML=avatar(p.photoURL);
+  const info=document.createElement("div");info.className="iteminfo";info.innerHTML=`<b>${esc(p.displayName)}</b><div class="meta">${esc(p.bio||"HeyU Member")}</div>`;
+  d.append(av,info);a.append(d);found++;
+ });
+ if(!found)a.innerHTML='<div class="empty">কোনো ফলাফল পাওয়া যায়নি।</div>';
+}
+
+/* Friends */
+function renderPeople(){
+ const q=$("peopleSearch").value.trim().toLowerCase(),a=$("people");a.innerHTML="";
+ Object.entries(profiles).forEach(([uid,p])=>{
+  if(uid===user.uid||!p?.displayName||!p.displayName.toLowerCase().includes(q))return;
+  if(p.privacy==="friends"&&!friends[uid])return;
+  const d=document.createElement("div");d.className="item";const av=document.createElement("div");av.className="avatar";av.innerHTML=avatar(p.photoURL);
+  const n=document.createElement("div");n.className="iteminfo";n.innerHTML=`<b>${esc(p.displayName)}</b><div class="meta">${esc(p.bio||"HeyU Member")}</div>`;
+  const b=document.createElement("button");b.className="secondary";
+  if(friends[uid]){b.textContent="Friends";b.disabled=true}
+  else if(sentRequests[uid]){b.textContent="Request sent";b.disabled=true}
+  else{b.textContent="Add Friend";b.onclick=()=>sendRequest(uid)}
+  d.append(av,n,b);a.append(d);
+ });
+ if(!a.children.length)a.innerHTML='<div class="empty">কোনো ব্যবহারকারী পাওয়া যায়নি।</div>';
+}
+$("peopleSearch").oninput=renderPeople;
+async function notify(uid,type,text,from,postId=""){
+ if(!uid||uid===user?.uid)return;
+ await set(push(ref(db,"notifications/"+uid)),{type,text,from,postId,createdAt:Date.now(),read:false});
+}
+async function sendRequest(uid){
+ try{
+  const data={uid:user.uid,name:profile.displayName,createdAt:Date.now()};
+  await Promise.all([set(ref(db,`friendRequests/${uid}/${user.uid}`),data),set(ref(db,`friendRequestsSent/${user.uid}/${uid}`),data)]);
+  await notify(uid,"friend","তোমাকে Friend Request পাঠিয়েছে",user.uid);alert("Friend Request পাঠানো হয়েছে।");
+ }catch(e){alert("Request পাঠানো যায়নি: "+e.message)}
+}
+function renderRequests(){
+ const a=$("requests");a.innerHTML="";
+ Object.entries(requests).forEach(([uid,r])=>{
+  const d=document.createElement("div");d.className="item";const n=document.createElement("div");n.className="iteminfo";n.textContent=r.name||profiles[uid]?.displayName||"HeyU Member";
+  const yes=document.createElement("button");yes.className="primary";yes.textContent="Accept";
+  const no=document.createElement("button");no.className="secondary";no.textContent="Reject";
+  yes.onclick=()=>acceptRequest(uid);
+  no.onclick=async()=>{try{await remove(ref(db,`friendRequests/${user.uid}/${uid}`));await remove(ref(db,`friendRequestsSent/${uid}/${user.uid}`))}catch(e){alert(e.message)}};
+  d.append(n,yes,no);a.append(d);
+ });
+ if(!a.children.length)a.innerHTML='<div class="empty">কোনো অনুরোধ নেই।</div>';
+}
+async function acceptRequest(uid){
+ try{
+  const now=Date.now();
+  await Promise.all([set(ref(db,`friends/${user.uid}/${uid}`),{since:now}),set(ref(db,`friends/${uid}/${user.uid}`),{since:now}),remove(ref(db,`friendRequests/${user.uid}/${uid}`)),remove(ref(db,`friendRequestsSent/${uid}/${user.uid}`)),notify(uid,"friend","তোমার Friend Request গ্রহণ করেছে",user.uid)]);
+ }catch(e){alert("Friend Request গ্রহণ হয়নি: "+e.message)}
+}
+function renderFriendList(){
+ const a=$("friendList");a.innerHTML="";
+ Object.keys(friends).forEach(uid=>{
+  const p=profiles[uid]||{},d=document.createElement("div");d.className="item";
+  const n=document.createElement("div");n.className="iteminfo";n.textContent=p.displayName||"HeyU Member";
+  const chat=document.createElement("button");chat.className="primary";chat.textContent="Message";chat.onclick=()=>openPrivate(uid);
+  const un=document.createElement("button");un.className="secondary";un.textContent="Unfriend";
+  un.onclick=async()=>{if(confirm("বন্ধুত্ব বাতিল করবে?"))try{await Promise.all([remove(ref(db,`friends/${user.uid}/${uid}`)),remove(ref(db,`friends/${uid}/${user.uid}`))])}catch(e){alert(e.message)}};
+  d.append(n,chat,un);a.append(d);
+ });
+ $("friendCount").textContent=Object.keys(friends).length;
+ if(!a.children.length)a.innerHTML='<div class="empty">এখনো বন্ধু নেই।</div>';
+}
+function renderPrivateList(){
+ const a=$("privateList");if(!a)return;a.innerHTML="";
+ Object.keys(friends).forEach(uid=>{
+  const d=document.createElement("div");d.className="item";const n=document.createElement("div");n.className="iteminfo";n.textContent=profiles[uid]?.displayName||"Friend";
+  const b=document.createElement("button");b.className="primary";b.textContent="Open";b.onclick=()=>openPrivate(uid);
+  d.append(n,b);a.append(d);
+ });
+ if(!a.children.length)a.innerHTML='<div class="empty">ব্যক্তিগত চ্যাটের জন্য আগে বন্ধু যোগ করো।</div>';
+}
+function chatPath(a,b){const ids=[a,b].sort();return `privateChats/${ids[0]}/${ids[1]}/messages`}
+function openPrivate(uid){
+ if(!friends[uid])return alert("শুধু বন্ধুদের সঙ্গে চ্যাট করা যাবে।");
+ activeFriend=uid;$("privateTitle").textContent=profiles[uid]?.displayName||"Friend";
+ $("inboxHome").classList.add("hidden");$("randomView").classList.add("hidden");$("privateView").classList.remove("hidden");
+ if(privateStop)privateStop();
+ privateStop=onValue(ref(db,chatPath(user.uid,uid)),s=>renderChat($("privateMessages"),s.val()||{}),e=>alert("Chat: "+e.message));
+}
+function closePrivate(){
+ $("privateView").classList.add("hidden");$("inboxHome").classList.remove("hidden");
+ if(privateStop)privateStop();privateStop=null;activeFriend="";
+}
+$("backPrivate").onclick=closePrivate;
+function renderChat(area,data){
+ area.innerHTML="";
+ Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(-150).forEach(([id,m])=>{
+  const d=document.createElement("div");d.className="bubble"+(m.uid===user.uid?" mine":"");d.textContent=m.text||"";
+  const sm=document.createElement("small");sm.textContent=(m.uid===user.uid?"তুমি":profiles[m.uid]?.displayName||"Friend")+" · "+(m.createdAt?new Date(m.createdAt).toLocaleTimeString("bn-BD"):"");
+  d.append(sm);area.append(d);
+ });
+ area.scrollTop=area.scrollHeight;
+}
+async function sendPrivateMessage(){
+ const t=$("privateInput").value.trim();if(!t||!activeFriend)return;
+ try{await set(push(ref(db,chatPath(user.uid,activeFriend))),{uid:user.uid,text:t,createdAt:Date.now()});$("privateInput").value=""}
+ catch(e){alert("মেসেজ পাঠানো যায়নি: "+e.message)}
+}
+$("sendPrivate").onclick=sendPrivateMessage;
+$("privateInput").onkeydown=e=>{if(e.key==="Enter")sendPrivateMessage()};
+
+/* Random Chat — Cloudflare Worker matchmaking */
+const RANDOM_WORKER="https://heyu-random-chat.bulbulhosdan1.workers.dev";
+async function randomAPI(endpoint){
+ if(!user||!auth.currentUser)throw Error("প্রথমে Login করো।");
+ const token=await auth.currentUser.getIdToken(true);
+ const response=await fetch(RANDOM_WORKER+endpoint,{
+  method:"POST",
+  headers:{"Content-Type":"application/json","Authorization":"Bearer "+token},
+  body:JSON.stringify({uid:user.uid})
+ });
+ let data={};try{data=await response.json()}catch(e){}
+ if(!response.ok)throw Error(data.error||data.message||("Worker Error: "+response.status));
+ return data;
+}
+function stopRandomPolling(){
+ if(randomQueueStop){randomQueueStop();randomQueueStop=null;}
+}
+function showRandomMatched(roomId,partnerId){
+ if(!roomId||!partnerId)throw Error("Worker থেকে Chat Room পাওয়া যায়নি।");
+ stopRandomPolling();randomRoomId=roomId;randomPartnerId=partnerId;randomQueueing=false;
+ $("startRandom").disabled=false;$("cancelRandom").classList.add("hidden");
+ $("randomStatus").textContent="একজন সঙ্গী পাওয়া গেছে!";
+ $("inboxHome").classList.add("hidden");$("privateView").classList.add("hidden");$("randomView").classList.remove("hidden");
+ $("randomTitle").textContent="Random Chat";$("randomPartnerStatus").textContent="Connected · Random Partner";
+ listenRandomMessages();
+}
+function handleRandomStatus(data){
+ const status=data.status||data.state;
+ if(status==="matched"&&data.roomId&&data.partnerId){showRandomMatched(data.roomId,data.partnerId);return true;}
+ if(status==="waiting"||status==="matching")$("randomStatus").textContent="অনলাইনে একজন সঙ্গী খোঁজা হচ্ছে...";
+ if(status==="not-queued"){$("randomStatus").textContent="Queue-তে নেই। আবার Start চাপো।";}
+ return false;
+}
+async function checkRandomStatus(){
+ if(!randomQueueing||randomRoomId)return;
+ try{const data=await randomAPI("/status");handleRandomStatus(data);}
+ catch(e){console.error("Random status",e);$("randomStatus").textContent="ম্যাচিং সমস্যা: "+e.message;}
+}
+async function startRandomChat(){
+ if(randomQueueing||randomRoomId)return;
+ randomQueueing=true;$("startRandom").disabled=true;$("cancelRandom").classList.remove("hidden");
+ $("randomStatus").textContent="অনলাইনে একজন সঙ্গী খোঁজা হচ্ছে...";
+ try{
+  const data=await randomAPI("/join");
+  if(!handleRandomStatus(data)){
+   stopRandomPolling();
+   const timer=setInterval(checkRandomStatus,2000);
+   randomQueueStop=()=>clearInterval(timer);
+   await checkRandomStatus();
+  }
+ }catch(e){
+  stopRandomPolling();randomQueueing=false;$("startRandom").disabled=false;$("cancelRandom").classList.add("hidden");
+  $("randomStatus").textContent="সমস্যা হয়েছে: "+e.message;
+ }
+}
+function listenRandomMessages(){
+ if(randomStop)randomStop();
+ randomStop=onValue(ref(db,"randomChats/"+randomRoomId+"/messages"),s=>{
+  const area=$("randomMessages");area.innerHTML="";const data=s.val()||{};
+  Object.entries(data).sort((a,b)=>(a[1].createdAt||0)-(b[1].createdAt||0)).slice(-150).forEach(([id,m])=>{
+   const d=document.createElement("div");d.className="bubble"+(m.uid===user.uid?" mine":"");d.textContent=m.text||"";
+   const small=document.createElement("small");small.textContent=(m.uid===user.uid?"তুমি":"Random Partner")+" · "+(m.createdAt?new Date(m.createdAt).toLocaleTimeString("bn-BD"):"");
+   d.append(small);area.append(d);
+  });
+  area.scrollTop=area.scrollHeight;
+ },e=>{$("randomPartnerStatus").textContent="Chat Error: "+e.message});
+}
+$("startRandom").onclick=startRandomChat;
+$("cancelRandom").onclick=async()=>{
+ stopRandomPolling();randomQueueing=false;
+ try{await randomAPI("/leave");}catch(e){console.error("Cancel queue",e);}
+ $("startRandom").disabled=false;$("cancelRandom").classList.add("hidden");
+ $("randomStatus").textContent="চ্যাট খোঁজা বন্ধ করা হয়েছে।";
+};
+async function leaveRandomChat(showStatus=true){
+ if(randomStop)randomStop();randomStop=null;stopRandomPolling();
+ randomRoomId="";randomPartnerId="";randomQueueing=false;
+ try{await randomAPI("/leave");}catch(e){console.error("Leave random chat",e)}
+ $("randomView").classList.add("hidden");$("inboxHome").classList.remove("hidden");
+ $("startRandom").disabled=false;$("cancelRandom").classList.add("hidden");$("randomMessages").innerHTML="";
+ $("randomStatus").textContent=showStatus?"চ্যাট শেষ হয়েছে। চাইলে নতুন কাউকে খুঁজতে পারো।":"";
+}
+$("leaveRandom").onclick=()=>leaveRandomChat(true);
+$("nextRandom").onclick=async()=>{await leaveRandomChat(false);startRandomChat()};
+$("sendRandom").onclick=async()=>{
+ const text=$("randomInput").value.trim();if(!text||!randomRoomId)return;
+ try{await set(push(ref(db,"randomChats/"+randomRoomId+"/messages")),{uid:user.uid,text,createdAt:Date.now()});$("randomInput").value=""}
+ catch(e){alert("মেসেজ পাঠানো যায়নি: "+e.message)}
+};
+$("randomInput").onkeydown=e=>{if(e.key==="Enter")$("sendRandom").click()};
+$("reportRandom").onclick=async()=>{
+ if(!randomPartnerId)return;
+ const reason=prompt("কেন Report করতে চাও? সংক্ষেপে কারণ লিখো।");if(!reason)return;
+ try{
+  await set(push(ref(db,"randomReports")),{reporter:user.uid,reported:randomPartnerId,roomId:randomRoomId,reason:reason.slice(0,300),createdAt:Date.now()});
+  alert("Report জমা হয়েছে।");await leaveRandomChat(true);
+ }catch(e){alert("Report জমা হয়নি: "+e.message)}
+};
+
+/* Notifications */
+function renderNotifications(data){
+ const a=$("notificationList");a.innerHTML="";
+ const list=Object.entries(data).sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0));
+ const unread=list.filter(([id,n])=>!n.read).length,badge=$("notificationBadge");
+ badge.textContent=unread>99?"99+":String(unread);badge.classList.toggle("hidden",unread===0);
+ if(!list.length){a.innerHTML='<div class="empty">এখনো কোনো Notification নেই।</div>';return}
+ list.forEach(([id,n])=>{
+  const d=document.createElement("div");d.className="item";const t=document.createElement("div");t.className="iteminfo";
+  t.innerHTML=`<b>${esc(n.text||"নতুন Notification")}</b><div class="meta">${n.createdAt?new Date(n.createdAt).toLocaleString("bn-BD"):""} ${n.read?"· পড়া হয়েছে":"· নতুন"}</div>`;
+  const b=document.createElement("button");b.className="secondary";b.textContent=n.read?"Read":"Mark read";
+  b.onclick=async()=>{try{await update(ref(db,`notifications/${user.uid}/${id}`),{read:true})}catch(e){alert(e.message)}};
+  d.style.background=n.read?"transparent":"var(--soft)";d.style.borderRadius="12px";d.style.padding="10px";
+  d.append(t,b);
+  d.onclick=async e=>{
+   if(e.target===b)return;
+   try{if(!n.read)await update(ref(db,`notifications/${user.uid}/${id}`),{read:true})}catch(err){console.error(err)}
+   if(n.postId){go("feed");setTimeout(()=>document.getElementById("post-"+n.postId)?.scrollIntoView({behavior:"smooth"}),150)}
+   else if(n.type==="friend")go("friends");
+  };
+  a.append(d);
+ });
+}
+$("markAllRead").onclick=async()=>{
+ try{
+  const snap=await get(ref(db,"notifications/"+user.uid)),data=snap.val()||{},updates={};
+  Object.keys(data).forEach(id=>updates[id+"/read"]=true);
+  if(Object.keys(updates).length)await update(ref(db,"notifications/"+user.uid),updates);
+ }catch(e){alert("Notification আপডেট হয়নি: "+e.message)}
+};
+
+function renderMine(){
+ if(!user)return;
+ const mine=Object.entries(posts).filter(([id,p])=>p?.uid===user.uid).sort((x,y)=>(y[1].createdAt||0)-(x[1].createdAt||0));
+ $("postCount").textContent=mine.length;$("myPosts").innerHTML="";
+ if(!mine.length)$("myPosts").innerHTML='<div class="empty">তোমার কোনো পোস্ট নেই।</div>';
+ let n=0;
+ mine.forEach(([id,p])=>{Object.values(p.comments||{}).forEach(c=>{if(c.uid===user.uid)n++});$("myPosts").append(makePost(id,p))});
+ $("commentCount").textContent=n;
+}
+
+/* Profile editing */
+$("editProfile").onclick=()=>{
+ $("editName").value=profile.displayName||"";$("editBio").value=profile.bio||"";
+ $("editLocation").value=profile.location||"";$("privacy").value=profile.privacy||"public";show("editModal");
+};
+$("cancelEdit").onclick=()=>hide("editModal");
+$("saveEdit").onclick=async()=>{
+ try{
+  const name=$("editName").value.trim();if(!name)throw Error("নাম লিখো।");
+  const photo=await uploadImage($("editPhoto").files[0]),cover=await uploadImage($("editCover").files[0]);
+  const data={displayName:name,bio:$("editBio").value.trim(),location:$("editLocation").value.trim(),privacy:$("privacy").value};
+  if(photo)data.photoURL=photo;if(cover)data.coverURL=cover;
+  await update(ref(db,"profiles/"+user.uid),data);profile={...profile,...data};
+  await updateProfile(user,{displayName:name,photoURL:profile.photoURL||null});
+  renderProfile();hide("editModal");
+ }catch(e){$("editError").textContent=e.message}
+};
+$("shareProfile").onclick=()=>share({title:"HeyU Profile",text:"HeyU-তে আমার প্রোফাইল দেখো",url:APP_URL+"#profile-"+user.uid});
+$("shareLetter").onclick=()=>share({title:"A Letter to You — HeyU",text:"HeyU থেকে তোমার জন্য একটি চিঠি",url:APP_URL});
+$("openSettings").onclick=()=>go("settings");
+$("openSaved").onclick=()=>go("savedPage");
+$("openLetter").onclick=()=>show("letterModal");
+$("openFriends").onclick=()=>go("friends");
+$("shareApp").onclick=()=>share({title:"HeyU",text:"HeyU — অনুভূতির গল্প, নতুন সংযোগ",url:APP_URL});
+
+/* Settings */
+function applySettings(theme,size){
+ document.body.classList.toggle("dark",theme==="dark");
+ document.body.style.fontSize=size+"px";
+ $("themeSetting").value=theme;$("sizeSetting").value=size;
+}
+$("saveSettings").onclick=()=>{
+ const theme=$("themeSetting").value,size=$("sizeSetting").value;
+ localStorage.setItem("heyu_theme",theme);localStorage.setItem("heyu_size",size);
+ applySettings(theme,size);alert("Settings সংরক্ষণ হয়েছে।");
+};
+$("resetSettings").onclick=()=>{
+ if(!confirm("সব Settings আগের অবস্থায় ফিরিয়ে আনবে?"))return;
+ localStorage.removeItem("heyu_theme");localStorage.removeItem("heyu_size");
+ applySettings("light","15");alert("Settings Reset হয়েছে।");
+};
+(function restoreSettings(){
+ const t=localStorage.getItem("heyu_theme")||"light",s=localStorage.getItem("heyu_size")||"15";
+ applySettings(t,s);
+})();
+$("openHeyUAbout").onclick=()=>go("heyuAbout");
+$("aboutBackSettings").onclick=()=>go("settings");
+
+/* Logout */
+$("logout").onclick=async()=>{
+ if(confirm("Logout করতে চাও?")){
+  stopListeners();
+  try{await leaveRandomChat(false);await signOut(auth)}
+  catch(e){alert("Logout করা যায়নি: "+e.message)}
+ }
+};
+window.addEventListener("unhandledrejection",e=>console.error("HeyU error",e.reason));
+</script>
+</body>
+</html>
