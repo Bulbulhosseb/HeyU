@@ -111,7 +111,7 @@ label{font-size:13px;color:var(--muted);font-weight:600}
 .posttext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.85;margin:13px 0 5px}
 .posttext.collapsed{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;line-clamp:4;overflow:hidden}
 .see-more{display:inline-block;border:0;background:transparent;color:var(--p);font-weight:700;padding:4px 0 9px;font-size:13px}
-.postphoto{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:14px;background:var(--soft);margin:5px 0 10px}
+.postvideo{display:block;width:100%;max-height:430px;border-radius:14px;background:#000;margin:5px 0 10px}.postlink{display:block;overflow-wrap:anywhere;padding:11px;border-radius:12px;background:var(--soft);color:var(--p);margin:8px 0}.postphoto{display:block;width:100%;max-height:430px;object-fit:contain;border-radius:14px;background:var(--soft);margin:5px 0 10px}
 .pill{display:inline-block;background:var(--soft);color:var(--p);padding:4px 10px;border-radius:20px;font-size:12px;margin:5px 0}
 .counts{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:9px 0;color:var(--muted);font-size:12px}
 .actions{display:flex;gap:6px;padding-top:9px;flex-wrap:wrap}
@@ -205,12 +205,20 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:11px}
 <section class="screen" id="create">
  <div class="hero"><h2>✎ নতুন Confession</h2><p>যা বলতে চাও, সম্মান ও যত্ন নিয়ে লিখো।</p></div>
  <div class="panel">
+  <label>পোস্টের ধরন</label><select id="postType" class="field"><option value="confession">Confession</option><option value="play">HeyU Play · সাধারণ পোস্ট</option></select>
+  <div id="confessionFields">
   <label>ধরন</label><select id="category" class="field"><option>সাধারণ</option><option>ভালোবাসার</option><option>হারানো ভালোবাসা</option><option>একতরফা অনুভূতি</option><option>গোপন মনের কথা</option></select>
   <label>কার জন্য? (ঐচ্ছিক)</label><input id="recipient" class="field" maxlength="50" placeholder="নাম বা পরিচয়">
   <label>মনের কথা</label><textarea id="postText" class="field" maxlength="2000" placeholder="এখানে লিখো..."></textarea>
   <label>ছবি (ঐচ্ছিক)</label><input id="postImage" class="field" type="file" accept="image/jpeg,image/png,image/webp">
   <label>স্থান (ঐচ্ছিক)</label><input id="place" class="field" maxlength="80" placeholder="যেমন: Gazipur">
   <label><input id="anonymous" type="checkbox" checked> পরিচয় গোপন রেখে পোস্ট করব</label>
+  </div>
+  <div id="playFields" class="hidden">
+   <p class="muted">মজার পোস্ট, গল্প, শিক্ষা, খবরের লিংক বা নিজের পছন্দের বিষয় শেয়ার করো।</p>
+   <label>ছবি / ভিডিও (ঐচ্ছিক)</label><input id="playMedia" class="field" type="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm,video/quicktime">
+   <label>ওয়েবসাইট / ভিডিও লিংক (ঐচ্ছিক)</label><input id="playLink" class="field" type="url" maxlength="500" placeholder="https://...">
+  </div>
   <button id="publish" class="primary wide">প্রকাশ করো</button><p id="publishStatus" class="muted"></p>
  </div>
 </section>
@@ -398,7 +406,7 @@ const show=id=>$(id)?.classList.add("show");
 const hide=id=>$(id)?.classList.remove("show");
 const avatar=url=>url?`<img src="${esc(url)}" alt="">`:"♥";
 
-let user=null,profile={},posts={},profiles={},friends={},requests={},sentRequests={},stops=[];
+let user=null,profile={},posts={},confessionData={},playData={},profiles={},friends={},requests={},sentRequests={},stops=[];
 let privateStop=null,randomStop=null,randomQueueStop=null;
 let activeFriend="",randomRoomId="",randomPartnerId="",randomQueueing=false;
 let pageStack=["feed"],currentPage="feed",savedIds=new Set();
@@ -463,6 +471,14 @@ async function uploadImage(file){
  return d.secure_url;
 }
 
+async function uploadVideo(file){
+ if(!file)return "";
+ if(!["video/mp4","video/webm","video/quicktime"].includes(file.type))throw Error("MP4, WEBM বা MOV ভিডিও ব্যবহার করো।");
+ if(file.size>50*1024*1024)throw Error("ভিডিও সর্বোচ্চ ৫০ MB হতে পারবে।");
+ const f=new FormData();f.append("file",file);f.append("upload_preset",PRESET);
+ const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUD}/video/upload`,{method:"POST",body:f});
+ const d=await r.json();if(!r.ok)throw Error(d.error?.message||"ভিডিও আপলোড হয়নি। Cloudinary preset-এ video upload চালু থাকতে হবে।");return d.secure_url;
+}
 /* Authentication */
 setPersistence(auth,browserLocalPersistence).then(()=>{
  onAuthStateChanged(auth,async u=>{
@@ -511,7 +527,8 @@ $("saveSetup").onclick=async()=>{
 
 function startListeners(){
  stopListeners();
- listen("confessions",v=>{posts=v;renderFeed();renderMine();renderSaved();renderSearch()});
+ listen("confessions",v=>{confessionData=v;rebuildPosts()});
+ listen("playPosts",v=>{playData=v;rebuildPosts()});
  listen("profiles",v=>{profiles=v;renderPeople();renderFriendList();renderPrivateList();renderFeed()});
  listen("friends/"+user.uid,v=>{friends=v;renderFriendList();renderPrivateList();renderPeople()});
  listen("friendRequests/"+user.uid,v=>{requests=v;renderRequests()});
@@ -520,6 +537,12 @@ function startListeners(){
  listen("profiles/"+user.uid,v=>{if(v){profile=v;renderProfile()}});
  presenceOn();
 }
+function rebuildPosts(){
+ posts={};Object.entries(confessionData||{}).forEach(([id,p])=>posts["c_"+id]={...p,_kind:"confession",_realId:id});
+ Object.entries(playData||{}).forEach(([id,p])=>posts["p_"+id]={...p,_kind:"play",_realId:id});
+ renderFeed();renderMine();renderSaved();renderSearch();
+}
+function postPath(id){const p=posts[id];return (p?._kind==="play"?"playPosts/":"confessions/")+(p?._realId||id)}
 function presenceOn(){
  const r=ref(db,"presence/"+user.uid);
  set(r,{name:profile.displayName||"HeyU Member",at:Date.now()}).catch(console.error);
@@ -569,11 +592,13 @@ function makePost(id,p){
  const textLong=String(p.text||"").length>170||String(p.text||"").split("\n").length>4;
  el.innerHTML=`
  <div class="posthead"><div class="avatar">${p.anonymous?"♥":avatar(profiles[p.uid]?.photoURL)}</div>
- <div class="postwho"><div class="postname">${esc(who)}</div><div class="meta">${esc(p.category||"Confession")} · ${p.createdAt?new Date(Number(p.createdAt)).toLocaleString("bn-BD"):""}</div></div>
+ <div class="postwho"><div class="postname">${esc(who)}</div><div class="meta">${esc(p._kind==="play"?"HeyU Play":(p.category||"Confession"))} · ${p.createdAt?new Date(Number(p.createdAt)).toLocaleString("bn-BD"):""}</div></div>
  ${own?'<button class="danger delete">Delete</button>':""}</div>
  <div class="posttext ${textLong?"collapsed":""}">${esc(p.text)}</div>
  ${textLong?'<button class="see-more">See More</button>':""}
  ${p.imageURL?`<img class="postphoto" src="${esc(p.imageURL)}" loading="lazy" alt="Post image">`:""}
+ ${p.videoURL?`<video class="postvideo" src="${esc(p.videoURL)}" controls playsinline preload="metadata"></video>`:""}
+ ${p.linkURL?`<a class="postlink" href="${esc(p.linkURL)}" target="_blank" rel="noopener noreferrer">↗ ${esc(p.linkURL)}</a>`:""}
  ${p.recipient?`<div class="pill">যার জন্য: ${esc(p.recipient)}</div>`:""}
  ${p.place?`<div class="meta">⌖ ${esc(p.place)}</div>`:""}
  <div class="counts"><span>♥ ${likes} reactions</span><span>${Object.keys(comments).length} comments</span></div>
@@ -582,7 +607,7 @@ function makePost(id,p){
  const see=el.querySelector(".see-more");
  if(see)see.onclick=()=>{const t=el.querySelector(".posttext"),collapsed=t.classList.toggle("collapsed");see.textContent=collapsed?"See More":"See Less"};
  el.querySelector(".like").onclick=async()=>{
-  try{const r=ref(db,`confessions/${id}/reactions/❤️/${user.uid}`);if(reacts["❤️"]?.[user.uid])await remove(r);else{await set(r,true);if(p.uid&&p.uid!==user.uid)await notify(p.uid,"like","তোমার পোস্টে React করেছে",user.uid,id)}}
+  try{const r=ref(db,`${postPath(id)}/reactions/❤️/${user.uid}`);if(reacts["❤️"]?.[user.uid])await remove(r);else{await set(r,true);if(p.uid&&p.uid!==user.uid)await notify(p.uid,"like","তোমার পোস্টে React করেছে",user.uid,id)}}
   catch(e){alert("Reaction হয়নি: "+e.message)}
  };
  el.querySelector(".toggle").onclick=()=>{el.querySelector(".comments").classList.toggle("hidden");renderComments()};
@@ -595,7 +620,7 @@ function makePost(id,p){
    d.querySelector(".replytoggle").onclick=()=>d.querySelector(".replyform").classList.toggle("hidden");
    d.querySelector(".replyform").onsubmit=async e=>{
     e.preventDefault();const i=e.currentTarget.querySelector("input"),t=i.value.trim();if(!t)return;
-    try{await set(push(ref(db,`confessions/${id}/comments/${cid}/replies`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value="";if(c.uid&&c.uid!==user.uid)await notify(c.uid,"reply","তোমার কমেন্টে Reply দিয়েছে",user.uid,id)}
+    try{await set(push(ref(db,`${postPath(id)}/comments/${cid}/replies`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value="";if(c.uid&&c.uid!==user.uid)await notify(c.uid,"reply","তোমার কমেন্টে Reply দিয়েছে",user.uid,id)}
     catch(err){alert("Reply হয়নি: "+err.message)}
    };
    Object.values(c.replies||{}).forEach(r=>{const x=document.createElement("div");x.className="reply";x.textContent=(r.nickname||"Member")+": "+(r.text||"");d.querySelector(".replies").append(x)});
@@ -604,29 +629,38 @@ function makePost(id,p){
  }
  el.querySelector(".commentform").onsubmit=async e=>{
   e.preventDefault();const i=e.currentTarget.querySelector("input"),t=i.value.trim();if(!t)return;
-  try{await set(push(ref(db,`confessions/${id}/comments`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value="";if(p.uid&&p.uid!==user.uid)await notify(p.uid,"comment","তোমার পোস্টে কমেন্ট করেছে",user.uid,id)}
+  try{await set(push(ref(db,`${postPath(id)}/comments`)),{uid:user.uid,nickname:profile.displayName,text:t,createdAt:Date.now()});i.value="";if(p.uid&&p.uid!==user.uid)await notify(p.uid,"comment","তোমার পোস্টে কমেন্ট করেছে",user.uid,id)}
   catch(err){alert("Comment হয়নি: "+err.message)}
  };
  el.querySelector(".share").onclick=()=>share({title:"HeyU",text:p.text,url:APP_URL+"#post-"+id});
- if(own)el.querySelector(".delete").onclick=async()=>{if(confirm("নিজের পোস্টটি মুছবে?"))try{await remove(ref(db,"confessions/"+id))}catch(e){alert(e.message)}};
+ if(own)el.querySelector(".delete").onclick=async()=>{if(confirm("নিজের পোস্টটি মুছবে?"))try{await remove(ref(db,postPath(id)))}catch(e){alert(e.message)}};
  return el;
 }
 async function share(data){
  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(data.url||APP_URL);alert("লিংক কপি হয়েছে")}}
  catch(e){if(e.name!=="AbortError"){try{await navigator.clipboard.writeText(data.url||APP_URL);alert("লিংক কপি হয়েছে")}catch(err){alert("Share করা যায়নি")}}}
 }
+$("postType").onchange=()=>{
+ const play=$("postType").value==="play";
+ $("confessionFields").classList.toggle("hidden",play);$("playFields").classList.toggle("hidden",!play);
+ $("postText").placeholder=play?"তোমার পোস্ট লিখো...":"এখানে লিখো...";
+ document.querySelector("#create .hero h2").textContent=play?"✎ নতুন HeyU Play পোস্ট":"✎ নতুন Confession";
+};
 $("publish").onclick=async()=>{
- const text=$("postText").value.trim();if(!text)return alert("মনের কথা লিখো।");
- const b=$("publish");b.disabled=true;
+ const text=$("postText").value.trim();if(!text)return alert("পোস্টের লেখা লিখো।");
+ const isPlay=$("postType").value==="play",b=$("publish");b.disabled=true;
  try{
   $("publishStatus").textContent="পোস্ট তৈরি হচ্ছে...";
-  const imageURL=await uploadImage($("postImage").files[0]);
-  const p={uid:user.uid,text,category:$("category").value,recipient:$("recipient").value.trim(),place:$("place").value.trim(),anonymous:$("anonymous").checked,authorName:profile.displayName||"HeyU Member",createdAt:Date.now(),imageURL};
-  await set(push(ref(db,"confessions")),p);
-  ["postText","recipient","place","postImage"].forEach(id=>$(id).value="");
-  $("anonymous").checked=true;$("publishStatus").textContent="";go("feed");alert("পোস্ট প্রকাশ হয়েছে।");
- }catch(e){alert("পোস্ট হয়নি: "+e.message)}
- finally{b.disabled=false}
+  let imageURL="",videoURL="";
+  if(isPlay){const file=$("playMedia").files[0];if(file){if(file.type.startsWith("video/"))videoURL=await uploadVideo(file);else imageURL=await uploadImage(file)}}
+  else imageURL=await uploadImage($("postImage").files[0]);
+  let linkURL=isPlay?$("playLink").value.trim():"";
+  if(linkURL){const u=new URL(linkURL);if(!["http:","https:"].includes(u.protocol))throw Error("সঠিক http/https লিংক দাও।")}
+  const p=isPlay?{uid:user.uid,text,authorName:profile.displayName||"HeyU Member",createdAt:Date.now(),imageURL,videoURL,linkURL,postType:"play"}:{uid:user.uid,text,category:$("category").value,recipient:$("recipient").value.trim(),place:$("place").value.trim(),anonymous:$("anonymous").checked,authorName:profile.displayName||"HeyU Member",createdAt:Date.now(),imageURL};
+  await set(push(ref(db,isPlay?"playPosts":"confessions")),p);
+  ["postText","recipient","place","postImage","playMedia","playLink"].forEach(id=>$(id).value="");
+  $("anonymous").checked=true;$("postType").value="confession";$("postType").onchange();$("publishStatus").textContent="";go("feed");alert("পোস্ট প্রকাশ হয়েছে।");
+ }catch(e){alert("পোস্ট হয়নি: "+e.message)}finally{b.disabled=false}
 };
 
 /* Search */
