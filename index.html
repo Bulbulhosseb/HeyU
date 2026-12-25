@@ -112,10 +112,19 @@
 <section class="page" id="learnPage"><div class="pagehead"><button class="back" onclick="goHome()">‹</button><h1>রক্তদান সম্পর্কে জানুন</h1></div><div class="info-grid"><div class="info-card"><h3>কেন রক্তদান গুরুত্বপূর্ণ?</h3><p>জরুরি চিকিৎসা, অস্ত্রোপচার ও বিভিন্ন রোগের চিকিৎসায় নিরাপদ রক্তের প্রয়োজন হতে পারে।</p></div><div class="info-card"><h3>কারা রক্ত দিতে পারেন?</h3><p>যোগ্যতা বয়স, স্বাস্থ্য, ওজন, ওষুধ ও অন্যান্য বিষয় অনুযায়ী নির্ধারিত হয়। যোগ্যতা যাচাই করবেন প্রশিক্ষিত স্বাস্থ্যকর্মী।</p></div><div class="info-card"><h3>কত দিন পর আবার রক্ত দেওয়া যায়?</h3><p>রক্তের ধরন ও স্থানীয় চিকিৎসা নির্দেশিকা অনুযায়ী বিরতির সময় ভিন্ন হতে পারে। ব্লাড ব্যাংকের পরামর্শ নিন।</p></div><div class="info-card"><h3>রক্তদানের আগে ও পরে কী করবেন?</h3><p>স্বাস্থ্যকর্মীর নির্দেশনা অনুসরণ করুন, প্রয়োজনীয় বিশ্রাম নিন এবং পর্যাপ্ত খাবার ও পানীয় গ্রহণের বিষয়ে তাদের পরামর্শ নিন।</p></div><div class="info-card"><h3>কখন রক্তদান করা উচিত নয়?</h3><p>অসুস্থতা, কিছু ওষুধ, সাম্প্রতিক চিকিৎসা বা অন্যান্য কারণে সাময়িক/স্থায়ীভাবে রক্তদান স্থগিত হতে পারে। সিদ্ধান্ত নেবেন চিকিৎসাকর্মী।</p></div></div></section>
 <section class="page" id="wordsPage"><div class="pagehead"><button class="back" onclick="goHome()">‹</button><h1>রক্তদাতাদের প্রতি কিছু কথা</h1></div><div class="info-card"><p style="font-size:18px;font-weight:700;color:#5c16b4">“আপনার এক ব্যাগ রক্ত কারও পরিবারের মুখে হাসি ফিরিয়ে দিতে পারে। রক্তদান শুধু একটি দান নয়, এটি মানবতার প্রতি ভালোবাসার প্রকাশ।”</p></div></section>
 <section class="page" id="goalPage"><div class="pagehead"><button class="back" onclick="goHome()">‹</button><h1>আমাদের লক্ষ্য</h1></div><div class="info-card"><p style="font-size:18px;font-weight:700">স্বেচ্ছায় রক্তদাতা ও রক্তের প্রয়োজন এমন মানুষের মধ্যে যোগাযোগ সহজ করা।</p></div></section>
-<section class="page" id="profilePage"><div class="pagehead"><button class="back" onclick="goHome()">‹</button><h1>আমার প্রোফাইল</h1></div><div class="empty">প্রোফাইল দেখতে লগইন ও Firebase সংযোগ প্রয়োজন।</div></section>
+<section class="page" id="profilePage"><div class="pagehead"><button class="back" onclick="goHome()">‹</button><h1>আমার প্রোফাইল</h1></div><div class="card" id="profileCard"><div class="empty" id="profileInfo">অ্যাকাউন্টে প্রবেশ করলে তোমার প্রোফাইল এখানে দেখা যাবে।</div><button class="btn" onclick="openAuth()" style="margin-top:10px">লগইন / অ্যাকাউন্ট তৈরি</button></div></section>
 <section class="page" id="postPage"><div class="pagehead"><button class="back" onclick="goHome()">‹</button><h1>নতুন পোস্ট</h1></div><div class="card"><textarea class="field" rows="4" placeholder="আপনার পোস্ট লিখুন"></textarea><select class="field"><option>সাধারণ পোস্ট</option><option>রক্তের অনুরোধ</option><option>সচেতনতামূলক পোস্ট</option><option>স্বেচ্ছাসেবী কার্যক্রম</option></select><button class="btn" onclick="showToast('পোস্ট প্রকাশের জন্য Firebase সংযোগ প্রয়োজন')">পোস্ট করুন</button></div></section>
 
-<div class="authbox hidden" id="authBox"><h2>Blood Network-এ প্রবেশ</h2><p class="muted">ইউজারনেম ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p><input class="field" id="username" placeholder="ইউজারনেম"><input class="field" id="password" type="password" placeholder="পাসওয়ার্ড"><button class="btn" onclick="loginDemo()">প্রবেশ / অ্যাকাউন্ট তৈরি</button></div>
+<div class="authbox" id="authBox">
+ <h2>Blood Network অ্যাকাউন্ট</h2>
+ <p class="muted">নাম, পাসওয়ার্ড ও জেলা-উপজেলা/এলাকা দিয়ে অ্যাকাউন্ট তৈরি করুন। আগে অ্যাকাউন্ট থাকলে লগইন করুন।</p>
+ <input class="field" id="username" autocomplete="name" maxlength="60" placeholder="তোমার নাম">
+ <input class="field" id="password" type="password" autocomplete="current-password" minlength="6" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
+ <input class="field" id="userAddress" autocomplete="address-level2" maxlength="120" placeholder="ঠিকানা: জেলা, উপজেলা / এলাকা">
+ <button class="btn" id="createAccountBtn" onclick="createAccount()">নতুন অ্যাকাউন্ট তৈরি</button>
+ <button class="btn" id="loginBtn" style="margin-top:8px;background:#5b16c8" onclick="loginDemo()">লগইন</button>
+ <p class="muted" id="authStatus" role="status"></p>
+</div>
 
 <nav class="bottom">
  <button class="nav active" onclick="goHome()" id="navHome"><i>⌂</i>হোম</button>
@@ -137,28 +146,154 @@ function showPage(p){hideMenu();hideAll();const el=document.getElementById(p+'Pa
 function goHome(){hideMenu();hideAll();document.getElementById('homePage').style.display='block';document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));document.getElementById('navHome').classList.add('active');window.scrollTo(0,0)}
 function openAbout(){showPage('about')}
 function shareApp(){hideMenu();if(navigator.share)navigator.share({title:'Blood Network',text:'Blood Network — Donate Blood • Save Lives',url:location.href}).catch(()=>{});else showToast('এই পেজের লিংক কপি করে শেয়ার করুন')}
-function logout(){hideMenu();showToast('আপনি লগআউট করেছেন');}
+function logout(){hideMenu();if(window.firebaseLogout)window.firebaseLogout();else showToast('Firebase এখনো প্রস্তুত নয়');}
 function submitRequest(){const patient=document.getElementById('patient').value.trim(),group=document.getElementById('bloodGroup').value,bags=document.getElementById('bags').value,hospital=document.getElementById('hospital').value.trim();if(!patient||!group||!bags||!hospital){showToast('প্রয়োজনীয় তথ্য পূরণ করুন');return}showToast('ফর্মটি প্রস্তুত। Firebase সংযোগের পর অনলাইনে জমা হবে।')}
-function loginDemo(){const u=document.getElementById('username').value.trim(),p=document.getElementById('password').value;if(!u||!p){showToast('ইউজারনেম ও পাসওয়ার্ড দিন');return}showToast('Firebase কনফিগারেশন যোগ করার পর লগইন চালু হবে')}
+function openAuth(){const box=document.getElementById('authBox');box.classList.remove('hidden');box.scrollIntoView({behavior:'smooth',block:'center'});}
+function loginDemo(){if(window.firebaseLogin)window.firebaseLogin();else showToast('Firebase সংযোগ হচ্ছে—একটু পরে চেষ্টা করুন');}
+function createAccount(){if(window.firebaseCreateAccount)window.firebaseCreateAccount();else showToast('Firebase সংযোগ হচ্ছে—একটু পরে চেষ্টা করুন');}
 document.addEventListener('click',e=>{if(!e.target.closest('.menu-wrap'))hideMenu()});
 </script>
-<!-- Firebase integration: replace the placeholder config with the Web App config from Firebase Console.
-     Enable Authentication (Email/Password) and Realtime Database before connecting live data. -->
+<!-- Firebase Authentication + Realtime Database -->
 <script type="module">
-/*
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getDatabase, ref, set, get, push, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+import {
+  getAuth, setPersistence, browserLocalPersistence,
+  createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  onAuthStateChanged, signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {
+  getDatabase, ref, get, set, update
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "blood-network-9189.firebaseapp.com",
-  databaseURL: "https://blood-network-9189-default-rtdb.asia-southeast1.firebasedatabase.app",
-  projectId: "blood-network-9189",
-  storageBucket: "blood-network-9189.firebasestorage.app",
-  messagingSenderId: "PASTE_MESSAGING_SENDER_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35aP4",
+  authDomain: "blood-network-9189f.firebaseapp.com",
+  databaseURL: "https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "blood-network-9189f",
+  storageBucket: "blood-network-9189f.firebasestorage.app",
+  messagingSenderId: "416408288099",
+  appId: "1:416408288099:web:6042c5d1c4d1d79de53156",
+  measurementId: "G-TDH6W79KTM"
 };
-*/
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+const statusEl = document.getElementById("authStatus");
+const nameEl = document.getElementById("username");
+const passwordEl = document.getElementById("password");
+const addressEl = document.getElementById("userAddress");
+const authBox = document.getElementById("authBox");
+
+function status(message) {
+  if (statusEl) statusEl.textContent = message;
+  if (typeof window.showToast === "function") window.showToast(message);
+}
+function normalizedName() {
+  return nameEl.value.trim().normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase();
+}
+async function accountEmail(name) {
+  // Firebase Email/Password requires an email-shaped identifier.
+  // The app still asks users only for their name; no email is collected.
+  const bytes = new TextEncoder().encode(name);
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
+  return `u-${hex}@bloodnetwork.app`;
+}
+function friendlyError(error) {
+  const code = error?.code || "";
+  const messages = {
+    "auth/email-already-in-use": "এই নামে আগে থেকেই অ্যাকাউন্ট আছে। লগইন করুন।",
+    "auth/weak-password": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
+    "auth/invalid-credential": "নাম অথবা পাসওয়ার্ড সঠিক নয়।",
+    "auth/user-not-found": "এই নামে অ্যাকাউন্ট পাওয়া যায়নি। আগে অ্যাকাউন্ট তৈরি করুন।",
+    "auth/wrong-password": "পাসওয়ার্ড সঠিক নয়।",
+    "auth/network-request-failed": "ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+    "auth/operation-not-allowed": "Firebase Console-এ Email/Password sign-in চালু করতে হবে।",
+    "PERMISSION_DENIED": "Firebase Database Rules অনুমতি দিচ্ছে না। Rules ঠিক করতে হবে।"
+  };
+  return messages[code] || `সমস্যা হয়েছে: ${error?.message || "আবার চেষ্টা করুন"}`;
+}
+
+await setPersistence(auth, browserLocalPersistence);
+
+window.firebaseCreateAccount = async function () {
+  const name = nameEl.value.trim().replace(/\s+/g, " ");
+  const password = passwordEl.value;
+  const address = addressEl.value.trim();
+  if (!name || !password || !address) return status("নাম, পাসওয়ার্ড ও ঠিকানা পূরণ করুন।");
+  if (name.length < 2) return status("নাম কমপক্ষে ২ অক্ষরের হতে হবে।");
+  if (password.length < 6) return status("পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।");
+  if (!navigator.onLine) return status("ইন্টারনেট সংযোগ নেই।");
+  try {
+    statusEl.textContent = "অ্যাকাউন্ট তৈরি হচ্ছে…";
+    const email = await accountEmail(name.normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase());
+    const credential = await createUserWithEmailAndPassword(auth, email, password);
+    await set(ref(db, `profiles/${credential.user.uid}`), {
+      displayName: name,
+      nameKey: name.normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase(),
+      address,
+      createdAt: Date.now(),
+      updatedAt: Date.now()
+    });
+    passwordEl.value = "";
+    status("অ্যাকাউন্ট তৈরি হয়েছে। স্বাগতম!");
+  } catch (error) {
+    status(friendlyError(error));
+  }
+};
+
+window.firebaseLogin = async function () {
+  const name = nameEl.value.trim().replace(/\s+/g, " ");
+  const password = passwordEl.value;
+  if (!name || !password) return status("নাম ও পাসওয়ার্ড লিখুন।");
+  if (!navigator.onLine) return status("ইন্টারনেট সংযোগ নেই।");
+  try {
+    statusEl.textContent = "লগইন হচ্ছে…";
+    const email = await accountEmail(name.normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase());
+    await signInWithEmailAndPassword(auth, email, password);
+    passwordEl.value = "";
+    status("সফলভাবে লগইন হয়েছে।");
+  } catch (error) {
+    status(friendlyError(error));
+  }
+};
+
+window.firebaseLogout = async function () {
+  try {
+    await signOut(auth);
+    authBox.classList.remove("hidden");
+    status("লগআউট সম্পন্ন হয়েছে।");
+  } catch (error) {
+    status(friendlyError(error));
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  if (!user) {
+    authBox.classList.remove("hidden");
+    const info = document.getElementById("profileInfo");
+    if (info) info.textContent = "অ্যাকাউন্টে প্রবেশ করলে তোমার প্রোফাইল এখানে দেখা যাবে।";
+    return;
+  }
+  try {
+    const snap = await get(ref(db, `profiles/${user.uid}`));
+    const profile = snap.val() || {};
+    authBox.classList.add("hidden");
+    const info = document.getElementById("profileInfo");
+    if (info) {
+      info.innerHTML = "";
+      const heading = document.createElement("h3");
+      heading.textContent = profile.displayName || "Blood Network সদস্য";
+      const address = document.createElement("p");
+      address.textContent = profile.address || "ঠিকানা যোগ করা হয়নি";
+      info.append(heading, address);
+    }
+  } catch (error) {
+    status(friendlyError(error));
+  }
+});
 </script>
 </body>
 </html>
