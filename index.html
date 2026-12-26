@@ -238,7 +238,7 @@ body{background:radial-gradient(circle at 90% 0,#ffe0e6 0,transparent 28%),linea
 
 <div class="authbox" id="authBox">
  <h2>Blood Network অ্যাকাউন্ট</h2>
- <p class="muted">নাম, পাসওয়ার্ড ও জেলা-উপজেলা/এলাকা দিয়ে অ্যাকাউন্ট তৈরি করুন। আগে অ্যাকাউন্ট থাকলে লগইন করুন।</p>
+ <p class="muted">একই নাম একাধিক ব্যক্তি ব্যবহার করতে পারবেন। ভিন্ন পাসওয়ার্ড দিলে আলাদা অ্যাকাউন্ট হবে। লগইনের সময় একই নাম ও একই পাসওয়ার্ড দিন।</p>
  <input class="field" id="username" autocomplete="name" maxlength="60" placeholder="তোমার নাম">
  <input class="field" id="password" type="password" autocomplete="current-password" minlength="6" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)">
  <input class="field" id="userAddress" autocomplete="address-level2" maxlength="120" placeholder="ঠিকানা: জেলা, উপজেলা / এলাকা">
@@ -339,34 +339,40 @@ function escapeOrg(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'
 
 
 const collegeUnits = [
- {name:'বাঁধন — ভাওয়াল বদরে আলম সরকারি কলেজ ইউনিট',institution:'ভাওয়াল বদরে আলম সরকারি কলেজ',district:'গাজীপুর',type:'রক্তদান ও স্বেচ্ছাসেবী সংগঠন',status:'আপনার অনুরোধে অন্তর্ভুক্ত; যোগাযোগ যাচাই প্রয়োজন'},
- {name:'বাঁধন — গাজীপুর কৃষি বিশ্ববিদ্যালয়',institution:'গাজীপুর কৃষি বিশ্ববিদ্যালয়',district:'গাজীপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'বাঁধন — ঢাকা বিশ্ববিদ্যালয়',institution:'ঢাকা বিশ্ববিদ্যালয়',district:'ঢাকা',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'সন্ধানী — ঢাকা মেডিকেল কলেজ',institution:'ঢাকা মেডিকেল কলেজ',district:'ঢাকা',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'বাঁধন — বাংলাদেশ কৃষি বিশ্ববিদ্যালয়',institution:'বাংলাদেশ কৃষি বিশ্ববিদ্যালয়',district:'ময়মনসিংহ',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'সন্ধানী — ময়মনসিংহ মেডিকেল কলেজ',institution:'ময়মনসিংহ মেডিকেল কলেজ',district:'ময়মনসিংহ',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'মেডিসিন ক্লাব — ময়মনসিংহ মেডিকেল কলেজ',institution:'ময়মনসিংহ মেডিকেল কলেজ',district:'ময়মনসিংহ',type:'শিক্ষার্থী ও সামাজিক সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'বাঁধন — সরকারি ব্রজমোহন কলেজ',institution:'সরকারি ব্রজমোহন কলেজ',district:'বরিশাল',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'সন্ধানী — শের-ই-বাংলা মেডিকেল কলেজ',institution:'শের-ই-বাংলা মেডিকেল কলেজ',district:'বরিশাল',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'বাঁধন — কারমাইকেল কলেজ',institution:'কারমাইকেল কলেজ',district:'রংপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'বাঁধন — বেগম রোকেয়া বিশ্ববিদ্যালয়',institution:'বেগম রোকেয়া বিশ্ববিদ্যালয়',district:'রংপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'সন্ধানী — রংপুর মেডিকেল কলেজ',institution:'রংপুর মেডিকেল কলেজ',district:'রংপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'রেড ক্রিসেন্ট ইয়ুথ — রাজউক উত্তরা মডেল কলেজ',institution:'রাজউক উত্তরা মডেল কলেজ',district:'উত্তরা, ঢাকা',type:'যুব স্বেচ্ছাসেবী সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'Blood Donors’ Club — উত্তরা ইউনিভার্সিটি',institution:'উত্তরা ইউনিভার্সিটি',district:'উত্তরা, ঢাকা',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'Social Services Club — উত্তরা ইউনিভার্সিটি',institution:'উত্তরা ইউনিভার্সিটি',district:'উত্তরা, ঢাকা',type:'সামাজিক সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'Environment & SDG Club — উত্তরা ইউনিভার্সিটি',institution:'উত্তরা ইউনিভার্সিটি',district:'উত্তরা, ঢাকা',type:'পরিবেশ ও সামাজিক সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'বাঁধন — জগন্নাথ হল ইউনিট',institution:'ঢাকা বিশ্ববিদ্যালয়, জগন্নাথ হল',district:'ঢাকা',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'সন্ধানী — ঢাকা ডেন্টাল কলেজ',institution:'ঢাকা ডেন্টাল কলেজ',district:'ঢাকা',type:'রক্তদান সংগঠন',status:'বর্তমান কার্যক্রম যাচাই প্রয়োজন'},
- {name:'সন্ধানী — শহীদ তাজউদ্দীন আহমদ মেডিকেল কলেজ',institution:'শহীদ তাজউদ্দীন আহমদ মেডিকেল কলেজ',district:'গাজীপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'স্বজন — ডুয়েট',institution:'ঢাকা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (ডুয়েট)',district:'গাজীপুর',type:'রক্তদান ও সামাজিক সংগঠন',status:'তথ্য যাচাই প্রয়োজন'},
- {name:'কোনাবাড়ী স্টুডেন্ট ব্লাড ডোনেশন ক্লাব',institution:'কোনাবাড়ী এলাকার শিক্ষার্থী সংগঠন',district:'গাজীপুর',type:'রক্তদান সংগঠন',status:'প্রতিষ্ঠান ও বর্তমান কার্যক্রম যাচাই প্রয়োজন'},
- {name:'মেডিসিন ক্লাব — উত্তরা',institution:'উত্তরা, ঢাকা (প্রতিষ্ঠান নিশ্চিত করতে হবে)',district:'উত্তরা, ঢাকা',type:'শিক্ষার্থী ও সামাজিক সংগঠন',status:'প্রতিষ্ঠান ও বর্তমান কার্যক্রম যাচাই প্রয়োজন'}
+ {name:'বাঁধন — ভাওয়াল বদরে আলম সরকারি কলেজ ইউনিট',institution:'ভাওয়াল বদরে আলম সরকারি কলেজ',district:'গাজীপুর',type:'রক্তদান ও স্বেচ্ছাসেবী সংগঠন',status:'আপনার অনুরোধে অন্তর্ভুক্ত; যোগাযোগ যাচাই প্রয়োজন',phones:[]},
+ {name:'বাঁধন — গাজীপুর কৃষি বিশ্ববিদ্যালয়',institution:'গাজীপুর কৃষি বিশ্ববিদ্যালয়',district:'গাজীপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'বাঁধন — ঢাকা বিশ্ববিদ্যালয়',institution:'ঢাকা বিশ্ববিদ্যালয়',district:'ঢাকা',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'সন্ধানী — ঢাকা মেডিকেল কলেজ',institution:'ঢাকা মেডিকেল কলেজ',district:'ঢাকা',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'বাঁধন — বাংলাদেশ কৃষি বিশ্ববিদ্যালয়',institution:'বাংলাদেশ কৃষি বিশ্ববিদ্যালয়',district:'ময়মনসিংহ',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'সন্ধানী — ময়মনসিংহ মেডিকেল কলেজ',institution:'ময়মনসিংহ মেডিকেল কলেজ',district:'ময়মনসিংহ',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'মেডিসিন ক্লাব — ময়মনসিংহ মেডিকেল কলেজ',institution:'ময়মনসিংহ মেডিকেল কলেজ',district:'ময়মনসিংহ',type:'শিক্ষার্থী ও সামাজিক সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'বাঁধন — সরকারি ব্রজমোহন কলেজ',institution:'সরকারি ব্রজমোহন কলেজ',district:'বরিশাল',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'সন্ধানী — শের-ই-বাংলা মেডিকেল কলেজ',institution:'শের-ই-বাংলা মেডিকেল কলেজ',district:'বরিশাল',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'বাঁধন — কারমাইকেল কলেজ',institution:'কারমাইকেল কলেজ',district:'রংপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'বাঁধন — বেগম রোকেয়া বিশ্ববিদ্যালয়',institution:'বেগম রোকেয়া বিশ্ববিদ্যালয়',district:'রংপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'সন্ধানী — রংপুর মেডিকেল কলেজ',institution:'রংপুর মেডিকেল কলেজ',district:'রংপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'রেড ক্রিসেন্ট ইয়ুথ — রাজউক উত্তরা মডেল কলেজ',institution:'রাজউক উত্তরা মডেল কলেজ',district:'উত্তরা, ঢাকা',type:'যুব স্বেচ্ছাসেবী সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'Blood Donors’ Club — উত্তরা ইউনিভার্সিটি',institution:'উত্তরা ইউনিভার্সিটি',district:'উত্তরা, ঢাকা',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'Social Services Club — উত্তরা ইউনিভার্সিটি',institution:'উত্তরা ইউনিভার্সিটি',district:'উত্তরা, ঢাকা',type:'সামাজিক সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'Environment & SDG Club — উত্তরা ইউনিভার্সিটি',institution:'উত্তরা ইউনিভার্সিটি',district:'উত্তরা, ঢাকা',type:'পরিবেশ ও সামাজিক সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'বাঁধন — জগন্নাথ হল ইউনিট',institution:'ঢাকা বিশ্ববিদ্যালয়, জগন্নাথ হল',district:'ঢাকা',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'সন্ধানী — ঢাকা ডেন্টাল কলেজ',institution:'ঢাকা ডেন্টাল কলেজ',district:'ঢাকা',type:'রক্তদান সংগঠন',status:'বর্তমান কার্যক্রম যাচাই প্রয়োজন',phones:[]},
+ {name:'সন্ধানী — শহীদ তাজউদ্দীন আহমদ মেডিকেল কলেজ',institution:'শহীদ তাজউদ্দীন আহমদ মেডিকেল কলেজ',district:'গাজীপুর',type:'রক্তদান সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'স্বজন — ডুয়েট',institution:'ঢাকা প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় (ডুয়েট)',district:'গাজীপুর',type:'রক্তদান ও সামাজিক সংগঠন',status:'তথ্য যাচাই প্রয়োজন',phones:[]},
+ {name:'কোনাবাড়ী স্টুডেন্ট ব্লাড ডোনেশন ক্লাব',institution:'কোনাবাড়ী এলাকার শিক্ষার্থী সংগঠন',district:'গাজীপুর',type:'রক্তদান সংগঠন',status:'প্রতিষ্ঠান ও বর্তমান কার্যক্রম যাচাই প্রয়োজন',phones:[]},
+ {name:'মেডিসিন ক্লাব — উত্তরা',institution:'উত্তরা, ঢাকা (প্রতিষ্ঠান নিশ্চিত করতে হবে)',district:'উত্তরা, ঢাকা',type:'শিক্ষার্থী ও সামাজিক সংগঠন',status:'প্রতিষ্ঠান ও বর্তমান কার্যক্রম যাচাই প্রয়োজন',phones:[]}
 ];
 function renderCollegeUnits(){
  const q=(document.getElementById('collegeSearch')?.value||'').trim().toLocaleLowerCase();
  const root=document.getElementById('collegeUnitList'); if(!root)return;
  const rows=collegeUnits.filter(x=>[x.name,x.institution,x.district,x.type].join(' ').toLocaleLowerCase().includes(q));
- root.innerHTML=rows.length?rows.map(x=>`<article class="info-card"><h3>🎓 ${escapeOrg(x.name)}</h3><p>🏫 ${escapeOrg(x.institution)}<br>📍 ${escapeOrg(x.district)}<br>🏷️ ${escapeOrg(x.type)}</p><span class="org-tag">${escapeOrg(x.status)}</span></article>`).join(''):'<div class="empty">কোনো ইউনিট পাওয়া যায়নি।</div>';
+ root.innerHTML=rows.length?rows.map(x=>{
+ const phones=Array.isArray(x.phones)?x.phones.filter(Boolean):[];
+ const contact=phones.length
+   ? `<p>☎️ যোগাযোগ: ${phones.map(n=>`<a class="btn red" style="display:inline-block;margin:4px 4px 4px 0;text-decoration:none" href="tel:${encodeURIComponent(n)}">কল ${escapeOrg(n)}</a>`).join('')}</p>`
+   : `<p class="muted">☎️ যোগাযোগ নম্বর: যাচাই করে যুক্ত করা হবে</p>`;
+ return `<article class="info-card"><h3>🎓 ${escapeOrg(x.name)}</h3><p>🏫 ${escapeOrg(x.institution)}<br>📍 ${escapeOrg(x.district)}<br>🏷️ ${escapeOrg(x.type)}</p>${contact}<span class="org-tag">${escapeOrg(x.status)}</span></article>`;
+}).join(''):'<div class="empty">কোনো ইউনিট পাওয়া যায়নি।</div>';
 }
 function saveFounderPhoto(event){
  const file=event.target.files?.[0]; if(!file)return;
@@ -420,10 +426,12 @@ function status(message) {
 function normalizedName() {
   return nameEl.value.trim().normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase();
 }
-async function accountEmail(name) {
-  // Firebase Email/Password requires an email-shaped identifier.
-  // The app still asks users only for their name; no email is collected.
-  const bytes = new TextEncoder().encode(name);
+async function accountEmail(name, password) {
+  // একই নাম + একই পাসওয়ার্ড একই অ্যাকাউন্ট; একই নাম + ভিন্ন পাসওয়ার্ড আলাদা অ্যাকাউন্ট।
+  // পাসওয়ার্ড Firebase Authentication-এ যাচাই হয়; Realtime Database-এ সংরক্ষণ করা হয় না।
+  const normalized = name.normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase();
+  const identity = `${normalized}\u0000${password}`;
+  const bytes = new TextEncoder().encode(identity);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, "0")).join("");
   return `u-${hex}@bloodnetwork.app`;
@@ -431,7 +439,7 @@ async function accountEmail(name) {
 function friendlyError(error) {
   const code = error?.code || "";
   const messages = {
-    "auth/email-already-in-use": "এই নামে আগে থেকেই অ্যাকাউন্ট আছে। লগইন করুন।",
+    "auth/email-already-in-use": "এই নাম ও পাসওয়ার্ডের অ্যাকাউন্ট আগে থেকেই আছে। লগইন করুন।",
     "auth/weak-password": "পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।",
     "auth/invalid-credential": "নাম অথবা পাসওয়ার্ড সঠিক নয়।",
     "auth/user-not-found": "এই নামে অ্যাকাউন্ট পাওয়া যায়নি। আগে অ্যাকাউন্ট তৈরি করুন।",
@@ -455,7 +463,7 @@ window.firebaseCreateAccount = async function () {
   if (!navigator.onLine) return status("ইন্টারনেট সংযোগ নেই।");
   try {
     statusEl.textContent = "নাম যাচাই হচ্ছে…";
-    const email = await accountEmail(name.normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase());
+    const email = await accountEmail(name, password);
     statusEl.textContent = "Firebase-এ অ্যাকাউন্ট তৈরি হচ্ছে…";
     const credential = await createUserWithEmailAndPassword(auth, email, password);
     statusEl.textContent = "অ্যাকাউন্ট হয়েছে; প্রোফাইল সংরক্ষণ হচ্ছে…";
@@ -480,7 +488,7 @@ window.firebaseLogin = async function () {
   if (!navigator.onLine) return status("ইন্টারনেট সংযোগ নেই।");
   try {
     statusEl.textContent = "লগইন হচ্ছে…";
-    const email = await accountEmail(name.normalize("NFKC").replace(/\s+/g, " ").toLocaleLowerCase());
+    const email = await accountEmail(name, password);
     await signInWithEmailAndPassword(auth, email, password);
     passwordEl.value = "";
     status("সফলভাবে লগইন হয়েছে।");
