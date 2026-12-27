@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#102b35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="description" content="HeyU — আপনার প্রয়োজনের এক ঠিকানা। রক্তসেবা, স্বাস্থ্য, নারী সুরক্ষা ও দৈনন্দিন প্রয়োজনের তথ্য।">
 <title>HeyU — আপনার প্রয়োজনের এক ঠিকানা</title>
 <style>
@@ -20,20 +22,7 @@
  <div class="top-actions"><button class="iconbtn" aria-label="নোটিফিকেশন" onclick="showToast('নোটিফিকেশন সুবিধা পরবর্তী সংস্করণে যুক্ত হবে।')">♧</button><button class="iconbtn" aria-label="মেনু" onclick="toggleMenu(true)">☰</button></div>
 </header>
 
-<section id="authPage" class="authwrap">
- <div class="authbox">
-  <h2>HeyU-তে স্বাগতম</h2><p>আপনার প্রয়োজনের এক ঠিকানা। অ্যাকাউন্ট তৈরি করুন অথবা লগইন করুন।</p>
-  <div class="field"><label>আপনার নাম</label><input id="authName" maxlength="50" autocomplete="name" placeholder="সম্পূর্ণ নাম"></div>
-  <div class="field"><label>পাসওয়ার্ড</label><input id="authPassword" type="password" minlength="6" placeholder="কমপক্ষে ৬ অক্ষর"></div>
-  <div class="field" id="addressField"><label>জেলা / উপজেলা / এলাকা</label><input id="authAddress" maxlength="120" placeholder="যেমন: গাজীপুর, বাসন"></div>
-  <button class="btn full" id="signupBtn" onclick="signUp()">নতুন অ্যাকাউন্ট তৈরি</button>
-  <button class="btn secondary full" style="margin-top:8px" onclick="signIn()">আগের অ্যাকাউন্টে লগইন</button>
-  <div class="notice">নিজের নিরাপত্তার জন্য পূর্ণ বাসার ঠিকানা বা অন্যের ব্যক্তিগত তথ্য দেবেন না। পাসওয়ার্ড কারও সঙ্গে শেয়ার করবেন না।</div>
-  <p id="authStatus" role="status"></p>
- </div>
-</section>
-
-<main id="mainApp" class="hidden">
+<main id="mainApp">
  <section id="homePage" class="page active">
   <div class="hero">
    <h1>HeyU</h1><h2>আপনার প্রয়োজনের এক ঠিকানা</h2>
@@ -86,7 +75,7 @@
 
  <section id="profilePage" class="page">
   <div class="section-head"><h3>আমার প্রোফাইল</h3></div>
-  <div class="panel"><h3 id="profileName">ব্যবহারকারী</h3><p id="profileAddress" class="muted"></p><p class="muted">তোমার এলাকা প্রকাশ্যে দেখানো হয় না।</p><button class="btn danger" onclick="signOutUser()">লগআউট</button></div>
+  <div class="panel"><h3>আমার পরিচিতি</h3><div class="field"><label>নাম (ঐচ্ছিক)</label><input id="localDisplayName" maxlength="50" placeholder="আপনার নাম"></div><div class="field"><label>জেলা / উপজেলা / এলাকা (ঐচ্ছিক)</label><input id="localAddress" maxlength="120" placeholder="যেমন: গাজীপুর, বাসন"></div><button class="btn" onclick="saveLocalProfile()">তথ্য সংরক্ষণ</button><p id="profileAddress" class="muted">তোমার এলাকা প্রকাশ্যে দেখানো হয় না।</p></div><div class="panel"><h3>অ্যাকাউন্ট</h3><p class="muted">এই অ্যাপে আলাদা লগইন বা পাসওয়ার্ডের প্রয়োজন নেই। ডিভাইসের অ্যাপ ডেটা মুছে ফেললে অনলাইন পরিচিতি বদলে যেতে পারে।</p></div>
   <div class="panel"><h3>অ্যাকাউন্ট নিরাপত্তা</h3><p class="muted">পাসওয়ার্ড গোপন রাখুন। অন্যের ফোনে ব্যবহার করলে কাজ শেষে লগআউট করুন।</p></div>
  </section>
 
@@ -129,7 +118,7 @@
  <div class="footer">HeyU • ONE APP • ALL DAILY NEEDS</div>
 </main>
 
-<nav id="bottomNav" class="bottomnav hidden"><div class="navinner">
+<nav id="bottomNav" class="bottomnav"><div class="navinner">
  <button class="navbtn active" data-page="homePage" onclick="openPage('homePage')"><span>⌂</span>হোম</button>
  <button class="navbtn" data-page="bloodPage" onclick="openPage('bloodPage')"><span>🩸</span>রক্ত</button>
  <button class="navbtn" data-page="postPage" onclick="openPage('postPage')"><span>＋</span>পোস্ট</button>
@@ -152,12 +141,15 @@
  <button onclick="toggleMenu(false)">বন্ধ করুন ✕</button>
  </aside></div>
 <div id="toast" class="toast" role="status"></div>
+<div id="netStatus" style="position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:19;background:#e6f5ed;color:#175d50;border:1px solid #c4e6d8;border-radius:30px;padding:5px 11px;font-size:10px;font-weight:800;display:none">অফলাইন মোড</div>
 </div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut,browserLocalPersistence,setPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getAuth,signInAnonymously,onAuthStateChanged,browserLocalPersistence,setPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getDatabase,ref,set,push,query,orderByChild,limitToLast,onValue} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+// Offline queue: locally saves submissions until the network is available.
 
 const firebaseConfig={
  apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35aP",
@@ -172,6 +164,18 @@ const firebaseConfig={
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
 await setPersistence(auth,browserLocalPersistence);
 let currentUser=null,currentProfile={};
+const PROFILE_KEY='heyu_local_profile_v1';
+try{currentProfile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{currentProfile={}}
+$('profileName')?.textContent;
+const QUEUE_DB='HeyUOfflineDB', QUEUE_STORE='pending';
+function openQueueDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(QUEUE_DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(QUEUE_STORE))d.createObjectStore(QUEUE_STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function queuePut(item){const d=await openQueueDB();return new Promise((resolve,reject)=>{const tx=d.transaction(QUEUE_STORE,'readwrite');tx.objectStore(QUEUE_STORE).put(item);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
+async function queueAll(){const d=await openQueueDB();return new Promise((resolve,reject)=>{const tx=d.transaction(QUEUE_STORE,'readonly'),r=tx.objectStore(QUEUE_STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
+async function queueDelete(id){const d=await openQueueDB();return new Promise((resolve,reject)=>{const tx=d.transaction(QUEUE_STORE,'readwrite');tx.objectStore(QUEUE_STORE).delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
+async function queueCount(){try{return (await queueAll()).length}catch{return 0}}
+async function flushPending(){if(!currentUser||!navigator.onLine)return;let items=[];try{items=await queueAll()}catch{return}let sent=0;for(const item of items){try{const payload={...item.data,uid:currentUser.uid};await set(ref(db,item.path+'/'+item.key),payload);await queueDelete(item.id);sent++;}catch(e){break;}}if(sent)showToast(`${sent}টি অপেক্ষমাণ তথ্য পাঠানো হয়েছে।`);updateNetStatus();}
+function updateNetStatus(){const el=document.getElementById('netStatus');if(!el)return;const offline=!navigator.onLine;el.style.display=offline?'block':'none';el.textContent=offline?'অফলাইন মোড':'অনলাইন';}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
 const $=id=>document.getElementById(id);
 window.showToast=(msg)=>{const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2800)};
 function friendlyError(e,mode='general'){
@@ -185,30 +189,24 @@ function friendlyError(e,mode='general'){
  if(c.includes('network-request-failed'))return 'সংযোগ পাওয়া যাচ্ছে না। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।';
  return mode==='auth'?'অ্যাকাউন্ট তৈরি বা লগইন করা সম্ভব হয়নি। তথ্য যাচাই করে আবার চেষ্টা করুন।':'দুঃখিত, এই মুহূর্তে সেবাটি পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।';
 }
-async function hashName(name){const data=new TextEncoder().encode(name.trim().toLowerCase());const digest=await crypto.subtle.digest('SHA-256',data);return [...new Uint8Array(digest)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-async function pseudoEmail(name){return 'u-'+await hashName(name)+'@heyu.community'}
-window.signUp=async()=>{const name=$('authName').value.trim(),password=$('authPassword').value,address=$('authAddress').value.trim();if(!name||password.length<6||!address){$('authStatus').textContent='নাম, কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড এবং এলাকা পূরণ করুন।';return}
- $('signupBtn').disabled=true;$('signupBtn').textContent='অ্যাকাউন্ট তৈরি হচ্ছে...';
- try{const email=await pseudoEmail(name);const cred=await createUserWithEmailAndPassword(auth,email,password);await set(ref(db,'profiles/'+cred.user.uid),{displayName:name,nameKey:name.toLowerCase(),address,createdAt:Date.now(),updatedAt:Date.now()});$('authStatus').textContent='';showToast('অ্যাকাউন্ট তৈরি হয়েছে। স্বাগতম!')}
- catch(e){$('authStatus').textContent=friendlyError(e,'auth')}
- finally{$('signupBtn').disabled=false;$('signupBtn').textContent='নতুন অ্যাকাউন্ট তৈরি'}};
-window.signIn=async()=>{const name=$('authName').value.trim(),password=$('authPassword').value;if(!name||!password){$('authStatus').textContent='নাম ও পাসওয়ার্ড লিখুন।';return}
- try{await signInWithEmailAndPassword(auth,await pseudoEmail(name),password);$('authStatus').textContent=''}catch(e){$('authStatus').textContent=friendlyError(e,'auth')}};
-onAuthStateChanged(auth,async user=>{currentUser=user;if(user){$('authPage').classList.add('hidden');$('mainApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');try{const {get}=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js');const snap=await get(ref(db,'profiles/'+user.uid));currentProfile=snap.exists()?snap.val():{};}catch(e){currentProfile={}}
- $('profileName').textContent=currentProfile.displayName||'HeyU ব্যবহারকারী';$('profileAddress').textContent=currentProfile.address||'এলাকার তথ্য দেওয়া হয়নি';startLists();renderNotes();renderMoney();
- }else{$('authPage').classList.remove('hidden');$('mainApp').classList.add('hidden');$('bottomNav').classList.add('hidden')}});
-window.signOutUser=async()=>{try{await signOut(auth);showToast('লগআউট হয়েছে।')}catch(e){showToast(friendlyError(e))}};
+function loadLocalProfile(){try{currentProfile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{currentProfile={}};const name=currentProfile.displayName||'';const address=currentProfile.address||'';const nameEl=$('localDisplayName'),addrEl=$('localAddress');if(nameEl)nameEl.value=name;if(addrEl)addrEl.value=address;const heading=$('profileName');if(heading)heading.textContent=name||'HeyU ব্যবহারকারী';const addr=$('profileAddress');if(addr)addr.textContent=address?`সংরক্ষিত এলাকা: ${address} (প্রকাশ্যে দেখানো হয় না)`:'তোমার এলাকা প্রকাশ্যে দেখানো হয় না।'}
+window.saveLocalProfile=()=>{currentProfile={displayName:$('localDisplayName').value.trim(),address:$('localAddress').value.trim()};localStorage.setItem(PROFILE_KEY,JSON.stringify(currentProfile));loadLocalProfile();showToast('তোমার পরিচিতি এই ফোনে সংরক্ষণ হয়েছে।')};
+function startApp(){ $('mainApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');loadLocalProfile();renderNotes();renderMoney();updateNetStatus(); }
+onAuthStateChanged(auth,user=>{currentUser=user||null;if(currentUser){startLists();flushPending();}});
+// Login screen is intentionally removed. The app uses a silent anonymous session for Firebase rules.
+if(navigator.onLine&&!auth.currentUser){signInAnonymously(auth).catch(()=>{showToast('অফলাইন মোডে অ্যাপ চলবে। অনলাইন পোস্ট/রক্তের অনুরোধ পাঠাতে ইন্টারনেট প্রয়োজন।')});}
+window.addEventListener('online',()=>{updateNetStatus();if(!auth.currentUser)signInAnonymously(auth).catch(()=>{});else flushPending();});
 window.toggleMenu=(open)=>$('menu').classList.toggle('open',open);
 window.goMenu=(id)=>{toggleMenu(false);openPage(id)};
 window.openPage=(id)=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})};
 window.openAI=()=>window.open('https://bulbulhosseb.github.io/my-ai-school/','_blank','noopener');
-window.submitBloodRequest=async()=>{if(!currentUser){showToast('আগে লগইন করুন।');return}const patient=$('brPatient').value.trim(),bloodGroup=$('brGroup').value,bags=Number($('brBags').value),hospital=$('brHospital').value.trim(),district=$('brDistrict').value.trim(),contact=$('brContact').value.trim(),details=$('brDetails').value.trim();if(!patient||!bloodGroup||!bags||!hospital||!district){showToast('প্রয়োজনীয় তথ্যগুলো পূরণ করুন।');return}if(!confirm('রোগীর তথ্য প্রকাশের অনুমতি আছে এবং যোগাযোগ নম্বর শেয়ার করা নিরাপদ—নিশ্চিত করুন।'))return;
- try{await push(ref(db,'bloodRequests'),{uid:currentUser.uid,displayName:currentProfile.displayName||'ব্যবহারকারী',patient,bloodGroup,bags,hospital,district,contact,details,createdAt:Date.now(),status:'active'});['brPatient','brGroup','brBags','brHospital','brDistrict','brContact','brDetails'].forEach(id=>$(id).value='');showToast('রক্তের অনুরোধ প্রকাশ হয়েছে।')}catch(e){showToast(friendlyError(e))}};
-window.publishPost=async()=>{const text=$('postText').value.trim();if(!text){showToast('পোস্ট লিখুন।');return}if(text.length>1200)return;try{await push(ref(db,'communityPosts'),{uid:currentUser.uid,displayName:currentProfile.displayName||'ব্যবহারকারী',text,createdAt:Date.now()});$('postText').value='';showToast('পোস্ট প্রকাশ হয়েছে।')}catch(e){showToast(friendlyError(e))}};
+window.submitBloodRequest=async()=>{const patient=$('brPatient').value.trim(),bloodGroup=$('brGroup').value,bags=Number($('brBags').value),hospital=$('brHospital').value.trim(),district=$('brDistrict').value.trim(),contact=$('brContact').value.trim(),details=$('brDetails').value.trim();if(!patient||!bloodGroup||!bags||!hospital||!district){showToast('প্রয়োজনীয় তথ্যগুলো পূরণ করুন।');return}if(!confirm('রোগীর তথ্য প্রকাশের অনুমতি আছে এবং যোগাযোগ নম্বর শেয়ার করা নিরাপদ—নিশ্চিত করুন।'))return;
+ try{const data={uid:currentUser?.uid||'pending',displayName:currentProfile.displayName||'ব্যবহারকারী',patient,bloodGroup,bags,hospital,district,contact,details,createdAt:Date.now(),status:'active'};const key=push(ref(db,'bloodRequests')).key;if(!navigator.onLine||!currentUser){await queuePut({id:'blood-'+key,path:'bloodRequests',key,data});showToast('অনুরোধটি ফোনে অপেক্ষমাণ রাখা হয়েছে। ইন্টারনেট এলে পাঠানো হবে।')}else{await set(ref(db,'bloodRequests/'+key),data);showToast('রক্তের অনুরোধ প্রকাশ হয়েছে।')}['brPatient','brGroup','brBags','brHospital','brDistrict','brContact','brDetails'].forEach(id=>$(id).value='');}catch(e){showToast(friendlyError(e))}};
+window.publishPost=async()=>{const text=$('postText').value.trim();if(!text){showToast('পোস্ট লিখুন।');return}if(text.length>1200)return;try{const data={uid:currentUser?.uid||'pending',displayName:currentProfile.displayName||'ব্যবহারকারী',text,createdAt:Date.now()};const key=push(ref(db,'communityPosts')).key;if(!navigator.onLine||!currentUser){await queuePut({id:'post-'+key,path:'communityPosts',key,data});$('postText').value='';showToast('পোস্টটি ফোনে অপেক্ষমাণ রাখা হয়েছে। ইন্টারনেট এলে পাঠানো হবে।')}else{await set(ref(db,'communityPosts/'+key),data);$('postText').value='';showToast('পোস্ট প্রকাশ হয়েছে।')}}catch(e){showToast(friendlyError(e))}};
 function startLists(){onValue(query(ref(db,'bloodRequests'),orderByChild('createdAt'),limitToLast(30)),snap=>{const rows=[];snap.forEach(x=>rows.push(x.val()));rows.reverse();$('bloodList').innerHTML=rows.length?rows.map(x=>`<div class="listitem"><b>${escapeHtml(x.bloodGroup||'')} • ${escapeHtml(String(x.bags||''))} ব্যাগ</b><p>রোগী: ${escapeHtml(x.patient||'')} · স্থান: ${escapeHtml(x.hospital||'')}, ${escapeHtml(x.district||'')}</p><p>${escapeHtml(x.details||'')}</p><span class="muted">${new Date(x.createdAt||Date.now()).toLocaleString('bn-BD')}</span></div>`).join(''):'<div class="empty">এখনো কোনো রক্তের অনুরোধ নেই।</div>'},()=>{$('bloodList').textContent='এই মুহূর্তে তালিকা লোড করা যাচ্ছে না।'});
  onValue(query(ref(db,'communityPosts'),orderByChild('createdAt'),limitToLast(40)),snap=>{const rows=[];snap.forEach(x=>rows.push(x.val()));rows.reverse();$('postList').innerHTML=rows.length?rows.map(x=>`<div class="listitem"><b>${escapeHtml(x.displayName||'HeyU ব্যবহারকারী')}</b><p>${escapeHtml(x.text||'')}</p><span class="muted">${new Date(x.createdAt||Date.now()).toLocaleString('bn-BD')}</span></div>`).join(''):'<div class="empty">এখনো কোনো পোস্ট নেই।</div>'},()=>{$('postList').textContent='এই মুহূর্তে পোস্ট লোড করা যাচ্ছে না।'})}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const noteKey=()=>`heyu_notes_${currentUser?.uid||'local'}`,moneyKey=()=>`heyu_money_${currentUser?.uid||'local'}`;
+const noteKey=()=>'heyu_notes_device',moneyKey=()=>'heyu_money_device';
 function getStore(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
 function putStore(k,v){localStorage.setItem(k,JSON.stringify(v))}
 window.saveNote=()=>{const title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title&&!body){showToast('নোটে কিছু লিখুন।');return}const arr=getStore(noteKey());arr.unshift({id:Date.now(),title:title||'শিরোনামহীন নোট',body,updatedAt:Date.now(),pinned:false,done:false});putStore(noteKey(),arr);clearNoteForm();renderNotes();showToast('নোট সংরক্ষণ হয়েছে।')};
@@ -219,6 +217,7 @@ window.deleteNote=id=>{if(!confirm('এই নোটটি মুছে ফে�
 window.saveMoney=()=>{const amount=Number($('moneyAmount').value),category=$('moneyCategory').value.trim();if(!Number.isFinite(amount)||amount<=0||!category){showToast('সঠিক টাকার পরিমাণ ও খাত লিখুন।');return}const a=getStore(moneyKey());a.unshift({id:Date.now(),type:$('moneyType').value,amount,category,desc:$('moneyDesc').value.trim(),date:Date.now()});putStore(moneyKey(),a);$('moneyAmount').value='';$('moneyCategory').value='';$('moneyDesc').value='';renderMoney();showToast('হিসাব যোগ হয়েছে।')};
 window.renderMoney=()=>{const a=getStore(moneyKey()),income=a.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),expense=a.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);$('moneySummary').textContent=`মোট আয়: ৳${income.toLocaleString('bn-BD')} | মোট খরচ: ৳${expense.toLocaleString('bn-BD')} | পার্থক্য: ৳${(income-expense).toLocaleString('bn-BD')}`;$('moneyList').innerHTML=a.length?a.slice(0,40).map(x=>`<div class="listitem"><b>${x.type==='income'?'আয়':'খরচ'} — ৳${x.amount.toLocaleString('bn-BD')}</b><p>${escapeHtml(x.category)} ${escapeHtml(x.desc||'')}</p><span class="muted">${new Date(x.date).toLocaleDateString('bn-BD')}</span> <button class="btn danger" onclick="deleteMoney(${x.id})">মুছুন</button></div>`).join(''):'<div class="empty">এখনো কোনো হিসাব নেই।</div>'};
 window.deleteMoney=id=>{if(!confirm('এই হিসাবটি মুছবেন?'))return;putStore(moneyKey(),getStore(moneyKey()).filter(x=>x.id!==id));renderMoney()};
+startApp();
 window.addEventListener('online',()=>showToast('ইন্টারনেট সংযোগ ফিরে এসেছে।'));
 window.addEventListener('offline',()=>showToast('ইন্টারনেট সংযোগ নেই। অনলাইন সেবা বন্ধ থাকতে পারে।'));
 </script>
