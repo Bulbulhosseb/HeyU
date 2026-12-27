@@ -1,0 +1,13 @@
+{
+  "name": "HeyU — আপনার প্রয়োজনের এক ঠিকানা",
+  "short_name": "HeyU",
+  "description": "রক্তসেবা, স্বাস্থ্য, নারী সুরক্ষা ও দৈনন্দিন প্রয়োজনের তথ্য",
+  "lang": "bn-BD",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f8f6",
+  "theme_color": "#102b35",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
