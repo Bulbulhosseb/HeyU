@@ -4,226 +4,157 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#102b35">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="description" content="HeyU — আপনার প্রয়োজনের এক ঠিকানা। রক্তসেবা, স্বাস্থ্য, নারী সুরক্ষা ও দৈনন্দিন প্রয়োজনের তথ্য।">
+<meta name="description" content="HeyU — আপনার প্রয়োজনের এক ঠিকানা">
 <title>HeyU — আপনার প্রয়োজনের এক ঠিকানা</title>
 <style>
-:root{--navy:#102b35;--navy2:#183d48;--teal:#087f78;--mint:#a8f0d6;--paper:#f3f8f6;--card:#fff;--ink:#18343b;--muted:#688087;--line:#dce9e5;--red:#b43d48;--gold:#f3c66b;--shadow:0 8px 24px #102b3510}
-*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;padding-bottom:84px}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh}.topbar{position:sticky;top:0;z-index:20;background:#102b35f5;color:white;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 4px 16px #102b3520}.brand{font-weight:900;font-size:22px;letter-spacing:.2px}.brand small{display:block;font-size:10px;font-weight:500;color:#b8d7d2;letter-spacing:1px}.top-actions{display:flex;gap:8px}.iconbtn{border:1px solid #ffffff35;background:#ffffff12;color:white;border-radius:12px;width:40px;height:40px;font-size:18px}.page{padding:16px;display:none}.page.active{display:block}.hero{background:linear-gradient(130deg,#102b35,#155b60);color:#fff;border-radius:22px;padding:20px 18px;margin-bottom:16px;box-shadow:var(--shadow)}.hero h1{font-size:25px;margin:0 0 3px;letter-spacing:.2px}.hero h2{font-size:17px;margin:0 0 9px;color:#c5f8e5;font-weight:750}.hero p{font-size:13px;line-height:1.65;color:#e2f1ed;margin:0 0 11px;max-width:490px}.tagline{display:inline-block;background:#b9f5df;color:#123a3d;padding:6px 10px;border-radius:7px;font-size:10px;font-weight:900;letter-spacing:1px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:18px 2px 10px}.section-head h3{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.tile{border:1px solid var(--line);background:var(--card);border-radius:16px;padding:14px 12px;text-align:left;box-shadow:var(--shadow);min-height:104px;color:var(--ink)}.tile .emoji{font-size:23px;display:block;margin-bottom:7px}.tile b{font-size:14px;display:block}.tile small{font-size:11px;color:var(--muted);display:block;margin-top:4px;line-height:1.4}.tile:active,.btn:active{transform:scale(.985)}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}.panel h3{margin:0 0 10px;font-size:16px}.btn{border:0;border-radius:12px;padding:11px 14px;background:var(--teal);color:white;font-weight:750;font-size:13px}.btn.secondary{background:#e7f4ef;color:#145b56}.btn.dark{background:var(--navy)}.btn.danger{background:#fff0f0;color:#a42f3b;border:1px solid #f1caca}.btn.full{width:100%}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.field{margin:10px 0}.field label{font-size:12px;font-weight:750;display:block;margin-bottom:5px}.field input,.field textarea,.field select{width:100%;border:1px solid #cdded9;border-radius:11px;padding:11px;background:#fbfdfc;color:var(--ink);outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087f7815}.notice{padding:11px 12px;border-radius:12px;background:#edf7f3;color:#285d55;font-size:12px;line-height:1.6;margin:10px 0}.warning{background:#fff7e8;color:#805719}.danger-note{background:#fff0f0;color:#8d343d}.listitem{border-bottom:1px solid var(--line);padding:11px 0}.listitem:last-child{border:0}.listitem b{font-size:14px}.listitem p{font-size:12px;line-height:1.5;margin:4px 0;color:#526b70;white-space:pre-wrap}.pill{font-size:10px;background:#e5f4ee;color:#17665c;border-radius:20px;padding:4px 8px;display:inline-block}.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));}.navinner{width:100%;max-width:760px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.navbtn{border:0;background:transparent;color:#71868a;padding:5px 2px;border-radius:10px;font-size:10px}.navbtn span{display:block;font-size:19px;margin-bottom:2px}.navbtn.active{color:var(--teal);background:#eaf6f1;font-weight:800}.menu{display:none;position:fixed;inset:0;z-index:50;background:#071a1dcc;justify-content:flex-end}.menu.open{display:flex}.drawer{width:min(330px,88vw);height:100%;background:#f7fbf9;padding:20px;overflow:auto}.drawerhead{background:var(--navy);color:white;border-radius:16px;padding:16px;margin-bottom:12px}.drawer button{width:100%;text-align:left;border:0;background:white;padding:13px;border-radius:11px;margin:4px 0;color:var(--ink);font-weight:650}.toast{position:fixed;z-index:80;bottom:92px;left:50%;transform:translateX(-50%);background:#173c43;color:white;padding:11px 15px;border-radius:12px;font-size:12px;max-width:90vw;box-shadow:0 8px 25px #0003;display:none}.toast.show{display:block}.status{font-size:11px;color:#b9d8d1}.authwrap{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:18px}.authbox{background:white;width:100%;max-width:420px;border-radius:22px;padding:22px;box-shadow:var(--shadow)}.authbox h2{margin:0 0 4px}.authbox p{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}.empty{font-size:12px;color:var(--muted);text-align:center;padding:18px}.footer{text-align:center;color:#819398;font-size:10px;padding:20px 0}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:23px 24px}.hero h1{font-size:27px}}
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+:root{--bg:#f3f7f6;--card:#fff;--ink:#17343a;--muted:#668087;--navy:#102b35;--teal:#087f78;--mint:#d9f4e9;--line:#e1ece9;--danger:#b42335;--shadow:0 8px 24px #17343a12}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,"Noto Sans Bengali",sans-serif}
+body{padding-bottom:82px;user-select:none;-webkit-user-select:none}
+input,textarea,select{user-select:text;-webkit-user-select:text;font:inherit}
+button{font:inherit;cursor:pointer;border:0}
+header{background:var(--navy);color:#fff;padding:18px 16px 20px;border-radius:0 0 24px 24px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:850;font-size:25px;letter-spacing:.3px}
+.sub{font-size:12px;color:#b9d9d4}
+.iconbtn{background:#ffffff18;color:white;border:1px solid #ffffff24;border-radius:12px;padding:9px 12px}
+.hero{margin-top:16px}
+.hero h1{font-size:20px;margin:0 0 6px}
+.hero p{font-size:13px;line-height:1.6;color:#d5e7e3;margin:0;max-width:520px}
+.tag{display:inline-block;margin-top:11px;background:#bdf2d9;color:#123d38;padding:6px 10px;border-radius:8px;font-size:10px;font-weight:900;letter-spacing:1px}
+main{max-width:760px;margin:auto;padding:16px}
+.search{width:100%;border:1px solid var(--line);border-radius:14px;padding:13px 14px;background:#fff;outline:none;margin:2px 0 16px}
+.section-title{font-size:16px;font-weight:800;margin:8px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:left;box-shadow:var(--shadow);min-height:105px;color:var(--ink)}
+.tile:active,.btn:active{transform:scale(.98)}
+.tile .emoji{font-size:23px;display:block;margin-bottom:8px}
+.tile b{display:block;font-size:14px}
+.tile small{color:var(--muted);font-size:11px;line-height:1.4}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:var(--shadow)}
+.panel h3{font-size:16px;margin:0 0 10px}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--teal);color:#fff;border-radius:11px;padding:11px 14px;font-weight:700;font-size:13px}
+.btn.secondary{background:#e7f4ef;color:#14534d}
+.btn.ghost{background:#f1f5f4;color:var(--ink)}
+.btn.danger{background:#fff0f1;color:var(--danger)}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);outline:none;margin:5px 0 10px}
+textarea{min-height:90px;resize:vertical}
+label{font-size:12px;font-weight:700;color:#47636a}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border:0}
+.item strong{font-size:14px}
+.item p{margin:4px 0;color:var(--muted);font-size:12px;white-space:pre-wrap}
+.pill{font-size:10px;padding:4px 8px;background:var(--mint);border-radius:20px;color:#14534d}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.bottom button{background:none;color:var(--muted);font-size:11px;padding:5px 10px}
+.bottom button span{display:block;font-size:19px;margin-bottom:2px}
+.bottom button.active{color:var(--teal);font-weight:800}
+.back{background:none;color:var(--teal);font-weight:800;padding:4px 0 12px}
+.notice{background:#fff8e7;border:1px solid #f3e1b4;color:#76520b;padding:11px;border-radius:12px;font-size:12px;line-height:1.5}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px 0}
+a{color:var(--teal)}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}main{padding:22px}}
 </style>
 </head>
 <body>
-<div class="app">
-<header class="topbar">
- <div class="brand">HeyU<small>মানুষের প্রয়োজনে, মানুষের পাশে</small></div>
- <div class="top-actions"><button class="iconbtn" aria-label="নোটিফিকেশন" onclick="showToast('নোটিফিকেশন সুবিধা পরবর্তী সংস্করণে যুক্ত হবে।')">♧</button><button class="iconbtn" aria-label="মেনু" onclick="toggleMenu(true)">☰</button></div>
+<header>
+ <div class="top"><div><div class="brand">HeyU</div><div class="sub">আপনার প্রয়োজনের এক ঠিকানা</div></div><button class="iconbtn" onclick="showPage('settings')">⚙️</button></div>
+ <div class="hero"><h1>মানুষের প্রয়োজনে, মানুষের পাশে</h1><p>রক্তসেবা, স্বাস্থ্য, নারী সুরক্ষা ও দৈনন্দিন প্রয়োজনের তথ্য—সবকিছু এক জায়গায়।</p><span class="tag">ONE APP • ALL DAILY NEEDS</span></div>
 </header>
-
-<main id="mainApp">
- <section id="homePage" class="page active">
-  <div class="hero">
-   <h1>HeyU</h1><h2>আপনার প্রয়োজনের এক ঠিকানা</h2>
-   <p>রক্তসেবা, স্বাস্থ্য, নারী সুরক্ষা ও দৈনন্দিন প্রয়োজনের তথ্য—সবকিছু এক জায়গায়। মানুষের প্রয়োজনে, মানুষের পাশে।</p>
-   <span class="tagline">ONE APP • ALL DAILY NEEDS</span>
-  </div>
-  <div class="section-head"><h3>আপনার প্রয়োজনীয় সেবা</h3><span class="muted">এক জায়গায়</span></div>
-  <div class="grid">
-   <button class="tile" onclick="openPage('bloodPage')"><span class="emoji">🩸</span><b>রক্তসেবা</b><small>রক্তের অনুরোধ ও সহায়তা</small></button>
-   <button class="tile" onclick="openPage('womenPage')"><span class="emoji">🛡️</span><b>নারী ও ব্যক্তিগত সুরক্ষা</b><small>নিরাপত্তা, সচেতনতা ও সহায়তা</small></button>
-   <button class="tile" onclick="openPage('healthPage')"><span class="emoji">🩺</span><b>স্বাস্থ্যসেবা</b><small>স্বাস্থ্যশিক্ষা ও জরুরি তথ্য</small></button>
-   <button class="tile" onclick="openPage('studentPage')"><span class="emoji">🎓</span><b>শিক্ষার্থী কর্নার</b><small>শিক্ষা ও ক্যারিয়ার তথ্য</small></button>
-   <button class="tile" onclick="openPage('jobsPage')"><span class="emoji">💼</span><b>চাকরির বিজ্ঞপ্তি</b><small>চাকরি খোঁজার সহায়ক তথ্য</small></button>
-   <button class="tile" onclick="openPage('citizenPage')"><span class="emoji">🏛️</span><b>নাগরিক ও দৈনন্দিন সেবা</b><small>সরকারি ও প্রয়োজনীয় সেবা</small></button>
-   <button class="tile" onclick="openPage('notesPage')"><span class="emoji">📒</span><b>আমার হিসাবখাতা</b><small>ব্যক্তিগত নোট ও হিসাব</small></button>
-   <button class="tile" onclick="openPage('directoryPage')"><span class="emoji">🏪</span><b>ব্যবসা ও সার্ভিস ডিরেক্টরি</b><small>স্থানীয় সেবার তথ্য</small></button>
-   <button class="tile" onclick="openPage('emergencyPage')"><span class="emoji">🚨</span><b>জরুরি যোগাযোগ</b><small>জরুরি সহায়তার তথ্য</small></button>
-   <button class="tile" onclick="openAI()"><span class="emoji">🤖</span><b>AI Health Assistant</b><small>স্বাস্থ্য-সম্পর্কিত তথ্য সহায়তা</small></button>
-  </div>
-  <div class="panel"><h3>সতর্কতা</h3><p class="muted">জরুরি অবস্থায় অ্যাপের তথ্যের ওপর একা নির্ভর করবেন না। স্থানীয় জরুরি সেবা, চিকিৎসক বা বিশ্বস্ত প্রাপ্তবয়স্কের সহায়তা নিন।</p></div>
- </section>
-
- <section id="bloodPage" class="page">
-  <div class="section-head"><h3>🩸 রক্তসেবা</h3><span class="pill">কমিউনিটি সহায়তা</span></div>
-  <div class="notice warning">রক্তদান কেবল প্রাপ্তবয়স্ক ও স্বাস্থ্যগতভাবে যোগ্য ব্যক্তিদের জন্য। দানের যোগ্যতা চিকিৎসাকর্মী নির্ধারণ করবেন। অপ্রাপ্তবয়স্করা রক্তদাতা হিসেবে নিবন্ধন করবেন না।</div>
-  <div class="panel"><h3>রক্তের প্রয়োজন জানাও</h3>
-   <div class="field"><label>রোগীর নাম</label><input id="brPatient" maxlength="60" placeholder="রোগীর নাম"></div>
-   <div class="field"><label>রক্তের গ্রুপ</label><select id="brGroup"><option value="">নির্বাচন করুন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
-   <div class="field"><label>কত ব্যাগ প্রয়োজন</label><input id="brBags" type="number" min="1" max="10" placeholder="যেমন: ১"></div>
-   <div class="field"><label>হাসপাতাল / স্থান</label><input id="brHospital" maxlength="100" placeholder="হাসপাতালের নাম"></div>
-   <div class="field"><label>জেলা / উপজেলা</label><input id="brDistrict" maxlength="100" placeholder="এলাকা"></div>
-   <div class="field"><label>যোগাযোগ নম্বর (অনুমতি নিয়ে দিন)</label><input id="brContact" type="tel" maxlength="20" placeholder="যোগাযোগ নম্বর"></div>
-   <div class="field"><label>অতিরিক্ত তথ্য</label><textarea id="brDetails" maxlength="500" placeholder="প্রয়োজনীয় তথ্য"></textarea></div>
-   <button class="btn full" onclick="submitBloodRequest()">রক্তের অনুরোধ প্রকাশ</button>
-  </div>
-  <div class="panel"><h3>সাম্প্রতিক রক্তের অনুরোধ</h3><div id="bloodList" class="muted">তথ্য লোড হচ্ছে...</div></div>
-  <div class="panel"><h3>রক্তদাতা খুঁজুন</h3><p class="muted">দাতাদের ব্যক্তিগত তথ্য সুরক্ষিত রাখতে এই সংস্করণে উন্মুক্ত দাতা-তালিকা চালু করা হয়নি। যাচাইকৃত স্থানীয় হাসপাতাল/রক্তদান সংগঠনের মাধ্যমে যোগাযোগ করুন।</p></div>
- </section>
-
- <section id="postPage" class="page">
-  <div class="section-head"><h3>কমিউনিটি পোস্ট</h3></div>
-  <div class="panel"><div class="field"><label>আপনার পোস্ট</label><textarea id="postText" maxlength="1200" placeholder="সহায়তা, তথ্য বা প্রয়োজনীয় কথা লিখুন..."></textarea></div><button class="btn full" onclick="publishPost()">পোস্ট প্রকাশ</button></div>
-  <div class="panel"><h3>সাম্প্রতিক পোস্ট</h3><div id="postList" class="muted">তথ্য লোড হচ্ছে...</div></div>
- </section>
-
- <section id="districtPage" class="page">
-  <div class="section-head"><h3>জেলা ও স্থানীয় তথ্য</h3></div>
-  <div class="panel"><h3>স্থানীয় সেবা খুঁজুন</h3><p class="muted">নিজের এলাকার সরকারি অফিস, হাসপাতাল, শিক্ষা প্রতিষ্ঠান ও স্বীকৃত সেবাদাতার তথ্য এখানে যুক্ত করা যাবে। তথ্য প্রকাশের আগে ঠিকানা ও যোগাযোগ নম্বর যাচাই করুন।</p><div class="field"><label>এলাকা লিখুন</label><input id="areaSearch" placeholder="জেলা / উপজেলা"></div><button class="btn" onclick="showToast('যাচাইকৃত স্থানীয় ডিরেক্টরি পরবর্তী ধাপে যুক্ত হবে।')">খুঁজুন</button></div>
- </section>
-
- <section id="profilePage" class="page">
-  <div class="section-head"><h3>আমার প্রোফাইল</h3></div>
-  <div class="panel"><h3>আমার পরিচিতি</h3><div class="field"><label>নাম (ঐচ্ছিক)</label><input id="localDisplayName" maxlength="50" placeholder="আপনার নাম"></div><div class="field"><label>জেলা / উপজেলা / এলাকা (ঐচ্ছিক)</label><input id="localAddress" maxlength="120" placeholder="যেমন: গাজীপুর, বাসন"></div><button class="btn" onclick="saveLocalProfile()">তথ্য সংরক্ষণ</button><p id="profileAddress" class="muted">তোমার এলাকা প্রকাশ্যে দেখানো হয় না।</p></div><div class="panel"><h3>অ্যাকাউন্ট</h3><p class="muted">এই অ্যাপে আলাদা লগইন বা পাসওয়ার্ডের প্রয়োজন নেই। ডিভাইসের অ্যাপ ডেটা মুছে ফেললে অনলাইন পরিচিতি বদলে যেতে পারে।</p></div>
-  <div class="panel"><h3>অ্যাকাউন্ট নিরাপত্তা</h3><p class="muted">পাসওয়ার্ড গোপন রাখুন। অন্যের ফোনে ব্যবহার করলে কাজ শেষে লগআউট করুন।</p></div>
- </section>
-
- <section id="womenPage" class="page">
-  <div class="section-head"><h3>নারী ও ব্যক্তিগত সুরক্ষা</h3></div>
-  <div class="grid">
-   <div class="tile"><span class="emoji">🛡️</span><b>ব্যক্তিগত নিরাপত্তা</b><small>বিশ্বস্ত ব্যক্তিকে নিজের যাত্রা ও অবস্থান জানানো, নিরাপদ জায়গায় থাকা।</small></div>
-   <div class="tile"><span class="emoji">🔒</span><b>অনলাইন গোপনীয়তা</b><small>শক্তিশালী পাসওয়ার্ড, গোপনীয়তা সেটিংস ও সন্দেহজনক লিংক এড়িয়ে চলা।</small></div>
-   <div class="tile"><span class="emoji">🤝</span><b>সম্মতি ও সীমারেখা</b><small>নিজের ব্যক্তিগত সীমা স্পষ্ট করা এবং অন্যের সীমাকে সম্মান করা।</small></div>
-   <div class="tile"><span class="emoji">📚</span><b>স্বাস্থ্যশিক্ষা</b><small>বয়ঃসন্ধি, মাসিক ও ব্যক্তিগত স্বাস্থ্য বিষয়ে নির্ভরযোগ্য শিক্ষা।</small></div>
-   <div class="tile"><span class="emoji">🧑‍⚖️</span><b>আইনি সহায়তা</b><small>হয়রানি বা সহিংসতার ঘটনায় বিশ্বস্ত প্রাপ্তবয়স্ক ও উপযুক্ত কর্তৃপক্ষের সহায়তা নিন।</small></div>
-   <div class="tile"><span class="emoji">🚕</span><b>নিরাপদ যাতায়াত</b><small>পরিচিত পরিবহন ব্যবহার ও যাত্রার তথ্য বিশ্বস্তজনকে জানানো।</small></div>
-  </div>
-  <div class="notice warning">কোনো বিপদে থাকলে একা মোকাবিলা করবেন না। নিরাপদ স্থানে যান এবং বিশ্বস্ত প্রাপ্তবয়স্ক বা স্থানীয় জরুরি সহায়তার সঙ্গে যোগাযোগ করুন।</div>
- </section>
-
- <section id="healthPage" class="page">
-  <div class="section-head"><h3>স্বাস্থ্যসেবা</h3></div>
-  <div class="panel"><h3>স্বাস্থ্য সচেতনতা</h3><p class="muted">পর্যাপ্ত বিশ্রাম, নিরাপদ পানি, পুষ্টিকর খাবার, নিয়মিত পরিচ্ছন্নতা ও প্রয়োজন অনুযায়ী চিকিৎসকের পরামর্শ গুরুত্বপূর্ণ। অনলাইনের তথ্য রোগ নির্ণয় বা চিকিৎসকের বিকল্প নয়।</p></div>
-  <div class="panel"><h3>AI Health Assistant</h3><p class="muted">স্বাস্থ্য বিষয়ে সাধারণ তথ্য পেতে AI সহকারী খুলুন। জরুরি লক্ষণ থাকলে AI-এর অপেক্ষা না করে চিকিৎসা সহায়তা নিন।</p><button class="btn" onclick="openAI()">AI সহকারী খুলুন</button></div>
- </section>
-
- <section id="studentPage" class="page"><div class="section-head"><h3>শিক্ষার্থী কর্নার</h3></div><div class="panel"><h3>শেখা ও প্রস্তুতি</h3><p class="muted">পড়াশোনার পরিকল্পনা, পরীক্ষার প্রস্তুতি, বৃত্তি ও দক্ষতা উন্নয়নের যাচাইকৃত তথ্য এখানে যুক্ত করা যাবে।</p><button class="btn secondary" onclick="showToast('শিক্ষা রিসোর্স শিগগির যুক্ত হবে।')">রিসোর্স দেখুন</button></div></section>
- <section id="jobsPage" class="page"><div class="section-head"><h3>চাকরির বিজ্ঞপ্তি</h3></div><div class="panel"><h3>চাকরির তথ্য</h3><p class="muted">আবেদনের আগে নিয়োগদাতার অফিসিয়াল ওয়েবসাইটে বিজ্ঞপ্তি, শেষ তারিখ ও যোগ্যতা যাচাই করুন। চাকরির নামে টাকা চাইলে সতর্ক থাকুন।</p><button class="btn secondary" onclick="showToast('যাচাইকৃত চাকরির তালিকা যুক্ত করার কাজ বাকি।')">বিজ্ঞপ্তি দেখুন</button></div></section>
- <section id="citizenPage" class="page"><div class="section-head"><h3>নাগরিক ও দৈনন্দিন সেবা</h3></div><div class="grid">
-  <div class="tile"><span class="emoji">🪪</span><b>নাগরিক সেবা</b><small>জন্মনিবন্ধন, পরিচয়পত্র ও সরকারি তথ্য</small></div><div class="tile"><span class="emoji">🏠</span><b>বাড়ি ও সম্পত্তি</b><small>ভাড়া, জমি ও প্রয়োজনীয় কাগজপত্রের তথ্য</small></div><div class="tile"><span class="emoji">🚌</span><b>যাতায়াত</b><small>টিকিট ও ভ্রমণ তথ্য</small></div><div class="tile"><span class="emoji">🌾</span><b>কৃষি</b><small>কৃষি পরামর্শ ও সহায়তা</small></div><div class="tile"><span class="emoji">⚖️</span><b>আইনি সহায়তা</b><small>সাধারণ আইনগত তথ্য</small></div><div class="tile"><span class="emoji">📦</span><b>কুরিয়ার ও ডেলিভারি</b><small>পার্সেল সেবার তথ্য</small></div><div class="tile"><span class="emoji">💡</span><b>ইউটিলিটি</b><small>বিদ্যুৎ, গ্যাস ও পানি</small></div><div class="tile"><span class="emoji">🌧️</span><b>দুর্যোগ সহায়তা</b><small>প্রস্তুতি ও সহায়তার তথ্য</small></div>
- </div><div class="notice">সরকারি কাজের জন্য সংশ্লিষ্ট সরকারি ওয়েবসাইট বা অফিসের তথ্যই চূড়ান্ত হিসেবে ধরুন।</div></section>
- <section id="directoryPage" class="page"><div class="section-head"><h3>ব্যবসা ও সার্ভিস ডিরেক্টরি</h3></div><div class="panel"><p class="muted">স্থানীয় দোকান, চিকিৎসা প্রতিষ্ঠান, প্রশিক্ষণ কেন্দ্র ও অন্যান্য সেবাদাতার তথ্য যাচাই করে প্রকাশ করতে হবে। এই প্রাথমিক সংস্করণে কোনো প্রতিষ্ঠানকে যাচাই করা হয়েছে বলে দাবি করা হচ্ছে না।</p><button class="btn secondary" onclick="showToast('যাচাই ও তালিকা প্রকাশের সুবিধা পরবর্তী ধাপে যুক্ত হবে।')">প্রতিষ্ঠান যুক্ত করার নিয়ম</button></div></section>
- <section id="emergencyPage" class="page"><div class="section-head"><h3>জরুরি যোগাযোগ</h3></div><div class="notice warning">নম্বর ও সেবার প্রাপ্যতা সময়ের সঙ্গে বদলাতে পারে। কল করার আগে সরকারি উৎসে যাচাই করুন। তাৎক্ষণিক বিপদে স্থানীয় জরুরি সেবায় যোগাযোগ করুন।</div><div class="panel"><h3>বাংলাদেশের জরুরি সহায়তা</h3><p><b>জাতীয় জরুরি সেবা: ৯৯৯</b></p><p class="muted">সঠিক নম্বর ও বর্তমান সেবা-পরিধি সরকারি উৎসে যাচাই করে ব্যবহার করুন।</p></div></section>
-
- <section id="notesPage" class="page">
-  <div class="section-head"><h3>আমার হিসাবখাতা ও নোট</h3><span class="pill">এই ডিভাইসে সংরক্ষিত</span></div>
-  <div class="panel"><div class="field"><label>নোটের শিরোনাম</label><input id="noteTitle" maxlength="80" placeholder="যেমন: আজকের কাজ"></div><div class="field"><label>নোট / টু-ডু</label><textarea id="noteBody" maxlength="4000" placeholder="এখানে লিখুন..."></textarea></div><div class="btnrow"><button class="btn" onclick="saveNote()">নোট সংরক্ষণ</button><button class="btn secondary" onclick="clearNoteForm()">নতুন নোট</button></div></div>
-  <div class="panel"><h3>আয়-ব্যয়ের হিসাব</h3><div class="field"><label>ধরন</label><select id="moneyType"><option value="expense">খরচ</option><option value="income">আয়</option></select></div><div class="field"><label>টাকার পরিমাণ</label><input id="moneyAmount" type="number" min="1" max="100000000" placeholder="টাকা"></div><div class="field"><label>খাত</label><input id="moneyCategory" maxlength="50" placeholder="যেমন: খাবার"></div><div class="field"><label>বিবরণ</label><input id="moneyDesc" maxlength="150" placeholder="ঐচ্ছিক"></div><button class="btn full" onclick="saveMoney()">হিসাব যোগ করুন</button><div id="moneySummary" class="notice">হিসাবের সারাংশ</div><div id="moneyList"></div></div>
-  <div class="panel"><h3>সংরক্ষিত নোট</h3><div id="notesList"></div></div>
-  <div class="notice warning">নোট ও হিসাব এই ফোনের ব্রাউজারে থাকে; অন্য ডিভাইসে নিজে থেকে যাবে না। ফোন/ব্রাউজারের ডেটা মুছে গেলে হারাতে পারে। সংবেদনশীল পাসওয়ার্ড বা গোপন তথ্য এখানে লিখবেন না।</div>
- </section>
- <section id="settingsPage" class="page"><div class="section-head"><h3>সেটিংস</h3></div><div class="panel"><h3>অ্যাপ সেটিংস</h3><p class="muted">এই সংস্করণে ভাষা বাংলা এবং নকশা মোবাইল উপযোগী রাখা হয়েছে।</p><button class="btn secondary" onclick="showToast('আপডেটের তথ্য পরে যুক্ত হবে।')">অ্যাপ সম্পর্কে</button></div></section>
- <section id="aboutPage" class="page"><div class="section-head"><h3>HeyU সম্পর্কে</h3></div><div class="panel"><h3>HeyU</h3><p class="muted">আপনার প্রয়োজনের এক ঠিকানা। মানুষের প্রয়োজনে, মানুষের পাশে।</p><p><b>Founder & CEO:</b> Mohammad Bulbul Ahmed</p><p><b>Chairman:</b> Md Al Nishadul Momin Nasim</p><p class="muted">প্রকাশের আগে দলের পরিচয় ও অনুমোদিত তথ্য যাচাই করুন।</p></div></section>
- <div class="footer">HeyU • ONE APP • ALL DAILY NEEDS</div>
-</main>
-
-<nav id="bottomNav" class="bottomnav"><div class="navinner">
- <button class="navbtn active" data-page="homePage" onclick="openPage('homePage')"><span>⌂</span>হোম</button>
- <button class="navbtn" data-page="bloodPage" onclick="openPage('bloodPage')"><span>🩸</span>রক্ত</button>
- <button class="navbtn" data-page="postPage" onclick="openPage('postPage')"><span>＋</span>পোস্ট</button>
- <button class="navbtn" data-page="districtPage" onclick="openPage('districtPage')"><span>⌖</span>জেলা</button>
- <button class="navbtn" data-page="profilePage" onclick="openPage('profilePage')"><span>♙</span>প্রোফাইল</button>
-</div></nav>
-<div id="menu" class="menu" onclick="if(event.target===this)toggleMenu(false)"><aside class="drawer">
- <div class="drawerhead"><b style="font-size:22px">HeyU</b><div class="status">মানুষের প্রয়োজনে, মানুষের পাশে</div></div>
- <button onclick="goMenu('notesPage')">📒 আমার হিসাবখাতা ও নোট</button>
- <button onclick="goMenu('womenPage')">🛡️ নারী ও ব্যক্তিগত সুরক্ষা</button>
- <button onclick="goMenu('healthPage')">🩺 স্বাস্থ্যসেবা</button>
- <button onclick="goMenu('studentPage')">🎓 শিক্ষার্থী কর্নার</button>
- <button onclick="goMenu('jobsPage')">💼 চাকরির বিজ্ঞপ্তি</button>
- <button onclick="goMenu('citizenPage')">🏛️ নাগরিক ও দৈনন্দিন সেবা</button>
- <button onclick="goMenu('directoryPage')">🏪 ব্যবসা ও সার্ভিস ডিরেক্টরি</button>
- <button onclick="goMenu('emergencyPage')">🚨 জরুরি যোগাযোগ</button>
- <button onclick="goMenu('aboutPage')">ℹ️ About / Our Team</button>
- <button onclick="goMenu('settingsPage')">⚙️ সেটিংস</button>
- <button onclick="openAI();toggleMenu(false)">🤖 AI Health Assistant</button>
- <button onclick="toggleMenu(false)">বন্ধ করুন ✕</button>
- </aside></div>
-<div id="toast" class="toast" role="status"></div>
-<div id="netStatus" style="position:fixed;top:66px;left:50%;transform:translateX(-50%);z-index:19;background:#e6f5ed;color:#175d50;border:1px solid #c4e6d8;border-radius:30px;padding:5px 11px;font-size:10px;font-weight:800;display:none">অফলাইন মোড</div>
-</div>
-
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,signInAnonymously,onAuthStateChanged,browserLocalPersistence,setPersistence} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getDatabase,ref,set,push,query,orderByChild,limitToLast,onValue} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-
-// Offline queue: locally saves submissions until the network is available.
-
-const firebaseConfig={
- apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35aP",
- authDomain:"blood-network-9189f.firebaseapp.com",
- databaseURL:"https://blood-network-9189-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"blood-network-9189",
- storageBucket:"blood-network-9189f.firebasestorage.app",
- messagingSenderId:"416408288099",
- appId:"1:416408288099:web:6042c5d1c4d1d79de53156",
- measurementId:"G-TDH6W79KTM"
-};
-const $=id=>document.getElementById(id);
-// Discourage text copying and long-press selection inside the app UI.
-// This is a UI restriction, not DRM: screenshots or external capture remain possible.
-['copy','cut','contextmenu','dragstart','selectstart'].forEach(type=>{
- document.addEventListener(type,event=>{event.preventDefault();},true);
-});
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app);
-try{await setPersistence(auth,browserLocalPersistence);}catch(e){/* Local offline use remains available. */}
-let currentUser=null,currentProfile={};
-const PROFILE_KEY='heyu_local_profile_v1';
-try{currentProfile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{currentProfile={}}
-const QUEUE_DB='HeyUOfflineDB', QUEUE_STORE='pending';
-function openQueueDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(QUEUE_DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(QUEUE_STORE))d.createObjectStore(QUEUE_STORE,{keyPath:'id'});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
-async function queuePut(item){const d=await openQueueDB();return new Promise((resolve,reject)=>{const tx=d.transaction(QUEUE_STORE,'readwrite');tx.objectStore(QUEUE_STORE).put(item);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
-async function queueAll(){const d=await openQueueDB();return new Promise((resolve,reject)=>{const tx=d.transaction(QUEUE_STORE,'readonly'),r=tx.objectStore(QUEUE_STORE).getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
-async function queueDelete(id){const d=await openQueueDB();return new Promise((resolve,reject)=>{const tx=d.transaction(QUEUE_STORE,'readwrite');tx.objectStore(QUEUE_STORE).delete(id);tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);});}
-async function queueCount(){try{return (await queueAll()).length}catch{return 0}}
-async function flushPending(){if(!currentUser||!navigator.onLine)return;let items=[];try{items=await queueAll()}catch{return}let sent=0;for(const item of items){try{const payload={...item.data,uid:currentUser.uid};await set(ref(db,item.path+'/'+item.key),payload);await queueDelete(item.id);sent++;}catch(e){break;}}if(sent)showToast(`${sent}টি অপেক্ষমাণ তথ্য পাঠানো হয়েছে।`);updateNetStatus();}
-function updateNetStatus(){const el=document.getElementById('netStatus');if(!el)return;const offline=!navigator.onLine;el.style.display=offline?'block':'none';el.textContent=offline?'অফলাইন মোড':'অনলাইন';}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-window.showToast=(msg)=>{const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2800)};
-function friendlyError(e,mode='general'){
- const c=e?.code||'';
- if(!navigator.onLine)return 'ইন্টারনেট সংযোগ পাওয়া যাচ্ছে না। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
- if(c.includes('email-already-in-use'))return 'এই নাম দিয়ে আগে থেকেই একটি অ্যাকাউন্ট রয়েছে। লগইন করুন।';
- if(c.includes('invalid-credential')||c.includes('wrong-password')||c.includes('user-not-found'))return 'নাম অথবা পাসওয়ার্ড সঠিক নয়। আবার চেষ্টা করুন।';
- if(c.includes('weak-password'))return 'আরও শক্তিশালী পাসওয়ার্ড দিন (কমপক্ষে ৬ অক্ষর)।';
- if(c.includes('too-many-requests'))return 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
- if(c.includes('permission-denied'))return 'এই কাজটি এখন সম্পন্ন করা যাচ্ছে না। পরে আবার চেষ্টা করুন।';
- if(c.includes('network-request-failed'))return 'সংযোগ পাওয়া যাচ্ছে না। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।';
- return mode==='auth'?'অ্যাকাউন্ট তৈরি বা লগইন করা সম্ভব হয়নি। তথ্য যাচাই করে আবার চেষ্টা করুন।':'দুঃখিত, এই মুহূর্তে সেবাটি পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+<main id="app"></main>
+<nav class="bottom">
+ <button class="active" data-tab="home" onclick="showPage('home')"><span>⌂</span>হোম</button>
+ <button data-tab="blood" onclick="showPage('blood')"><span>🩸</span>রক্ত</button>
+ <button data-tab="notes" onclick="showPage('notes')"><span>📝</span>নোট</button>
+ <button data-tab="ledger" onclick="showPage('ledger')"><span>৳</span>হিসাব</button>
+ <button data-tab="menu" onclick="showPage('menu')"><span>☰</span>মেনু</button>
+</nav>
+<script>
+'use strict';
+const KEY='heyu_offline_v1';
+const defaultData={notes:[],todos:[],ledger:[],blood:[],posts:[],collegeUnits:[],bloodBanks:[],profile:{name:'',area:''}};
+let data;
+try{data=JSON.parse(localStorage.getItem(KEY))||structuredClone(defaultData)}catch(e){data=JSON.parse(JSON.stringify(defaultData))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(data));toast('ফোনে সংরক্ষণ হয়েছে')}catch(e){toast('সংরক্ষণ করা যায়নি। ফোনের জায়গা পরীক্ষা করুন।')}}
+function toast(t){let n=document.getElementById('toast');if(!n){n=document.createElement('div');n.id='toast';n.style.cssText='position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:#102b35;color:white;padding:11px 16px;border-radius:12px;font-size:12px;z-index:20;max-width:90%;text-align:center';document.body.appendChild(n)}n.textContent=t;n.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>n.style.display='none',2300)}
+const app=document.getElementById('app');
+const menus=[
+['blood','🩸','রক্তসেবা','রক্তের অনুরোধ ও প্রয়োজনীয় তথ্য'],['collegeUnits','🎓','সকল কলেজ ইউনিট','কলেজভিত্তিক ইউনিটের তথ্য'],['bloodBank','🏥','ব্লাড ব্যাংক','রক্ত সংগ্রহ ও ব্লাড ব্যাংকের তথ্য'],['emergency','🚨','জরুরি যোগাযোগ','জাতীয় জরুরি নম্বর ও সহায়তা'],['tickets','🎟️','টিকিট ও বুকিং','বাস, ট্রেন, লঞ্চ, বিমান ও ইভেন্ট'],['health','🩺','স্বাস্থ্যসেবা','স্বাস্থ্যবিষয়ক তথ্য ও সহায়তা'],['women','🛡️','নারী ও ব্যক্তিগত সুরক্ষা','নিরাপত্তা, অধিকার ও সহায়তা'],['ai','🤖','AI Assistant','আলাদা AI সহকারী'],['student','🎓','শিক্ষার্থী কর্নার','পড়াশোনা ও শিক্ষাসহায়তা'],['jobs','💼','চাকরি ও ক্যারিয়ার','চাকরি ও আবেদন সংক্রান্ত তথ্য'],['citizen','🏛️','নাগরিক ও দৈনন্দিন সেবা','প্রয়োজনীয় সেবা ও সরকারি লিংক'],['business','🏪','ব্যবসা ও সার্ভিস ডিরেক্টরি','স্থানীয় সেবা খোঁজার জায়গা'],['family','🏠','পরিবার ও অভিভাবক কর্নার','পরিবারের প্রয়োজনীয় তথ্য'],['notes','📝','নোট ও কাজের তালিকা','নোট, টু-ডু ও রিমাইন্ডার'],['ledger','৳','আমার হিসাবখাতা','আয়-ব্যয় ও ধার-দেনা'],['about','ℹ️','About / Our Team','পরিচিতি ও টিম'],['settings','⚙️','সেটিংস','প্রোফাইল ও ডেটা ব্যবস্থাপনা']
+];
+const health=[['ডাক্তার ও হাসপাতাল','হাসপাতাল, চিকিৎসক ও যোগাযোগের তথ্য'],['প্রাথমিক চিকিৎসা','জরুরি অবস্থায় নিরাপদ প্রাথমিক করণীয়'],['পরীক্ষা-নিরীক্ষা','রক্ত, ডায়াবেটিস ও অন্যান্য পরীক্ষার পরিচিতি'],['ওষুধ ও ফার্মেসি','প্রেসক্রিপশন ও ওষুধের নিরাপদ ব্যবহার'],['টিকা ও স্বাস্থ্য পরীক্ষা','টিকা ও প্রতিরোধমূলক স্বাস্থ্যশিক্ষা'],['জরুরি স্বাস্থ্যসেবা','অ্যাম্বুলেন্স ও জরুরি সহায়তা'],['পুষ্টি ও সুস্থ জীবন','খাদ্য, ঘুম, পরিচ্ছন্নতা ও সুস্থ অভ্যাস']];
+function showPage(id){
+ document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id||(id==='home'&&b.dataset.tab==='home')||(['health','women','ai','student','jobs','citizen','business','family','about','settings','menu'].includes(id)&&b.dataset.tab==='menu')));
+ const pages={home:homePage,menu:menuPage,blood:bloodPage,collegeUnits:collegeUnitsPage,bloodBank:bloodBankPage,emergency:emergencyPage,tickets:ticketsPage,health:healthPage,women:womenPage,ai:aiPage,student:studentPage,jobs:jobsPage,citizen:citizenPage,business:businessPage,family:familyPage,notes:notesPage,ledger:ledgerPage,about:aboutPage,settings:settingsPage};
+ (pages[id]||homePage)();window.scrollTo(0,0);
 }
-function loadLocalProfile(){try{currentProfile=JSON.parse(localStorage.getItem(PROFILE_KEY)||'{}')}catch{currentProfile={}};const name=currentProfile.displayName||'';const address=currentProfile.address||'';const nameEl=$('localDisplayName'),addrEl=$('localAddress');if(nameEl)nameEl.value=name;if(addrEl)addrEl.value=address;const heading=$('profileName');if(heading)heading.textContent=name||'HeyU ব্যবহারকারী';const addr=$('profileAddress');if(addr)addr.textContent=address?`সংরক্ষিত এলাকা: ${address} (প্রকাশ্যে দেখানো হয় না)`:'তোমার এলাকা প্রকাশ্যে দেখানো হয় না।'}
-window.saveLocalProfile=()=>{currentProfile={displayName:$('localDisplayName').value.trim(),address:$('localAddress').value.trim()};localStorage.setItem(PROFILE_KEY,JSON.stringify(currentProfile));loadLocalProfile();showToast('তোমার পরিচিতি এই ফোনে সংরক্ষণ হয়েছে।')};
-function startApp(){ $('mainApp').classList.remove('hidden');$('bottomNav').classList.remove('hidden');loadLocalProfile();renderNotes();renderMoney();updateNetStatus(); }
-onAuthStateChanged(auth,user=>{currentUser=user||null;if(currentUser){startLists();flushPending();}});
-// Login screen is intentionally removed. The app uses a silent anonymous session for Firebase rules.
-if(navigator.onLine&&!auth.currentUser){signInAnonymously(auth).catch(()=>{showToast('অফলাইন মোডে অ্যাপ চলবে। অনলাইন পোস্ট/রক্তের অনুরোধ পাঠাতে ইন্টারনেট প্রয়োজন।')});}
-window.addEventListener('online',()=>{updateNetStatus();if(!auth.currentUser)signInAnonymously(auth).catch(()=>{});else flushPending();});
-window.toggleMenu=(open)=>$('menu').classList.toggle('open',open);
-window.goMenu=(id)=>{toggleMenu(false);openPage(id)};
-window.openPage=(id)=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$(id)?.classList.add('active');document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})};
-window.openAI=()=>window.open('https://bulbulhosseb.github.io/my-ai-school/','_blank','noopener');
-window.submitBloodRequest=async()=>{const patient=$('brPatient').value.trim(),bloodGroup=$('brGroup').value,bags=Number($('brBags').value),hospital=$('brHospital').value.trim(),district=$('brDistrict').value.trim(),contact=$('brContact').value.trim(),details=$('brDetails').value.trim();if(!patient||!bloodGroup||!bags||!hospital||!district){showToast('প্রয়োজনীয় তথ্যগুলো পূরণ করুন।');return}if(!confirm('রোগীর তথ্য প্রকাশের অনুমতি আছে এবং যোগাযোগ নম্বর শেয়ার করা নিরাপদ—নিশ্চিত করুন।'))return;
- try{const data={uid:currentUser?.uid||'pending',displayName:currentProfile.displayName||'ব্যবহারকারী',patient,bloodGroup,bags,hospital,district,contact,details,createdAt:Date.now(),status:'active'};const key=push(ref(db,'bloodRequests')).key;if(!navigator.onLine||!currentUser){await queuePut({id:'blood-'+key,path:'bloodRequests',key,data});showToast('অনুরোধটি ফোনে অপেক্ষমাণ রাখা হয়েছে। ইন্টারনেট এলে পাঠানো হবে।')}else{await set(ref(db,'bloodRequests/'+key),data);showToast('রক্তের অনুরোধ প্রকাশ হয়েছে।')}['brPatient','brGroup','brBags','brHospital','brDistrict','brContact','brDetails'].forEach(id=>$(id).value='');}catch(e){showToast(friendlyError(e))}};
-window.publishPost=async()=>{const text=$('postText').value.trim();if(!text){showToast('পোস্ট লিখুন।');return}if(text.length>1200)return;try{const data={uid:currentUser?.uid||'pending',displayName:currentProfile.displayName||'ব্যবহারকারী',text,createdAt:Date.now()};const key=push(ref(db,'communityPosts')).key;if(!navigator.onLine||!currentUser){await queuePut({id:'post-'+key,path:'communityPosts',key,data});$('postText').value='';showToast('পোস্টটি ফোনে অপেক্ষমাণ রাখা হয়েছে। ইন্টারনেট এলে পাঠানো হবে।')}else{await set(ref(db,'communityPosts/'+key),data);$('postText').value='';showToast('পোস্ট প্রকাশ হয়েছে।')}}catch(e){showToast(friendlyError(e))}};
-function startLists(){onValue(query(ref(db,'bloodRequests'),orderByChild('createdAt'),limitToLast(30)),snap=>{const rows=[];snap.forEach(x=>rows.push(x.val()));rows.reverse();$('bloodList').innerHTML=rows.length?rows.map(x=>`<div class="listitem"><b>${escapeHtml(x.bloodGroup||'')} • ${escapeHtml(String(x.bags||''))} ব্যাগ</b><p>রোগী: ${escapeHtml(x.patient||'')} · স্থান: ${escapeHtml(x.hospital||'')}, ${escapeHtml(x.district||'')}</p><p>${escapeHtml(x.details||'')}</p><span class="muted">${new Date(x.createdAt||Date.now()).toLocaleString('bn-BD')}</span></div>`).join(''):'<div class="empty">এখনো কোনো রক্তের অনুরোধ নেই।</div>'},()=>{$('bloodList').textContent='এই মুহূর্তে তালিকা লোড করা যাচ্ছে না।'});
- onValue(query(ref(db,'communityPosts'),orderByChild('createdAt'),limitToLast(40)),snap=>{const rows=[];snap.forEach(x=>rows.push(x.val()));rows.reverse();$('postList').innerHTML=rows.length?rows.map(x=>`<div class="listitem"><b>${escapeHtml(x.displayName||'HeyU ব্যবহারকারী')}</b><p>${escapeHtml(x.text||'')}</p><span class="muted">${new Date(x.createdAt||Date.now()).toLocaleString('bn-BD')}</span></div>`).join(''):'<div class="empty">এখনো কোনো পোস্ট নেই।</div>'},()=>{$('postList').textContent='এই মুহূর্তে পোস্ট লোড করা যাচ্ছে না।'})}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-const noteKey=()=>'heyu_notes_device',moneyKey=()=>'heyu_money_device';
-function getStore(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
-function putStore(k,v){localStorage.setItem(k,JSON.stringify(v))}
-window.saveNote=()=>{const title=$('noteTitle').value.trim(),body=$('noteBody').value.trim();if(!title&&!body){showToast('নোটে কিছু লিখুন।');return}const arr=getStore(noteKey());arr.unshift({id:Date.now(),title:title||'শিরোনামহীন নোট',body,updatedAt:Date.now(),pinned:false,done:false});putStore(noteKey(),arr);clearNoteForm();renderNotes();showToast('নোট সংরক্ষণ হয়েছে।')};
-window.clearNoteForm=()=>{$('noteTitle').value='';$('noteBody').value=''};
-window.renderNotes=()=>{const arr=getStore(noteKey());$('notesList').innerHTML=arr.length?arr.map(n=>`<div class="listitem"><b>${escapeHtml(n.title)}</b><p>${escapeHtml(n.body)}</p><span class="muted">${new Date(n.updatedAt).toLocaleString('bn-BD')}</span><div class="btnrow"><button class="btn secondary" onclick="editNote(${n.id})">সম্পাদনা</button><button class="btn danger" onclick="deleteNote(${n.id})">মুছুন</button></div></div>`).join(''):'<div class="empty">এখনো কোনো নোট নেই।</div>'};
-window.editNote=id=>{const a=getStore(noteKey()),n=a.find(x=>x.id===id);if(!n)return;$('noteTitle').value=n.title;$('noteBody').value=n.body;putStore(noteKey(),a.filter(x=>x.id!==id));renderNotes();showToast('নোটটি সম্পাদনার জন্য ওপরে আনা হয়েছে।')};
-window.deleteNote=id=>{if(!confirm('এই নোটটি মুছে ফেলবেন?'))return;putStore(noteKey(),getStore(noteKey()).filter(x=>x.id!==id));renderNotes()};
-window.saveMoney=()=>{const amount=Number($('moneyAmount').value),category=$('moneyCategory').value.trim();if(!Number.isFinite(amount)||amount<=0||!category){showToast('সঠিক টাকার পরিমাণ ও খাত লিখুন।');return}const a=getStore(moneyKey());a.unshift({id:Date.now(),type:$('moneyType').value,amount,category,desc:$('moneyDesc').value.trim(),date:Date.now()});putStore(moneyKey(),a);$('moneyAmount').value='';$('moneyCategory').value='';$('moneyDesc').value='';renderMoney();showToast('হিসাব যোগ হয়েছে।')};
-window.renderMoney=()=>{const a=getStore(moneyKey()),income=a.filter(x=>x.type==='income').reduce((s,x)=>s+x.amount,0),expense=a.filter(x=>x.type==='expense').reduce((s,x)=>s+x.amount,0);$('moneySummary').textContent=`মোট আয়: ৳${income.toLocaleString('bn-BD')} | মোট খরচ: ৳${expense.toLocaleString('bn-BD')} | পার্থক্য: ৳${(income-expense).toLocaleString('bn-BD')}`;$('moneyList').innerHTML=a.length?a.slice(0,40).map(x=>`<div class="listitem"><b>${x.type==='income'?'আয়':'খরচ'} — ৳${x.amount.toLocaleString('bn-BD')}</b><p>${escapeHtml(x.category)} ${escapeHtml(x.desc||'')}</p><span class="muted">${new Date(x.date).toLocaleDateString('bn-BD')}</span> <button class="btn danger" onclick="deleteMoney(${x.id})">মুছুন</button></div>`).join(''):'<div class="empty">এখনো কোনো হিসাব নেই।</div>'};
-window.deleteMoney=id=>{if(!confirm('এই হিসাবটি মুছবেন?'))return;putStore(moneyKey(),getStore(moneyKey()).filter(x=>x.id!==id));renderMoney()};
-startApp();
-window.addEventListener('online',()=>showToast('ইন্টারনেট সংযোগ ফিরে এসেছে।'));
-window.addEventListener('offline',()=>showToast('ইন্টারনেট সংযোগ নেই। অনলাইন সেবা বন্ধ থাকতে পারে।'));
+function homePage(){app.innerHTML=`<input class="search" id="globalSearch" placeholder="সেবা খুঁজুন..." oninput="filterTiles(this.value)"><div class="section-title">আপনার প্রয়োজনীয় সেবা</div><div class="grid" id="homeGrid">${menus.map(m=>tile(m)).join('')}</div><div class="panel"><h3>দ্রুত কাজ</h3><div class="row"><button class="btn" onclick="showPage('notes')">নতুন নোট</button><button class="btn secondary" onclick="showPage('ledger')">হিসাব যোগ</button><button class="btn secondary" onclick="showPage('blood')">রক্তের অনুরোধ</button></div></div><div class="notice">অফলাইনে নোট, কাজের তালিকা ও হিসাব ফোনে সংরক্ষিত থাকবে। অনলাইন সেবা চালাতে ইন্টারনেট প্রয়োজন।</div>`}
+function tile(m){return `<button class="tile" data-search="${m[2].toLowerCase()}" onclick="showPage('${m[0]}')"><span class="emoji">${m[1]}</span><b>${m[2]}</b><small>${m[3]}</small></button>`}
+function filterTiles(q){document.querySelectorAll('#homeGrid .tile').forEach(t=>t.classList.toggle('hidden',!t.dataset.search.includes(q.toLowerCase())))}
+function menuPage(){app.innerHTML=`<h2 class="section-title">সব মেনু</h2><div class="grid">${menus.map(tile).join('')}</div>`}
+function head(title){return `<button class="back" onclick="showPage('home')">← ফিরে যান</button><h2 class="section-title">${title}</h2>`}
+function bloodPage(){app.innerHTML=head('রক্তসেবা')+`<div class="notice">এটি বর্তমানে ফোনে খসড়া হিসেবে সংরক্ষণ করে। অনলাইনে প্রকাশ ও ডোনার ডিরেক্টরি সংযোগ করতে সার্ভার সেটআপ প্রয়োজন। জরুরি প্রয়োজনে নিকটস্থ হাসপাতাল/জরুরি সেবায় যোগাযোগ করুন।</div><div class="panel"><h3>রক্তের অনুরোধ তৈরি</h3><label>রোগীর নাম</label><input id="bp" placeholder="রোগীর নাম"><label>রক্তের গ্রুপ</label><select id="bg"><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select><label>হাসপাতাল / এলাকা</label><input id="bh" placeholder="হাসপাতাল ও এলাকা"><label>কত ব্যাগ প্রয়োজন</label><input id="bb" type="number" min="1" placeholder="ব্যাগ সংখ্যা"><label>যোগাযোগ (সম্মতি নিয়ে)</label><input id="bc" type="tel" placeholder="ফোন নম্বর"><button class="btn" onclick="addBlood()">খসড়া সংরক্ষণ</button></div><div class="panel"><h3>সংরক্ষিত অনুরোধ</h3><div id="bloodList">${bloodList()}</div></div>`}
+function addBlood(){let patient=val('bp'),hospital=val('bh'),bags=Number(val('bb'));if(!patient||!hospital||!bags||bags<1){toast('প্রয়োজনীয় তথ্য পূরণ করুন');return}data.blood.unshift({id:Date.now(),patient,group:val('bg'),hospital,bags,contact:val('bc'),date:new Date().toLocaleString('bn-BD')});save();bloodPage();toast('অনুরোধের খসড়া সংরক্ষিত হয়েছে')}
+function bloodList(){return data.blood.length?data.blood.map(x=>`<div class="item"><strong>${esc(x.patient)} · ${esc(x.group)}</strong><p>${esc(x.hospital)} · ${x.bags} ব্যাগ · ${esc(x.date)}</p><button class="btn danger" onclick="removeItem('blood',${x.id})">মুছুন</button></div>`).join(''):'<p class="muted">এখনো কোনো অনুরোধ নেই।</p>'}
+
+function collegeUnitsPage(){app.innerHTML=head('সকল কলেজ ইউনিট ও স্বেচ্ছাসেবী সংগঠন')+`<div class="notice">বাংলাদেশের সব কলেজের ইউনিট/স্বেচ্ছাসেবী সংগঠনের পূর্ণ ও যাচাইকৃত জাতীয় ডেটাবেস এই ফাইলে আগে থেকে নেই। এখানে সংগঠন যোগ, খোঁজা ও কল করা যাবে। পরিচয় ও নম্বর যাচাই করে তথ্য প্রকাশ করুন।</div><div class="panel"><h3>কলেজ ইউনিট / স্বেচ্ছাসেবী সংগঠন যোগ করুন</h3><label>কলেজের নাম</label><input id="cuCollege" placeholder="কলেজের নাম"><label>ইউনিট / সংগঠনের নাম</label><input id="cuName" placeholder="সংগঠনের নাম"><label>ধরন</label><select id="cuType"><option>স্বেচ্ছাসেবী সংগঠন</option><option>কলেজ ইউনিট</option><option>রক্তদাতা সংগঠন</option><option>সামাজিক/মানবিক সংগঠন</option><option>অন্যান্য</option></select><label>বিভাগ / জেলা / উপজেলা</label><input id="cuArea" placeholder="যেমন: ঢাকা, গাজীপুর, ..."><label>ঠিকানা</label><input id="cuAddress" placeholder="ক্যাম্পাস/অফিসের ঠিকানা"><label>যোগাযোগ নম্বর</label><input id="cuContact" type="tel" placeholder="ফোন নম্বর"><button class="btn" onclick="addCollegeUnit()">তথ্য সংরক্ষণ</button></div><div class="panel"><h3>সংগঠন খুঁজুন</h3><input id="cuSearch" placeholder="কলেজ, সংগঠন, জেলা দিয়ে খুঁজুন" oninput="document.getElementById('cuList').innerHTML=collegeUnitList(this.value)"><div id="cuList">${collegeUnitList()}</div></div>`}
+function addCollegeUnit(){let college=val('cuCollege'),name=val('cuName'),area=val('cuArea');if(!college||!name||!area){toast('কলেজ, সংগঠন ও জেলা লিখুন');return}data.collegeUnits.unshift({id:Date.now(),college,name,type:val('cuType'),area,address:val('cuAddress'),contact:val('cuContact')});save();collegeUnitsPage()}
+function collegeUnitList(q=''){let a=data.collegeUnits.filter(x=>(x.college+x.name+x.area+(x.type||'')+(x.address||'')).toLowerCase().includes(q.toLowerCase()));return a.length?a.map(x=>`<div class="item"><strong>${esc(x.college)} — ${esc(x.name)}</strong><p>${esc(x.type||'কলেজ ইউনিট')} · ${esc(x.area)}${x.address?' · '+esc(x.address):''}</p><div class="row">${x.contact?`<a class="btn secondary" href="tel:${esc(x.contact)}">কল করুন</a>`:''}<button class="btn danger" onclick="removeItem('collegeUnits',${x.id})">মুছুন</button></div></div>`).join(''):'<p class="muted">এখনো কোনো তথ্য যোগ হয়নি। জাতীয় তালিকা বাড়াতে যাচাইকৃত তথ্য যোগ করুন।</p>'}
+function bloodBankPage(){app.innerHTML=head('বাংলাদেশ ব্লাড ব্যাংক ডিরেক্টরি')+`<div class="notice">সরকারি, বেসরকারি ও স্বেচ্ছাসেবী প্রতিষ্ঠানের পূর্ণ জাতীয় তালিকা যাচাই ছাড়া দেখানো হচ্ছে না। নিচে যাচাইকৃত নম্বর/ঠিকানা যুক্ত করে স্থানীয় তালিকা তৈরি করা যাবে। জরুরি রক্তের জন্য হাসপাতালের ব্লাড ট্রান্সফিউশন বিভাগে সরাসরি যোগাযোগ করুন।</div><div class="panel"><h3>ব্লাড ব্যাংক / সংগঠন যোগ করুন</h3><label>প্রতিষ্ঠানের নাম</label><input id="bnName" placeholder="প্রতিষ্ঠানের নাম"><label>ধরন</label><select id="bnType"><option>সরকারি</option><option>বেসরকারি</option><option>স্বেচ্ছাসেবী সংগঠন</option><option>হাসপাতাল ব্লাড ব্যাংক</option><option>অন্যান্য</option></select><label>বিভাগ / জেলা / উপজেলা</label><input id="bnArea" placeholder="জেলা ও উপজেলা"><label>সম্পূর্ণ ঠিকানা</label><input id="bnAddress" placeholder="ঠিকানা"><label>ফোন নম্বর</label><input id="bnPhone" type="tel" placeholder="ফোন নম্বর"><label>সেবা / সময়</label><input id="bnInfo" placeholder="সেবার বিবরণ ও সময়"><button class="btn" onclick="addBloodBank()">তথ্য সংরক্ষণ</button></div><div class="panel"><h3>ব্লাড ব্যাংক খুঁজুন</h3><input id="bnSearch" placeholder="নাম, জেলা বা ধরন দিয়ে খুঁজুন" oninput="document.getElementById('bnList').innerHTML=bloodBankList(this.value)"><div id="bnList">${bloodBankList()}</div></div>`}
+function addBloodBank(){let name=val('bnName'),address=val('bnAddress'),phone=val('bnPhone');if(!name||!address||!phone){toast('নাম, ঠিকানা ও ফোন নম্বর আবশ্যক');return}data.bloodBanks.unshift({id:Date.now(),name,type:val('bnType'),area:val('bnArea'),address,phone,info:val('bnInfo')});save();bloodBankPage()}
+function bloodBankList(q=''){let a=data.bloodBanks.filter(x=>(x.name+x.address+(x.area||'')+(x.type||'')+(x.info||'')).toLowerCase().includes(q.toLowerCase()));return a.length?a.map(x=>`<div class="item"><strong>${esc(x.name)} <span class="pill">${esc(x.type||'প্রতিষ্ঠান')}</span></strong><p>${esc(x.area||'')} · ${esc(x.address)}</p><p>${esc(x.info||'')}</p><div class="row"><a class="btn" href="tel:${esc(x.phone)}">📞 কল করুন</a><button class="btn danger" onclick="removeItem('bloodBanks',${x.id})">মুছুন</button></div></div>`).join(''):'<p class="muted">এখনো কোনো তথ্য নেই। যাচাই করা তথ্য যোগ করলে এখানে দেখা যাবে।</p>'}
+function emergencyPage(){let hs=[['জাতীয় জরুরি সেবা','999','পুলিশ, ফায়ার সার্ভিস ও অ্যাম্বুলেন্স','https://www.999.gov.bd/'],['ফায়ার সার্ভিস','102','অগ্নিকাণ্ড ও উদ্ধার সহায়তা','https://fireservice.gov.bd/'],['নারী ও শিশু সহায়তা','109','নারী ও শিশু নির্যাতন প্রতিরোধ সহায়তা','https://mowca.gov.bd/'],['শিশু সহায়তা','1098','শিশু সুরক্ষা ও সহায়তা','https://msw.gov.bd/'],['সরকারি তথ্য ও সেবা','333','সরকারি সেবা ও স্থানীয় প্রশাসনিক তথ্য','https://333.gov.bd/'],['সরকারি আইনগত সহায়তা','16430','আইনগত পরামর্শ ও সহায়তা','https://nlaso.gov.bd/'],['দুর্যোগের আগাম বার্তা','1090','দুর্যোগ সংক্রান্ত তথ্য','https://ddm.gov.bd/'],['দুদক হটলাইন','106','দুর্নীতি সংক্রান্ত অভিযোগ','https://acc.org.bd/'],['জাতীয় পরিচয়পত্র','105','NID সংক্রান্ত সহায়তা','https://services.nidw.gov.bd/']];app.innerHTML=head('জরুরি যোগাযোগ — বাংলাদেশ')+`<div class="notice">এই নম্বরগুলো জাতীয় পর্যায়ের প্রকাশিত হটলাইন। প্রতিটি জেলা/থানার স্থানীয় নম্বর আলাদা করে সরকারি উৎস থেকে যাচাই করে যোগ করতে হবে। জীবন-ঝুঁকির জরুরি অবস্থায় ৯৯৯-এ কল করুন।</div>`+hs.map(x=>`<div class="panel"><h3>${x[0]} · ${x[1]}</h3><p class="muted">${x[2]}</p><div class="row"><a class="btn" href="tel:${x[1]}">📞 কল করুন</a><button class="btn secondary" onclick="openLink('${x[3]}')">তথ্য / ওয়েবসাইট ↗</button></div></div>`).join('')+`<div class="panel"><h3>জেলা ও থানা-ভিত্তিক তথ্য</h3><p class="muted">নিজ এলাকার থানার অফিসিয়াল নম্বর পেতে বাংলাদেশ পুলিশের ওয়েবসাইট ও জেলা পুলিশের সরকারি পোর্টাল যাচাই করুন।</p><button class="btn secondary" onclick="openLink('https://www.police.gov.bd/en/contact_us')">বাংলাদেশ পুলিশ ↗</button><button class="btn secondary" onclick="openLink('https://bangladesh.gov.bd/')">জাতীয় তথ্য বাতায়ন ↗</button></div>`}
+function ticketsPage(){let ts=[['বাস টিকিট','বাস অপারেটর ও রুট নির্বাচন করে অনলাইনে বুকিং','https://www.shohoz.com/bus-tickets/'],['ট্রেন টিকিট','বাংলাদেশ রেলওয়ের অফিসিয়াল ই-টিকিটিং','https://eticket.railway.gov.bd/'],['লঞ্চ টিকিট','লঞ্চ/নৌযানের টিকিট বুকিং','https://www.shohoz.com/launch-tickets/'],['বিমান টিকিট','দেশি ও আন্তর্জাতিক ফ্লাইট বুকিং','https://www.shohoz.com/air-tickets/flight'],['ইভেন্ট টিকিট','অনুষ্ঠান, কনসার্ট ও ইভেন্ট টিকিট','https://www.shohoz.com/event-tickets/'],['পার্ক টিকিট','পার্ক ও বিনোদনকেন্দ্রের টিকিট','https://www.shohoz.com/']];app.innerHTML=head('টিকিট ও বুকিং')+`<div class="notice">টিকিট কেনার আগে যাত্রার তারিখ, ভাড়া, বাতিলের নিয়ম ও বিক্রেতার অনুমোদন যাচাই করুন। পাসওয়ার্ড, OTP বা গোপন তথ্য কাউকে দেবেন না।</div>`+ts.map(x=>`<div class="panel"><h3>${x[0]}</h3><p class="muted">${x[1]}</p><button class="btn" onclick="openLink('${x[2]}')">টিকিট কাটুন ↗</button></div>`).join('')+`<div class="panel"><h3>অন্যান্য টিকিট</h3><p class="muted">বাস, ট্রেন, লঞ্চ, বিমান, ইভেন্ট ও পার্কের বুকিং লিংক এখানে দেওয়া হয়েছে। সব পরিবহন/আয়োজকের টিকিট এক প্ল্যাটফর্মে নাও থাকতে পারে।</p></div>`}
+
+function healthPage(){app.innerHTML=head('স্বাস্থ্যসেবা')+`<p class="muted">এখানে AI Assistant নেই। নিচের প্রতিটি বিভাগে স্বাস্থ্যশিক্ষার তথ্য রাখা হবে।</p><div class="grid">${health.map((x,i)=>`<button class="tile" onclick="healthDetail(${i})"><span class="emoji">${['🏥','🩹','🧪','💊','💉','🚑','🥗'][i]}</span><b>${x[0]}</b><small>${x[1]}</small></button>`).join('')}</div><div id="healthDetail"></div>`}
+function healthDetail(i){let texts=[
+'চিকিৎসা নেওয়ার আগে হাসপাতালের সরকারি/প্রাতিষ্ঠানিক যোগাযোগ যাচাই করুন। গুরুতর বা দ্রুত অবনতিশীল অবস্থায় নিকটস্থ জরুরি বিভাগে যান।',
+'জরুরি পরিস্থিতিতে প্রথমে নিজের নিরাপত্তা নিশ্চিত করুন, স্থানীয় জরুরি সেবায় যোগাযোগ করুন এবং প্রশিক্ষণ না থাকলে জটিল চিকিৎসা করার চেষ্টা করবেন না।',
+'পরীক্ষার প্রস্তুতি ও ফলাফল সম্পর্কে চিকিৎসক বা পরীক্ষাগারের নির্দেশনা অনুসরণ করুন। রিপোর্টের অর্থ নিজে অনুমান না করে চিকিৎসকের সঙ্গে আলোচনা করুন।',
+'চিকিৎসকের পরামর্শ ও ওষুধের লেবেল অনুসরণ করুন। অন্যের প্রেসক্রিপশন ব্যবহার বা নিজে থেকে ওষুধ শুরু/বন্ধ করবেন না।',
+'টিকার সময়সূচি ও যোগ্যতা স্থানীয় স্বাস্থ্যকেন্দ্রের কাছ থেকে যাচাই করুন। টিকা কার্ড সংরক্ষণ করুন।',
+'জীবন-ঝুঁকির জরুরি অবস্থায় বাংলাদেশে ৯৯৯-এ যোগাযোগ করা যায়। নম্বর ও সেবার প্রাপ্যতা পরিবর্তিত হতে পারে।',
+'বৈচিত্র্যময় খাবার, পর্যাপ্ত পানি, নিয়মিত ঘুম ও দৈনন্দিন চলাফেরা সুস্থতার সহায়ক। ব্যক্তিগত স্বাস্থ্য সমস্যায় চিকিৎসকের পরামর্শ নিন.'
+];document.getElementById('healthDetail').innerHTML=`<div class="panel"><h3>${health[i][0]}</h3><p class="muted">${texts[i]}</p><span class="pill">সাধারণ শিক্ষামূলক তথ্য</span></div>`}
+function womenPage(){app.innerHTML=head('নারী ও ব্যক্তিগত সুরক্ষা')+`<div class="grid">${[['নিরাপত্তা ও জরুরি সহায়তা','🛡️'],['স্বাস্থ্য ও বয়ঃসন্ধি শিক্ষা','🌸'],['মাসিক স্বাস্থ্য','🩷'],['সম্মতি ও ব্যক্তিগত সীমারেখা','🤝'],['হয়রানি থেকে সুরক্ষা','🚫'],['অনলাইন নিরাপত্তা','🔐'],['নিরাপদ যাতায়াত','🚌'],['আইনি ও সহায়তা প্রতিষ্ঠান','⚖️'],['মা ও নবজাতকের যত্ন','🤱'],['শিক্ষা ও কর্মসংস্থান','📚']].map((x,i)=>`<button class="tile" onclick="womenDetail(${i})"><span class="emoji">${x[1]}</span><b>${x[0]}</b></button>`).join('')}</div><div id="womenDetail"></div>`}
+function womenDetail(i){let a=[['নিরাপত্তা ও জরুরি সহায়তা','তাৎক্ষণিক বিপদে জনসমাগম/নিরাপদ স্থানে যান এবং বিশ্বস্ত প্রাপ্তবয়স্ককে জানান। জরুরি পরিস্থিতিতে ৯৯৯-এ কল করুন। একা ঝুঁকিপূর্ণ স্থানে যাবেন না।','জাতীয় জরুরি সেবা: 999','https://www.999.gov.bd/'],['স্বাস্থ্য ও বয়ঃসন্ধি শিক্ষা','বয়ঃসন্ধিতে শারীরিক ও মানসিক পরিবর্তন স্বাভাবিক। শরীরের পরিবর্তন, পরিচ্ছন্নতা, পুষ্টি ও স্বাস্থ্য নিয়ে নির্ভরযোগ্য স্বাস্থ্যকর্মী বা বিশ্বস্ত অভিভাবকের সঙ্গে কথা বলুন।','স্বাস্থ্য অধিদপ্তর','https://www.dghs.gov.bd/'],['মাসিক স্বাস্থ্য','পরিষ্কার ও উপযুক্ত মাসিক স্বাস্থ্যপণ্য ব্যবহার করুন; ব্যবহারের নিয়ম মেনে পরিবর্তন করুন এবং হাত পরিষ্কার রাখুন। তীব্র ব্যথা, অতিরিক্ত রক্তপাত বা দীর্ঘস্থায়ী সমস্যা হলে স্বাস্থ্যকর্মীর পরামর্শ নিন।','স্বাস্থ্য শিক্ষা','https://www.dghs.gov.bd/'],['সম্মতি ও ব্যক্তিগত সীমারেখা','নিজের ব্যক্তিগত সীমা নির্ধারণের অধিকার সবার আছে। সম্মতি স্পষ্ট, স্বেচ্ছায় এবং যেকোনো সময় প্রত্যাহারযোগ্য। কারও ছবি, বার্তা বা ব্যক্তিগত তথ্য অনুমতি ছাড়া শেয়ার করা উচিত নয়।','সহায়তা নম্বর: 109','https://mowca.gov.bd/'],['হয়রানি থেকে সুরক্ষা','হয়রানি হলে নিজেকে দায়ী করবেন না। নিরাপদ হলে বিশ্বস্ত প্রাপ্তবয়স্ক, শিক্ষক বা দায়িত্বশীল কর্তৃপক্ষকে জানান। ঘটনা নথিভুক্ত করার আগে নিজের নিরাপত্তাকে অগ্রাধিকার দিন।','নারী ও শিশু সহায়তা: 109','https://mowca.gov.bd/'],['অনলাইন নিরাপত্তা','OTP, পাসওয়ার্ড, ঠিকানা, স্কুলের তথ্য বা ব্যক্তিগত ছবি অপরিচিত কাউকে দেবেন না। সন্দেহজনক লিংক এড়িয়ে চলুন, অ্যাকাউন্টে শক্তিশালী পাসওয়ার্ড ও দুই-ধাপ যাচাই ব্যবহার করুন।','সাইবার নিরাপত্তা তথ্য','https://www.police.gov.bd/'],['নিরাপদ যাতায়াত','যাত্রার রুট ও আনুমানিক সময় বিশ্বস্ত ব্যক্তিকে জানান। সম্ভব হলে পরিচিত পরিবহন ও জনবহুল স্থান ব্যবহার করুন। জরুরি পরিস্থিতিতে ৯৯৯-এ কল করুন।','জাতীয় জরুরি সেবা: 999','https://www.999.gov.bd/'],['আইনি ও সহায়তা প্রতিষ্ঠান','আইনি সহায়তার জন্য সরকারি জাতীয় আইনগত সহায়তা হেল্পলাইন ১৬৪৩০-এ যোগাযোগ করা যায়। নারী ও শিশু সহায়তার জন্য ১০৯ নম্বরও রয়েছে। নম্বরের বর্তমান অবস্থা সরকারি উৎসে যাচাই করুন।','আইনি সহায়তা: 16430','https://nlaso.gov.bd/'],['মা ও নবজাতকের যত্ন','গর্ভাবস্থা ও প্রসব-পরবর্তী সময়ে নিয়মিত স্বাস্থ্যকেন্দ্রের পরামর্শ, নির্ধারিত পরীক্ষা, টিকা এবং নবজাতকের প্রয়োজনীয় পরিচর্যা গুরুত্বপূর্ণ। জরুরি লক্ষণ দেখা দিলে দ্রুত চিকিৎসা নিন।','স্বাস্থ্য অধিদপ্তর','https://www.dghs.gov.bd/'],['শিক্ষা ও কর্মসংস্থান','শিক্ষা, বৃত্তি, প্রশিক্ষণ ও চাকরির বিজ্ঞপ্তি সংশ্লিষ্ট প্রতিষ্ঠানের অফিসিয়াল সাইটে যাচাই করুন। চাকরি বা প্রশিক্ষণের নামে অগ্রিম টাকা বা গোপন তথ্য চাইলে সতর্ক থাকুন।','সরকারি তথ্য বাতায়ন','https://bangladesh.gov.bd/']];let x=a[i];document.getElementById('womenDetail').innerHTML=`<div class="panel"><h3>${['নিরাপত্তা ও জরুরি সহায়তা','স্বাস্থ্য ও বয়ঃসন্ধি শিক্ষা','মাসিক স্বাস্থ্য','সম্মতি ও ব্যক্তিগত সীমারেখা','হয়রানি থেকে সুরক্ষা','অনলাইন নিরাপত্তা','নিরাপদ যাতায়াত','আইনি ও সহায়তা প্রতিষ্ঠান','মা ও নবজাতকের যত্ন','শিক্ষা ও কর্মসংস্থান'][i]}</h3><p class="muted">${x[1]}</p><div class="row"><span class="pill">${x[2]}</span><button class="btn secondary" onclick="openLink('${x[3]}')">বিশ্বস্ত তথ্য ↗</button></div></div>`}
+
+function aiPage(){app.innerHTML=head('AI Assistant')+`<div class="panel"><h3>AI Assistant</h3><p class="muted">AI ব্যবহারের জন্য ইন্টারনেট প্রয়োজন।</p><button class="btn" onclick="openAI()">AI Assistant খুলুন ↗</button></div>`}
+function openAI(){location.href='https://bulbulhosseb.github.io/my-ai-school/'}
+function studentPage(){simplePage('শিক্ষার্থী কর্নার',[['পড়াশোনা ও শেখা','পাঠ্যবিষয় শেখার জন্য শিক্ষক ও নির্ভরযোগ্য শিক্ষাসামগ্রী ব্যবহার করুন।'],['বৃত্তি ও ভর্তি','প্রতিষ্ঠানের অফিসিয়াল বিজ্ঞপ্তি যাচাই করুন।'],['পরীক্ষা প্রস্তুতি','রুটিন, নোট ও অনুশীলন তালিকা তৈরি করুন।'],['দক্ষতা উন্নয়ন','ডিজিটাল দক্ষতা ও ভাষা শেখার সুযোগ খুঁজুন।']])}
+function jobsPage(){let j=[['সরকারি চাকরি — Teletalk','সরকারি নিয়োগ বিজ্ঞপ্তি ও আবেদন','https://alljobs.teletalk.com.bd/'],['বাংলাদেশ সরকারি কর্ম কমিশন (BPSC)','BCS ও অন্যান্য সরকারি নিয়োগ','https://bpsc.gov.bd/'],['সরকারি চাকরি — জাতীয় পোর্টাল','মন্ত্রণালয় ও অধিদপ্তরের বিজ্ঞপ্তি','https://bangladesh.gov.bd/'],['বেসরকারি চাকরি — Bdjobs','বিভিন্ন বেসরকারি প্রতিষ্ঠানের চাকরি','https://bdjobs.com/bn/defaultbn.asp'],['ব্যাংক চাকরি — বাংলাদেশ ব্যাংক','ব্যাংক নিয়োগ ও ই-রিক্রুটমেন্ট','https://erecruitment.bb.org.bd/'],['আন্তর্জাতিক সংস্থা','জাতিসংঘ ও অন্যান্য সংস্থার ক্যারিয়ার পেজে সরাসরি যাচাই করুন','https://careers.un.org/']];app.innerHTML=head('চাকরি ও ক্যারিয়ার')+`<div class="notice">চাকরির বিজ্ঞপ্তি ও শেষ তারিখ পরিবর্তিত হয়। আবেদন করার আগে মূল নিয়োগ বিজ্ঞপ্তি, যোগ্যতা, ফি ও আবেদনের শেষ সময় যাচাই করুন। চাকরির নামে ব্যক্তিগত নম্বরে টাকা পাঠাবেন না।</div>`+j.map(x=>`<div class="panel"><h3>${x[0]}</h3><p class="muted">${x[1]}</p><button class="btn" onclick="openLink('${x[2]}')">চাকরি দেখুন / আবেদন ↗</button></div>`).join('')+`<div class="panel"><h3>CV ও প্রস্তুতি</h3><p class="muted">CV-তে সত্য তথ্য দিন। পরীক্ষার সিলেবাস ও যোগ্যতা কেবল সংশ্লিষ্ট নিয়োগ বিজ্ঞপ্তি থেকে মিলিয়ে নিন।</p></div>`}
+function citizenPage(){simplePage('নাগরিক ও দৈনন্দিন সেবা',[['জাতীয় পরিচয়পত্র','NID সেবা: https://services.nidw.gov.bd/'],['জন্ম নিবন্ধন','জন্ম নিবন্ধন: https://bdris.gov.bd/'],['পাসপোর্ট','ই-পাসপোর্ট: https://www.epassport.gov.bd/'],['সরকারি সেবা','জাতীয় তথ্য বাতায়ন: https://bangladesh.gov.bd/'],['জরুরি সেবা','জরুরি প্রয়োজনে ৯৯৯; স্থানীয় নম্বর যাচাই করুন।']])}
+function businessPage(){simplePage('ব্যবসা ও সার্ভিস ডিরেক্টরি',[['স্থানীয় দোকান','এলাকা অনুযায়ী যাচাইকৃত দোকানের তথ্য পরে যুক্ত করা যাবে।'],['মেরামত ও কারিগরি সেবা','সেবা নেওয়ার আগে পরিচয়, মূল্য ও রিভিউ যাচাই করুন।'],['পরিবহন ও ডেলিভারি','প্রতিষ্ঠানের অফিসিয়াল যোগাযোগ ও শর্ত যাচাই করুন।'],['ব্যবসা যুক্ত করার আবেদন','পরিচয় ও ব্যবসার তথ্য যাচাই ছাড়া তালিকাভুক্ত করা হবে না।']])}
+function familyPage(){simplePage('পরিবার ও অভিভাবক কর্নার',[['শিশু নিরাপত্তা','শিশুর নিরাপত্তা, পরিচর্যা ও বয়সোপযোগী শিক্ষা বিষয়ে নির্ভরযোগ্য তথ্য নিন।'],['বয়স্কদের যত্ন','নিয়মিত স্বাস্থ্য পরীক্ষা ও নিরাপদ পরিবেশ নিশ্চিত করুন।'],['পারিবারিক বাজেট','হিসাবখাতায় পরিবারের আয়-ব্যয় লিখে রাখুন।'],['জরুরি প্রস্তুতি','জরুরি যোগাযোগ ও প্রয়োজনীয় কাগজপত্র নিরাপদে রাখুন।']])}
+function simplePage(title,items){app.innerHTML=head(title)+items.map(x=>`<div class="panel"><h3>${x[0]}</h3><p class="muted">${esc(x[1])}</p>${/^https?:/.test(x[1])?`<button class="btn secondary" onclick="openLink('${x[1].match(/https?:\/\/[^ ]+/)[0]}')">অফিসিয়াল সাইট খুলুন ↗</button>`:''}</div>`).join('')}
+function openLink(u){window.open(u,'_blank','noopener')}
+function notesPage(){app.innerHTML=head('নোট ও কাজের তালিকা')+`<div class="panel"><h3>নতুন নোট</h3><input id="nt" placeholder="নোটের শিরোনাম"><textarea id="nb" placeholder="এখানে লিখুন..."></textarea><button class="btn" onclick="addNote()">নোট সংরক্ষণ</button></div><div class="panel"><h3>কাজের তালিকা</h3><div class="row"><input id="todoText" placeholder="নতুন কাজ লিখুন" style="flex:1;min-width:160px"><button class="btn" onclick="addTodo()">যোগ</button></div><div id="todoList">${todoList()}</div></div><div class="panel"><h3>আমার নোট</h3><input id="noteSearch" placeholder="নোট খুঁজুন..." oninput="renderNotes(this.value)"><div id="noteList">${noteList()}</div></div>`}
+function addNote(){let title=val('nt'),body=val('nb');if(!title&&!body){toast('কিছু লিখুন');return}data.notes.unshift({id:Date.now(),title:title||'শিরোনামহীন নোট',body,date:new Date().toLocaleString('bn-BD'),pinned:false});save();notesPage()}
+function noteList(q=''){let arr=data.notes.filter(n=>(n.title+n.body).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>Number(b.pinned)-Number(a.pinned));return arr.length?arr.map(n=>`<div class="item"><strong>${esc(n.title)} ${n.pinned?'📌':''}</strong><p>${esc(n.body)}</p><p>${esc(n.date)}</p><div class="row"><button class="btn secondary" onclick="editNote(${n.id})">সম্পাদনা</button><button class="btn ghost" onclick="pinNote(${n.id})">${n.pinned?'আনপিন':'পিন'}</button><button class="btn danger" onclick="removeItem('notes',${n.id})">মুছুন</button></div></div>`).join(''):'<p class="muted">কোনো নোট নেই।</p>'}
+function renderNotes(q){document.getElementById('noteList').innerHTML=noteList(q)}
+function editNote(id){let n=data.notes.find(x=>x.id===id);if(!n)return;let t=prompt('নোটের শিরোনাম',n.title);if(t===null)return;let b=prompt('নোটের লেখা',n.body);if(b===null)return;n.title=t;n.body=b;save();notesPage()}
+function pinNote(id){let n=data.notes.find(x=>x.id===id);if(n){n.pinned=!n.pinned;save();notesPage()}}
+function addTodo(){let t=val('todoText');if(!t){toast('কাজের নাম লিখুন');return}data.todos.unshift({id:Date.now(),text:t,done:false});save();notesPage()}
+function todoList(){return data.todos.length?data.todos.map(t=>`<div class="item row"><input type="checkbox" style="width:auto;margin:0" ${t.done?'checked':''} onchange="toggleTodo(${t.id})"><span style="flex:1;${t.done?'text-decoration:line-through;color:#789':''}">${esc(t.text)}</span><button class="btn danger" onclick="removeItem('todos',${t.id})">মুছুন</button></div>`).join(''):'<p class="muted">কাজের তালিকা খালি।</p>'}
+function toggleTodo(id){let t=data.todos.find(x=>x.id===id);if(t){t.done=!t.done;save();notesPage()}}
+function ledgerPage(){let income=data.ledger.filter(x=>x.type==='আয়').reduce((s,x)=>s+x.amount,0),expense=data.ledger.filter(x=>x.type==='ব্যয়').reduce((s,x)=>s+x.amount,0);app.innerHTML=head('আমার হিসাবখাতা')+`<div class="grid"><div class="panel"><small class="muted">মোট আয়</small><h3>৳ ${income}</h3></div><div class="panel"><small class="muted">মোট ব্যয়</small><h3>৳ ${expense}</h3></div></div><div class="panel"><h3>নতুন হিসাব</h3><label>ধরন</label><select id="lt"><option>আয়</option><option>ব্যয়</option></select><label>ক্যাটাগরি</label><input id="lc" placeholder="যেমন: খাবার, যাতায়াত"><label>টাকার পরিমাণ</label><input id="la" type="number" min="0.01" step="0.01" placeholder="টাকা"><label>বিবরণ</label><input id="ld" placeholder="বিস্তারিত"><button class="btn" onclick="addLedger()">হিসাব সংরক্ষণ</button></div><div class="panel"><h3>লেনদেনের তালিকা</h3><div>${ledgerList()}</div></div>`}
+function addLedger(){let amount=Number(val('la')),cat=val('lc');if(!amount||amount<=0||!cat){toast('ক্যাটাগরি ও সঠিক টাকা লিখুন');return}data.ledger.unshift({id:Date.now(),type:val('lt'),category:cat,amount,desc:val('ld'),date:new Date().toLocaleDateString('bn-BD')});save();ledgerPage()}
+function ledgerList(){return data.ledger.length?data.ledger.map(x=>`<div class="item"><strong>${esc(x.type)} · ${esc(x.category)} · ৳${x.amount}</strong><p>${esc(x.desc)} · ${esc(x.date)}</p><button class="btn danger" onclick="removeItem('ledger',${x.id})">মুছুন</button></div>`).join(''):'<p class="muted">এখনো কোনো হিসাব নেই।</p>'}
+function aboutPage(){app.innerHTML=head('About / Our Team')+`<div class="panel"><h3>HeyU</h3><p class="muted">আপনার প্রয়োজনের এক ঠিকানা। মানুষের প্রয়োজনে, মানুষের পাশে।</p></div><div class="grid"><div class="panel"><div style="height:110px;background:#e5f3ef;border-radius:12px;display:grid;place-items:center;font-size:36px">👤</div><h3>Mohammad Bulbul Ahmed</h3><p class="muted">Founder & CEO</p><button class="btn secondary" onclick="openLink('https://www.facebook.com/Mohammadsheikh0')">Facebook</button></div><div class="panel"><div style="height:110px;background:#e5f3ef;border-radius:12px;display:grid;place-items:center;font-size:36px">👤</div><h3>Md Al Nishadul Momin Nasim</h3><p class="muted">Chairman</p><button class="btn secondary" onclick="openLink('https://www.facebook.com/AlNishadulMominNasim')">Facebook</button></div></div><div class="notice">আসল ছবি পরে যুক্ত করা হবে। এখানে কোনো নমুনা ব্যক্তির ছবি ব্যবহার করা হয়নি।</div>`}
+function settingsPage(){app.innerHTML=head('সেটিংস')+`<div class="panel"><h3>স্থানীয় প্রোফাইল</h3><label>নাম</label><input id="pn" value="${esc(data.profile.name)}" placeholder="তোমার নাম"><label>জেলা / এলাকা</label><input id="pa" value="${esc(data.profile.area)}" placeholder="জেলা বা এলাকা"><button class="btn" onclick="saveProfile()">সংরক্ষণ</button></div><div class="panel"><h3>ডেটা ব্যবস্থাপনা</h3><p class="muted">নোট, টু-ডু, হিসাব ও খসড়া এই ফোনের ব্রাউজারে সংরক্ষিত। ব্রাউজারের ডেটা মুছে ফেললে এগুলো হারাতে পারে।</p><button class="btn secondary" onclick="exportData()">ডেটা ব্যাকআপ ডাউনলোড</button><button class="btn danger" onclick="clearData()">সব স্থানীয় ডেটা মুছুন</button></div><div class="panel"><h3>অ্যাপের অবস্থা</h3><p class="muted">ইন্টারনেট: <b id="netStatus">${navigator.onLine?'সংযুক্ত':'অফলাইন'}</b></p><p class="muted">এই HTML সংস্করণে অনলাইন Firebase প্রকাশ/সিঙ্ক এখনো সংযুক্ত নয়।</p></div>`}
+function saveProfile(){data.profile.name=val('pn');data.profile.area=val('pa');save()}
+function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='HeyU-backup.json';a.click();URL.revokeObjectURL(a.href);toast('ব্যাকআপ তৈরি হয়েছে')}
+function clearData(){if(confirm('সব স্থানীয় নোট, হিসাব ও খসড়া মুছে যাবে। নিশ্চিত?')){data=JSON.parse(JSON.stringify(defaultData));save();settingsPage()}}
+function removeItem(type,id){if(!confirm('মুছে ফেলবেন?'))return;data[type]=data[type].filter(x=>x.id!==id);save();const page=type==='ledger'?'ledger':type==='blood'?'blood':type==='collegeUnits'?'collegeUnits':type==='bloodBanks'?'bloodBank':'notes';showPage(page)}
+function val(id){return (document.getElementById(id)?.value||'').trim()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+window.addEventListener('online',()=>{let e=document.getElementById('netStatus');if(e)e.textContent='সংযুক্ত';toast('ইন্টারনেট সংযুক্ত হয়েছে')});
+window.addEventListener('offline',()=>{let e=document.getElementById('netStatus');if(e)e.textContent='অফলাইন';toast('এখন অফলাইন মোডে আছেন')});
+document.addEventListener('contextmenu',e=>{if(!['INPUT','TEXTAREA'].includes(e.target.tagName))e.preventDefault()});
+document.addEventListener('copy',e=>{if(!['INPUT','TEXTAREA'].includes(document.activeElement?.tagName))e.preventDefault()});
+showPage('home');
 </script>
 </body>
 </html>
