@@ -55,7 +55,7 @@ import{getDatabase,ref,set,get,push,onValue,update,remove}from"https://www.gstat
 import{getStorage,ref as storageRef,uploadBytes,getDownloadURL}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
 
 /* Firebase Console > Project settings > Your apps থেকে apiKey বসাও। */
-const firebaseConfig={apiKey:"PASTE_YOUR_CURRENT_WEB_API_KEY_HERE",authDomain:"blood-network-9189f.firebaseapp.com",databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"blood-network-9189f",storageBucket:"blood-network-9189f.firebasestorage.app",messagingSenderId:"416408288099",appId:"1:416408288099:web:6042c5d1c4d1d79de53156"};
+const firebaseConfig={apiKey:"AIzaSyCF-CrooRbK7Q2Em9wC_eSoF9jQ1n4dcgE",authDomain:"blood-network-9189f.firebaseapp.com",databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"blood-network-9189f",storageBucket:"blood-network-9189f.firebasestorage.app",messagingSenderId:"416408288099",appId:"1:416408288099:web:6042c5d1c4d1d79de53156"};
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getDatabase(app),storage=getStorage(app);
 const $=id=>document.getElementById(id);let user=null,profile={},register=true,feedStop=null,currentProfileUid=null;
 function toast(t){const x=$("toast");x.textContent=t;x.classList.add("show");setTimeout(()=>x.classList.remove("show"),2400)}
