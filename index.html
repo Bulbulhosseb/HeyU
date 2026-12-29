@@ -220,7 +220,7 @@ async function sharePost(){if(navigator.share){try{await navigator.share({title:
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getDatabase,ref,set,get,push,onValue} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-const cfg={apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35p4",authDomain:"blood-network-9189f.firebaseapp.com",databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"blood-network-9189f",storageBucket:"blood-network-9189f.firebasestorage.app",messagingSenderId:"416408288099",appId:"1:416408288099:web:6042c5d1c4d1d79de53156"};
+const cfg={apiKey:"AIzaSyCF-CrooRbK7Q2Em9wC_eSoF9jQ1n4dcgE",authDomain:"blood-network-9189f.firebaseapp.com",databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"blood-network-9189f",storageBucket:"blood-network-9189f.firebasestorage.app",messagingSenderId:"416408288099",appId:"1:416408288099:web:6042c5d1c4d1d79de53156"};
 const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app);
 const el=id=>document.getElementById(id);let isRegister=true,activeUser=null,started=false;
 async function virtualEmail(n,p){
