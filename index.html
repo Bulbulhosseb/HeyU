@@ -2,456 +2,194 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#100b20">
-<title>HeyU — অনুভূতির গল্প, নতুন সংযোগ</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6e6ee">
+<title>HeyU — Social Feed</title>
 <style>
-:root {
- --bg:#100b20;--card:#211735;--primary:#6542b5;
- --secondary:#9878df;--text:#fff;--muted:#b9accd;
- --line:#38294e;--danger:#ff5c75;
+:root{
+  --pink:#f6e6ee;--lav:#eae4f5;--wine:#8f3155;--wine2:#a64d70;
+  --ink:#352b34;--muted:#82747f;--line:#eadfe7;--card:#fff;
+  --soft:#f8f1f6;--shadow:0 3px 14px rgba(93,54,78,.08);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);
- font-family:'Hind Siliguri',sans-serif}
-header{position:sticky;top:0;z-index:5;background:#160f28;
- padding:13px 16px;border-bottom:1px solid var(--line);
- display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:25px;font-weight:700;color:#c6aaff}
-button{border:0;cursor:pointer;font:inherit}
-.iconbtn{background:var(--card);color:white;border-radius:12px;padding:9px}
-main{max-width:650px;margin:auto;padding:14px 12px 95px}
-.screen{display:none}.screen.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);
- border-radius:17px;padding:15px;margin-bottom:13px}
-h2{font-size:21px;margin:5px 0 14px}
-input,textarea{width:100%;padding:12px;margin:7px 0;
- border:1px solid var(--line);border-radius:12px;
- background:#160f28;color:white;font:inherit;outline:none}
-textarea{min-height:105px;resize:vertical}
-.primary{background:linear-gradient(120deg,var(--primary),var(--secondary));
- color:white;padding:11px 18px;border-radius:12px;font-weight:600}
-.secondary{background:#382752;color:white;padding:10px 15px;border-radius:11px}
-.muted{color:var(--muted);font-size:13px}
-.posthead{display:flex;align-items:center;gap:10px}
-.avatar{width:39px;height:39px;border-radius:50%;background:var(--primary);
- display:grid;place-items:center;font-size:18px}
-.posttext{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.actions button{background:#352448;color:white;padding:7px 12px;border-radius:10px}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:10;
- background:#180f29;border-top:1px solid var(--line);
- display:flex;justify-content:space-around;padding:9px 3px;
- padding-bottom:max(9px,env(safe-area-inset-bottom))}
-.bottom button{background:none;color:var(--muted);font-size:12px;
- display:flex;flex-direction:column;align-items:center;gap:3px}
-.bottom button span{font-size:20px}
-.bottom button.selected{color:#c6aaff}
-.item{padding:12px 0;border-bottom:1px solid var(--line)}
-.hidden{display:none!important}
-.badge{background:var(--danger);border-radius:20px;padding:1px 7px;font-size:11px}
-#status{font-size:13px;color:var(--muted);margin:10px 0}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(145deg,var(--pink) 0%,#f1e5f1 48%,var(--lav) 100%);color:var(--ink);font-family:Inter,"Noto Sans Bengali","Hind Siliguri",system-ui,-apple-system,sans-serif}
+button{font:inherit;cursor:pointer}
+.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:rgba(255,255,255,.48);backdrop-filter:blur(16px);position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.65)}
+.brand{font-size:34px;font-weight:850;letter-spacing:-1.8px;color:var(--wine);line-height:1}
+.top-actions{display:flex;align-items:center;gap:10px}
+.round-btn{width:42px;height:42px;border:0;border-radius:50%;background:#f0d8e3;color:var(--wine);display:grid;place-items:center;transition:.18s}
+.round-btn:active{transform:scale(.94);background:#e9c6d7}
+.round-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav{height:58px;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(255,255,255,.72);backdrop-filter:blur(14px);position:sticky;top:76px;z-index:19;border-bottom:1px solid #ead9e3;box-shadow:0 3px 12px rgba(91,53,78,.05)}
+.nav button{border:0;background:transparent;color:#7e5368;display:flex;align-items:center;justify-content:center;position:relative;transition:.18s}
+.nav button svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav button.active{color:var(--wine)}
+.nav button.active:after{content:"";height:3px;background:var(--wine);position:absolute;bottom:0;left:14%;right:14%;border-radius:4px 4px 0 0}
+.nav button:active{background:#f8eaf1}
+main{width:100%;max-width:720px;margin:0 auto;padding:12px 0 40px}
+.stories{display:flex;gap:10px;overflow-x:auto;padding:4px 12px 14px;scrollbar-width:none}
+.stories::-webkit-scrollbar{display:none}
+.story{flex:0 0 112px;height:172px;border-radius:15px;overflow:hidden;position:relative;background:#e7d7e1;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.8)}
+.story img{width:100%;height:100%;object-fit:cover;display:block}
+.story:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(30,15,25,.58))}
+.story .story-name{position:absolute;bottom:10px;left:9px;right:7px;color:#fff;font-size:12px;font-weight:700;z-index:1;text-shadow:0 1px 4px #333}
+.story.create{background:linear-gradient(160deg,#fff 0%,#f4dce8 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--wine);gap:10px}
+.story.create:after{display:none}
+.create-avatar{width:68px;height:68px;border-radius:50%;background:#ead1df;display:grid;place-items:center;border:3px solid white;overflow:hidden}
+.create-avatar img{width:100%;height:100%;object-fit:cover}
+.plus{position:absolute;top:75px;left:calc(50% + 8px);width:28px;height:28px;border-radius:50%;background:var(--wine);color:white;border:2px solid white;display:grid;place-items:center;font-size:20px;line-height:1}
+.create-label{font-size:13px;font-weight:750;text-align:center;line-height:1.2}
+.composer{margin:0 0 10px;background:rgba(255,255,255,.9);padding:13px 14px;display:flex;gap:10px;align-items:center;border-top:1px solid white;border-bottom:1px solid #eadfe7}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:0 0 40px;background:#eadde5}
+.fake-input{height:40px;flex:1;border:1px solid #e8dce4;border-radius:24px;background:#fff;padding:0 15px;text-align:left;color:#877984;font-size:14px}
+.composer-tools{display:flex;gap:8px}
+.mini-tool{border:0;background:#f8edf3;color:var(--wine);width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.mini-tool svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2}
+.post{background:var(--card);margin:0 0 10px;padding:13px 0 0;border-top:1px solid rgba(255,255,255,.9);border-bottom:1px solid #e6dce4;box-shadow:var(--shadow)}
+.post-head{display:flex;align-items:center;padding:0 13px 10px;gap:10px}
+.post-head .avatar{width:40px;height:40px;flex-basis:40px}
+.identity{min-width:0;flex:1}
+.name{font-size:14px;font-weight:780;line-height:1.25;color:#332832}
+.meta{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;margin-top:3px}
+.meta svg{width:12px;height:12px;fill:currentColor;stroke:none}
+.head-actions{display:flex;gap:3px}
+.icon-btn{width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:#7e6675;display:grid;place-items:center}
+.icon-btn:hover,.icon-btn:active{background:#f7edf2;color:var(--wine)}
+.icon-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.post-text{font-size:14.5px;line-height:1.48;padding:0 13px 11px;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-media{width:100%;background:#f1eaf0;overflow:hidden;line-height:0}
+.post-media img,.post-media video{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#f4edf2}
+.stats{height:42px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;color:#806e7a;font-size:12px}
+.reactions{display:flex;align-items:center;gap:5px}
+.reaction-icons{display:flex;align-items:center}
+.reaction{width:21px;height:21px;border-radius:50%;border:2px solid white;display:grid;place-items:center;font-size:11px;margin-left:-4px}
+.reaction:first-child{margin-left:0}
+.like-r{background:#3994e8;color:#fff}.love-r{background:#e75b78;color:#fff}.care-r{background:#f4b64b;color:#fff}
+.stat-right{display:flex;gap:12px}
+.actionbar{height:48px;border-top:1px solid #eee5eb;display:grid;grid-template-columns:repeat(3,1fr);margin:0 8px}
+.actionbar button{border:0;background:transparent;color:#79566a;display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:650;position:relative;border-radius:7px;transition:.16s}
+.actionbar button+button:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:1px;background:#eee5eb}
+.actionbar button svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.actionbar button:hover,.actionbar button:active{background:#f9eff4;color:var(--wine)}
+.actionbar button.liked{color:#3289d8}
+.comment-box{display:none;padding:10px 13px;border-top:1px solid #f0e7ed;gap:8px}
+.comment-box.show{display:flex}
+.comment-box input{min-width:0;flex:1;border:1px solid #e9dce5;border-radius:20px;padding:9px 13px;outline:none;font-size:13px}
+.comment-box button{border:0;border-radius:18px;background:var(--wine);color:white;padding:0 13px;font-size:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#4a3542;color:white;padding:10px 16px;border-radius:24px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 5px 20px #55334933}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(min-width:721px){
+ body{padding-bottom:20px}
+ .topbar{padding:0 max(18px,calc((100vw - 720px)/2))}
+ .nav{padding:0 max(0px,calc((100vw - 720px)/2))}
+ main{padding-top:16px}
+ .post,.composer{border-radius:12px;border:1px solid #eadfe7;margin-left:8px;margin-right:8px;overflow:hidden}
+ .stories{padding-left:8px;padding-right:8px}
+}
+@media(max-width:380px){
+ .topbar{height:68px;padding:0 13px}.brand{font-size:30px}.round-btn{width:38px;height:38px}
+ .nav{top:68px;height:54px}.story{flex-basis:103px;height:160px}
+ .post-text{font-size:14px}.actionbar button{font-size:12px;gap:5px}
+}
 </style>
 </head>
 <body>
-<header>
- <div class="logo">HeyU ✦</div>
- <div>
-  <button class="iconbtn" onclick="show('notifications')">♧</button>
-  <button class="iconbtn" onclick="show('search')">⌕</button>
- </div>
+<header class="topbar">
+  <div class="brand">HeyU</div>
+  <div class="top-actions">
+    <button class="round-btn" aria-label="Create post" onclick="toast('নতুন পোস্ট তৈরি করুন')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button class="round-btn" aria-label="Search" onclick="toast('সার্চ খুলছে')"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg></button>
+    <button class="round-btn" aria-label="Messenger" onclick="toast('ইনবক্স খুলছে')"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.7 13.7L3.5 21l4.5-1.6A9 9 0 1 0 12 3Z"/><path d="m7.5 14 4-4 2.5 2 3-3-4 5-2.5-2z"/></svg></button>
+  </div>
 </header>
-
-<main>
-<section id="feed" class="screen active">
- <h2>তোমার Feed</h2>
- <div class="card">
-  <div id="welcome" class="muted">HeyU কমিউনিটিতে স্বাগতম</div>
-  <textarea id="postText" placeholder="মনের কথা লিখো..."></textarea>
-  <button class="primary" onclick="createPost()">পোস্ট করো</button>
- </div>
- <div id="feedList"><p class="muted">পোস্ট লোড হচ্ছে...</p></div>
-</section>
-
-<section id="post" class="screen">
- <h2>নতুন পোস্ট</h2>
- <div class="card">
-  <textarea id="newPost" placeholder="তোমার অনুভূতি লিখো..."></textarea>
-  <button class="primary" onclick="createPostFromPage()">প্রকাশ করো</button>
- </div>
-</section>
-
-<section id="friends" class="screen">
- <h2>বন্ধুরা</h2>
- <div class="card">
-  <h3>Friend Requests</h3>
-  <div id="requests" class="muted">লগইন করার পর অনুরোধ দেখা যাবে।</div>
- </div>
- <div class="card">
-  <h3>বন্ধু খুঁজো</h3>
-  <input id="friendSearch" placeholder="নাম লিখে খুঁজুন">
-  <button class="primary" onclick="searchPeople()">খুঁজুন</button>
-  <div id="people"></div>
- </div>
- <div class="card">
-  <h3>আমার বন্ধুরা</h3>
-  <div id="friendList"></div>
- </div>
-</section>
-
-<section id="inbox" class="screen">
- <h2>Inbox</h2>
- <div id="inboxList" class="card">লগইন করার পর ইনবক্স দেখা যাবে।</div>
- <div id="chatArea" class="card hidden">
-  <h3 id="chatName">Chat</h3>
-  <div id="messages"></div>
-  <input id="messageText" placeholder="মেসেজ লিখো...">
-  <button class="primary" onclick="sendMessage()">পাঠাও</button>
- </div>
-</section>
-
-<section id="notifications" class="screen">
- <h2>Notifications</h2>
- <div class="card" id="notificationList">কোনো নোটিফিকেশন নেই।</div>
-</section>
-
-<section id="search" class="screen">
- <h2>Search</h2>
- <input id="searchText" placeholder="পোস্ট বা মানুষ খুঁজুন">
- <button class="primary" onclick="searchPosts()">Search</button>
- <div id="searchResults"></div>
-</section>
-
-<section id="profile" class="screen">
- <h2>আমার Profile</h2>
- <div class="card">
-  <div class="avatar">👤</div>
-  <h3 id="profileName">Guest</h3>
-  <p id="profileAddress" class="muted"></p>
-  <input id="editName" placeholder="নতুন নাম">
-  <input id="editAddress" placeholder="জেলা / উপজেলা">
-  <button class="primary" onclick="updateProfile()">Save Profile</button>
- </div>
-</section>
-
-<section id="settings" class="screen">
- <h2>Settings</h2>
- <div class="card">
-  <h3>Account</h3>
-  <p id="accountInfo" class="muted">লগইন করা নেই</p>
-  <button class="secondary" onclick="logout()">Logout</button>
- </div>
- <div class="card">
-  <h3>HeyU About</h3>
-  <p>HeyU — অনুভূতির গল্প, নতুন সংযোগ।</p>
-  <p class="muted">Founder & CEO: Mohammad Bulbul Ahmed</p>
- </div>
-</section>
-
-<section id="auth" class="screen">
- <h2>HeyU Account</h2>
- <div class="card">
-  <input id="authName" placeholder="তোমার নাম">
-  <input id="authAddress" placeholder="জেলা / উপজেলা">
-  <input id="authPassword" type="password" placeholder="Password">
-  <button class="primary" onclick="register()">নতুন অ্যাকাউন্ট</button>
-  <button class="secondary" onclick="login()">Login</button>
-  <p id="authMessage" class="muted"></p>
- </div>
-</section>
-</main>
-
-<nav class="bottom">
- <button class="selected" onclick="show('feed',this)"><span>⌂</span>Feed</button>
- <button onclick="show('post',this)"><span>＋</span>Post</button>
- <button onclick="show('inbox',this)"><span>✉</span>Inbox</button>
- <button onclick="show('friends',this)"><span>♧</span>Friends</button>
- <button onclick="show('profile',this)"><span>◉</span>Profile</button>
- <button onclick="show('settings',this)"><span>⚙</span>Menu</button>
+<nav class="nav" aria-label="Main navigation">
+  <button class="active" aria-label="Home" onclick="setTab(this,'হোম')"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></button>
+  <button aria-label="Video" onclick="setTab(this,'ভিডিও')"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></button>
+  <button aria-label="Friends" onclick="setTab(this,'বন্ধু')"><svg viewBox="0 0 24 24"><path d="M16 20v-1.5a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4V20"/><circle cx="9" cy="7" r="4"/><path d="M22 20v-1.5a4 4 0 0 0-3-3.87M16 3.2a4 4 0 0 1 0 7.6"/></svg></button>
+  <button aria-label="Notifications" onclick="setTab(this,'নোটিফিকেশন')"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></button>
+  <button aria-label="Menu" onclick="setTab(this,'মেনু')"><svg viewBox="0 0 24 24"><circle cx="5" cy="6" r="1.5"/><circle cx="12" cy="6" r="1.5"/><circle cx="19" cy="6" r="1.5"/><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/><circle cx="5" cy="18" r="1.5"/><circle cx="12" cy="18" r="1.5"/><circle cx="19" cy="18" r="1.5"/></svg></button>
 </nav>
+<main>
+  <section class="stories" aria-label="Stories">
+    <div class="story create">
+      <div class="create-avatar"><img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=180&auto=format&fit=crop" alt="Your profile"></div>
+      <span class="plus">+</span><div class="create-label">Create<br>Story</div>
+    </div>
+    <div class="story"><img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=400&auto=format&fit=crop" alt="Story"><span class="story-name">Nusrat</span></div>
+    <div class="story"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=400&auto=format&fit=crop" alt="Story"><span class="story-name">Mim Akter</span></div>
+    <div class="story"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop" alt="Story"><span class="story-name">Sajid</span></div>
+    <div class="story"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf3770a5?w=400&auto=format&fit=crop" alt="Story"><span class="story-name">Rafi</span></div>
+  </section>
 
-<script type="module">
-import {initializeApp} from
- "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {
- getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
- signInWithEmailAndPassword,signOut
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {
- getDatabase,ref,push,set,get,update,onValue,query,orderByChild,limitToLast
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+  <section class="composer">
+    <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop" alt="Profile">
+    <button class="fake-input" onclick="toast('পোস্ট লেখার প্যানেল খুলবে')">What's on your mind?</button>
+    <div class="composer-tools">
+      <button class="mini-tool" aria-label="Photo" onclick="toast('ছবি যোগ করুন')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></button>
+    </div>
+  </section>
 
-const firebaseConfig={
- apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35aP4",
- authDomain:"blood-network-9189f.firebaseapp.com",
- databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",
- projectId:"blood-network-9189f",
- storageBucket:"blood-network-9189f.firebasestorage.app",
- messagingSenderId:"416408288099",
- appId:"1:416408288099:web:6042c5d1c4d1d79de53156"
-};
+  <article class="post">
+    <div class="post-head">
+      <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=120&auto=format&fit=crop" alt="Nusrat Jahan">
+      <div class="identity"><div class="name">Nusrat Jahan</div><div class="meta">1h · <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1 17.9A8 8 0 0 1 4 12a7.9 7.9 0 0 1 .6-3l4.9 4.9v1a2 2 0 0 0 2 2Zm6.9-2.5a2 2 0 0 0-1.9-1.4h-1v-3a1 1 0 0 0-1-1H8V10h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4A8 8 0 0 1 17.9 17.4Z"/></svg></div></div>
+      <div class="head-actions"><button class="icon-btn" aria-label="More" onclick="toast('আরও অপশন')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button class="icon-btn" aria-label="Hide post" onclick="this.closest('.post').style.display='none'"><svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+    </div>
+    <div class="post-text">আজকের দিনটা দারুণ কাটলো! নতুন কিছু মানুষের সঙ্গে পরিচয়, অনেক গল্প আর সুন্দর কিছু মুহূর্ত। 💗</div>
+    <div class="post-media"><img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&auto=format&fit=crop" alt="Friends spending time together"></div>
+    <div class="stats"><div class="reactions"><div class="reaction-icons"><span class="reaction like-r">👍</span><span class="reaction love-r">♥</span><span class="reaction care-r">🥰</span></div><span class="like-count">1.6K</span></div><div class="stat-right"><span>23 comments</span><span>8 shares</span></div></div>
+    <div class="actionbar">
+      <button class="like-button" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-1 7a2 2 0 0 1-2 2H7"/></svg>Like</button>
+      <button onclick="toggleComments(this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Comment</button>
+      <button onclick="sharePost()"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
+    </div>
+    <div class="comment-box"><input placeholder="Write a comment..." aria-label="Write a comment"><button onclick="sendComment(this)">Send</button></div>
+  </article>
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
-let currentUser=null,profile={},activeChat=null,chatListener=null;
+  <article class="post">
+    <div class="post-head">
+      <img class="avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&auto=format&fit=crop" alt="Sajid Hasan">
+      <div class="identity"><div class="name">Sajid Hasan</div><div class="meta">3h · <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1 17.9A8 8 0 0 1 4 12a7.9 7.9 0 0 1 .6-3l4.9 4.9v1a2 2 0 0 0 2 2Zm6.9-2.5a2 2 0 0 0-1.9-1.4h-1v-3a1 1 0 0 0-1-1H8V10h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4A8 8 0 0 1 17.9 17.4Z"/></svg></div></div>
+      <div class="head-actions"><button class="icon-btn" aria-label="More" onclick="toast('আরও অপশন')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button class="icon-btn" aria-label="Hide post" onclick="this.closest('.post').style.display='none'"><svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+    </div>
+    <div class="post-text">ছোট ছোট মুহূর্তগুলোই একসময় সবচেয়ে সুন্দর স্মৃতি হয়ে থাকে। নিজের মানুষগুলোর সঙ্গে সময় কাটান। 🌿</div>
+    <div class="post-media"><img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=1200&auto=format&fit=crop" alt="Outdoor gathering"></div>
+    <div class="stats"><div class="reactions"><div class="reaction-icons"><span class="reaction like-r">👍</span><span class="reaction love-r">♥</span></div><span class="like-count">842</span></div><div class="stat-right"><span>41 comments</span><span>12 shares</span></div></div>
+    <div class="actionbar">
+      <button class="like-button" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-1 7a2 2 0 0 1-2 2H7"/></svg>Like</button>
+      <button onclick="toggleComments(this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Comment</button>
+      <button onclick="sharePost()"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
+    </div>
+    <div class="comment-box"><input placeholder="Write a comment..." aria-label="Write a comment"><button onclick="sendComment(this)">Send</button></div>
+  </article>
 
-window.show=(id,btn)=>{
- document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.bottom button').forEach(x=>x.classList.remove('selected'));
- if(btn)btn.classList.add('selected');
-};
-
-function msg(text){document.getElementById('status')?.remove();
- const p=document.createElement('p');p.id='status';p.textContent=text;
- document.querySelector('main').prepend(p);
-}
-
-const safe=(s)=>String(s??'').replace(/[&<>"']/g,c=>({
- '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-
-function usernameEmail(name){
- return name.trim().toLowerCase().replace(/\s+/g,'')+'@login.heyu.app';
-}
-
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- if(!user){show('feed');document.getElementById('welcome').textContent='অ্যাকাউন্ট ব্যবহার করতে Login করো';return;}
- try{
-  const snap=await get(ref(db,'profiles/'+user.uid));
-  profile=snap.val()||{};
-  document.getElementById('welcome').textContent='স্বাগতম, '+(profile.displayName||'HeyU User');
-  document.getElementById('profileName').textContent=profile.displayName||'HeyU User';
-  document.getElementById('profileAddress').textContent=profile.address||'';
-  document.getElementById('accountInfo').textContent=profile.displayName||user.email;
-  loadFeed();loadRequests();loadFriends();loadNotifications();loadInbox();
- }catch(e){msg('Firebase Error: '+e.message);}
-});
-
-window.register=async()=>{
- const name=document.getElementById('authName').value.trim();
- const address=document.getElementById('authAddress').value.trim();
- const password=document.getElementById('authPassword').value;
- if(name.length<2||password.length<6){alert('নাম অন্তত ২ অক্ষর ও Password অন্তত ৬ অক্ষর হতে হবে।');return;}
- try{
-  const email=usernameEmail(name);
-  const cred=await createUserWithEmailAndPassword(auth,email,password);
-  await set(ref(db,'profiles/'+cred.user.uid),{
-   displayName:name,nameKey:name.toLowerCase(),address,
-   createdAt:Date.now(),updatedAt:Date.now()
-  });
-  alert('Account তৈরি হয়েছে');
- }catch(e){alert(e.message);}
-};
-
-window.login=async()=>{
- const name=document.getElementById('authName').value.trim();
- const password=document.getElementById('authPassword').value;
- try{await signInWithEmailAndPassword(auth,usernameEmail(name),password);}
- catch(e){alert(e.message);}
-};
-
-window.logout=async()=>{await signOut(auth);location.reload();};
-
-window.createPost=async()=>{
- const text=document.getElementById('postText').value.trim();
- if(!currentUser)return alert('আগে Login করো');
- if(text.length<3)return alert('আরও কিছু লিখো');
- try{
-  const p=push(ref(db,'confessions'));
-  await set(p,{uid:currentUser.uid,displayName:profile.displayName||'HeyU User',
-   text,createdAt:Date.now(),likes:0,type:'text'});
-  document.getElementById('postText').value='';
- }catch(e){alert('Post হয়নি: '+e.message);}
-};
-window.createPostFromPage=()=>{
- document.getElementById('postText').value=document.getElementById('newPost').value;
- createPost();document.getElementById('newPost').value='';
-};
-
-function loadFeed(){
- const q=query(ref(db,'confessions'),orderByChild('createdAt'),limitToLast(100));
- onValue(q,s=>{
-  const list=document.getElementById('feedList');list.innerHTML='';
-  const posts=[];
-  s.forEach(x=>posts.push({id:x.key,...x.val()}));
-  posts.reverse().forEach(p=>{
-   const div=document.createElement('div');div.className='card';
-   div.innerHTML=`<div class="posthead"><div class="avatar">👤</div>
-   <div><b>${safe(p.displayName)}</b><div class="muted">${new Date(p.createdAt||0).toLocaleString('bn-BD')}</div></div></div>
-   <p class="posttext">${safe(p.text)}</p>
-   <div class="actions"><button data-like="${safe(p.id)}">♥ ${Number(p.likes)||0}</button>
-   <button data-comment="${safe(p.id)}">Comment</button>
-   ${p.uid===currentUser.uid?`<button data-delete="${safe(p.id)}">Delete</button>`:''}</div>
-   <div id="comments-${safe(p.id)}"></div>
-   <div><input id="comment-${safe(p.id)}" placeholder="কমেন্ট লিখুন">
-   <button class="secondary" data-sendcomment="${safe(p.id)}">পাঠাও</button></div>`;
-   list.appendChild(div);
-   loadComments(p.id);
-  });
-  if(!posts.length)list.innerHTML='<p class="muted">এখনো কোনো পোস্ট নেই।</p>';
- });
-}
-
-document.addEventListener('click',async e=>{
- const b=e.target.closest('button');if(!b)return;
- if(b.dataset.like){
-  const id=b.dataset.like;
-  if(!currentUser)return alert('Login করো');
-  const likesRef=ref(db,`confessions/${id}/likes`);
-  const s=await get(likesRef);await set(likesRef,(Number(s.val())||0)+1);
- }
- if(b.dataset.delete){
-  const id=b.dataset.delete;
-  if(!currentUser)return;
-  if(confirm('পোস্ট মুছবে?'))await set(ref(db,'confessions/'+id),null);
- }
- if(b.dataset.sendcomment){
-  const id=b.dataset.sendcomment;
-  const input=document.getElementById('comment-'+id);
-  const text=input.value.trim();if(!text||!currentUser)return;
-  const c=push(ref(db,`confessions/${id}/comments`));
-  await set(c,{uid:currentUser.uid,name:profile.displayName||'User',text,createdAt:Date.now()});
-  input.value='';
- }
-});
-
-function loadComments(id){
- onValue(ref(db,`confessions/${id}/comments`),s=>{
-  const el=document.getElementById('comments-'+id);if(!el)return;
-  el.innerHTML='';
-  s.forEach(c=>{
-   const v=c.val();const p=document.createElement('p');
-   p.className='muted';p.textContent=(v.name||'User')+': '+(v.text||'');
-   el.appendChild(p);
-  });
- });
-}
-
-window.searchPeople=async()=>{
- if(!currentUser)return;
- const term=document.getElementById('friendSearch').value.trim().toLowerCase();
- const box=document.getElementById('people');box.innerHTML='';
- const s=await get(ref(db,'profiles'));
- s.forEach(x=>{
-  const v=x.val();if(x.key!==currentUser.uid&&(v.nameKey||'').includes(term)){
-   const d=document.createElement('div');d.className='item';
-   d.innerHTML=`<b>${safe(v.displayName)}</b> <button class="secondary">Request</button>`;
-   d.querySelector('button').onclick=()=>sendRequest(x.key);
-   box.appendChild(d);
-  }
- });
-};
-
-async function sendRequest(uid){
- if(!currentUser)return;
- const updates={};
- updates[`friendRequests/${uid}/${currentUser.uid}`]={
-  uid:currentUser.uid,name:profile.displayName||'User',createdAt:Date.now()
- };
- updates[`friendRequestsSent/${currentUser.uid}/${uid}`]=true;
- try{await update(ref(db),updates);alert('Request পাঠানো হয়েছে');}
- catch(e){alert(e.message);}
-}
-
-function loadRequests(){
- onValue(ref(db,'friendRequests/'+currentUser.uid),s=>{
-  const el=document.getElementById('requests');el.innerHTML='';
-  s.forEach(x=>{
-   const v=x.val(),d=document.createElement('div');d.className='item';
-   d.textContent=v.name||'New request ';
-   const b=document.createElement('button');b.className='secondary';b.textContent='Accept';
-   b.onclick=()=>acceptRequest(x.key);d.appendChild(b);el.appendChild(d);
-  });
- });
-}
-
-async function acceptRequest(uid){
- const updates={};
- updates[`friends/${currentUser.uid}/${uid}`]=true;
- updates[`friends/${uid}/${currentUser.uid}`]=true;
- updates[`friendRequests/${currentUser.uid}/${uid}`]=null;
- updates[`friendRequestsSent/${uid}/${currentUser.uid}`]=null;
- try{await update(ref(db),updates);alert('Friend added');}
- catch(e){alert(e.message);}
-}
-
-function loadFriends(){
- onValue(ref(db,'friends/'+currentUser.uid),async s=>{
-  const el=document.getElementById('friendList');el.innerHTML='';
-  for(const x of Object.keys(s.val()||{})){
-   const p=await get(ref(db,'profiles/'+x));
-   const d=document.createElement('div');d.className='item';
-   d.textContent=p.val()?.displayName||'Friend';
-   const b=document.createElement('button');b.className='secondary';b.textContent='Message';
-   b.onclick=()=>openChat(x,p.val()?.displayName||'Friend');
-   d.appendChild(b);el.appendChild(d);
-  }
- });
-}
-
-function pair(a,b){return [a,b].sort().join('_');}
-function openChat(uid,name){
- if(!currentUser)return;
- activeChat=pair(currentUser.uid,uid);
- document.getElementById('chatName').textContent=name;
- document.getElementById('chatArea').classList.remove('hidden');
- if(chatListener)chatListener();
- chatListener=onValue(ref(db,'privateChats/'+activeChat+'/messages'),s=>{
-  const el=document.getElementById('messages');el.innerHTML='';
-  s.forEach(x=>{
-   const v=x.val(),p=document.createElement('p');
-   p.textContent=(v.uid===currentUser.uid?'তুমি: ':'সে: ')+(v.text||'');
-   el.appendChild(p);
-  });
- });
- show('inbox');
-}
-window.sendMessage=async()=>{
- const text=document.getElementById('messageText').value.trim();
- if(!text||!activeChat)return;
- const m=push(ref(db,'privateChats/'+activeChat+'/messages'));
- try{await set(m,{uid:currentUser.uid,text,createdAt:Date.now()});
- document.getElementById('messageText').value='';}
- catch(e){alert(e.message);}
-};
-
-function loadInbox(){
- document.getElementById('inboxList').textContent='বন্ধু তালিকা থেকে Message চাপলে Chat খুলবে।';
-}
-function loadNotifications(){
- onValue(ref(db,'notifications/'+currentUser.uid),s=>{
-  const el=document.getElementById('notificationList');el.innerHTML='';
-  s.forEach(x=>{
-   const p=document.createElement('div');p.className='item';
-   p.textContent=x.val()?.text||'Notification';el.appendChild(p);
-  });
-  if(!s.exists())el.textContent='কোনো নোটিফিকেশন নেই।';
- });
-}
-
-window.updateProfile=async()=>{
- if(!currentUser)return;
- const name=document.getElementById('editName').value.trim();
- const address=document.getElementById('editAddress').value.trim();
- if(name.length<2)return alert('নাম সঠিকভাবে লিখো');
- try{
-  await update(ref(db,'profiles/'+currentUser.uid),{
-   displayName:name,nameKey:name.toLowerCase(),address,updatedAt:Date.now()
-  });alert('Profile updated');
- }catch(e){alert(e.message);}
-};
-window.searchPosts=async()=>{
- const term=document.getElementById('searchText').value.toLowerCase();
- const s=await get(ref(db,'confessions'));const el=document.getElementById('searchResults');
- el.innerHTML='';
- s.forEach(x=>{const v=x.val();if((v.text||'').toLowerCase().includes(term)){
-  const p=document.createElement('p');p.textContent=v.displayName+': '+v.text;el.appendChild(p);
- }});
-};
+  <article class="post">
+    <div class="post-head">
+      <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop" alt="Mim Akter">
+      <div class="identity"><div class="name">Mim Akter</div><div class="meta">Yesterday · <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm-1 17.9A8 8 0 0 1 4 12a7.9 7.9 0 0 1 .6-3l4.9 4.9v1a2 2 0 0 0 2 2Zm6.9-2.5a2 2 0 0 0-1.9-1.4h-1v-3a1 1 0 0 0-1-1H8V10h2a1 1 0 0 0 1-1V7h2a2 2 0 0 0 2-2v-.4A8 8 0 0 1 17.9 17.4Z"/></svg></div></div>
+      <div class="head-actions"><button class="icon-btn" aria-label="More" onclick="toast('আরও অপশন')"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button class="icon-btn" aria-label="Hide post" onclick="this.closest('.post').style.display='none'"><svg viewBox="0 0 24 24"><path d="m18 6-12 12M6 6l12 12"/></svg></button></div>
+    </div>
+    <div class="post-text">একটু ভালো থাকা, একটু নিজের জন্য সময়—এটুকুই অনেক। সবাই ভালো থাকুন। ✨</div>
+    <div class="post-media"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=1200&auto=format&fit=crop" alt="Peaceful nature landscape"></div>
+    <div class="stats"><div class="reactions"><div class="reaction-icons"><span class="reaction like-r">👍</span><span class="reaction love-r">♥</span><span class="reaction care-r">🥰</span></div><span class="like-count">2.1K</span></div><div class="stat-right"><span>67 comments</span><span>19 shares</span></div></div>
+    <div class="actionbar">
+      <button class="like-button" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-1 7a2 2 0 0 1-2 2H7"/></svg>Like</button>
+      <button onclick="toggleComments(this)"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Comment</button>
+      <button onclick="sharePost()"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
+    </div>
+    <div class="comment-box"><input placeholder="Write a comment..." aria-label="Write a comment"><button onclick="sendComment(this)">Send</button></div>
+  </article>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+let toastTimer;
+function toast(message){const el=document.getElementById('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),1900)}
+function setTab(button,label){document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));button.classList.add('active');if(label!=='হোম')toast(label+' বিভাগটি UI demo-তে দেখানো হয়েছে')}
+function toggleLike(button){const active=button.classList.toggle('liked');button.innerHTML='<svg viewBox="0 0 24 24"><path d="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3Zm0 0 5-8c2 0 3 2 2 4l-1 4h6a2 2 0 0 1 2 2l-1 7a2 2 0 0 1-2 2H7"/></svg>'+(active?'Liked':'Like')}
+function toggleComments(button){const box=button.closest('.post').querySelector('.comment-box');box.classList.toggle('show');if(box.classList.contains('show'))box.querySelector('input').focus()}
+function sendComment(button){const input=button.parentElement.querySelector('input');if(!input.value.trim()){toast('কমেন্ট লিখুন');return}toast('ডেমো: কমেন্ট যোগ হয়েছে');input.value=''}
+async function sharePost(){if(navigator.share){try{await navigator.share({title:'HeyU Post',text:'HeyU-তে এই পোস্টটি দেখুন'});}catch(e){}}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>toast('লিংক কপি হয়েছে')).catch(()=>toast('শেয়ার অপশন'));}else toast('শেয়ার অপশন')}
 </script>
 </body>
 </html>
