@@ -96,7 +96,7 @@ main{width:100%;max-width:720px;margin:0 auto;padding:12px 0 40px}
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">HeyU</div>
+  <div class="brand">HeyU</div><div id="fbUser"></div>
   <div class="top-actions">
     <button class="round-btn" aria-label="Create post" onclick="toast('নতুন পোস্ট তৈরি করুন')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
     <button class="round-btn" aria-label="Search" onclick="toast('সার্চ খুলছে')"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16.2 16.2 5 5"/></svg></button>
@@ -122,9 +122,9 @@ main{width:100%;max-width:720px;margin:0 auto;padding:12px 0 40px}
     <div class="story"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf3770a5?w=400&auto=format&fit=crop" alt="Story"><span class="story-name">Rafi</span></div>
   </section>
 
-  <section class="composer">
+  <div id="fbStatus">Firebase সংযোগ হচ্ছে…</div><section id="fbPostBox"><textarea id="fbPostText" placeholder="তোমার মনের কথা লিখো…"></textarea><button id="fbPublish" type="button">পোস্ট প্রকাশ</button><button id="fbClose" type="button">বন্ধ</button></section><section class="composer">
     <img class="avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&auto=format&fit=crop" alt="Profile">
-    <button class="fake-input" onclick="toast('পোস্ট লেখার প্যানেল খুলবে')">What's on your mind?</button>
+    <button class="fake-input" onclick="document.getElementById('fbPostBox').style.display='block'">What's on your mind?</button>
     <div class="composer-tools">
       <button class="mini-tool" aria-label="Photo" onclick="toast('ছবি যোগ করুন')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m21 15-5-5L5 20"/></svg></button>
     </div>
@@ -190,6 +190,106 @@ function toggleLike(button){const active=button.classList.toggle('liked');button
 function toggleComments(button){const box=button.closest('.post').querySelector('.comment-box');box.classList.toggle('show');if(box.classList.contains('show'))box.querySelector('input').focus()}
 function sendComment(button){const input=button.parentElement.querySelector('input');if(!input.value.trim()){toast('কমেন্ট লিখুন');return}toast('ডেমো: কমেন্ট যোগ হয়েছে');input.value=''}
 async function sharePost(){if(navigator.share){try{await navigator.share({title:'HeyU Post',text:'HeyU-তে এই পোস্টটি দেখুন'});}catch(e){}}else if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>toast('লিংক কপি হয়েছে')).catch(()=>toast('শেয়ার অপশন'));}else toast('শেয়ার অপশন')}
+</script>
+
+<style>
+#authGate{position:fixed;inset:0;z-index:999;background:linear-gradient(145deg,#f6e6ee,#eae4f5);display:grid;place-items:center;padding:18px}
+.authCard{width:min(100%,390px);background:white;border-radius:20px;padding:24px;box-shadow:0 12px 40px #59384b20}
+.authCard h2{color:#8f3155;margin:0 0 6px}.authCard p{font-size:13px;color:#82747f}
+.authCard input{width:100%;height:45px;border:1px solid #eadfe7;border-radius:10px;padding:0 12px;margin:6px 0;font:inherit}
+.authCard button{width:100%;height:44px;border:0;border-radius:10px;background:#8f3155;color:white;margin-top:9px;font-weight:700}
+.authCard button.alt{background:#f7edf3;color:#8f3155}.authMsg{font-size:12px;color:#a33355;min-height:18px;margin-top:8px}
+#fbPostBox{background:white;padding:12px;margin:0 0 10px;display:none}
+#fbPostBox textarea{width:100%;min-height:75px;border:1px solid #eadfe7;border-radius:10px;padding:10px;font:inherit}
+#fbPostBox button{border:0;border-radius:9px;padding:9px 14px;background:#8f3155;color:white;margin:6px 5px 0 0}
+#fbStatus{font-size:12px;color:#806e7a;padding:7px 13px}
+#fbUser{font-size:11px;color:#8f3155;max-width:70px;overflow:hidden}
+</style>
+<div id="authGate"><div class="authCard">
+<h2 id="authHeading">HeyU-তে স্বাগতম</h2><p id="authHint">নাম, ঠিকানা ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি করো।</p>
+<form id="fbAuthForm">
+<input id="fbName" placeholder="তোমার নাম" required maxlength="60">
+<input id="fbAddress" placeholder="ঠিকানা (জেলা / উপজেলা / এলাকা)" required maxlength="160">
+<input id="fbPassword" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" required minlength="6">
+<button id="fbSubmit" type="submit">অ্যাকাউন্ট তৈরি</button></form>
+<button class="alt" id="fbSwitch" type="button">আগে অ্যাকাউন্ট আছে? লগইন</button><div class="authMsg" id="fbMsg"></div>
+</div></div>
+
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getDatabase,ref,set,get,push,onValue} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+const cfg={apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35p4",authDomain:"blood-network-9189f.firebaseapp.com",databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"blood-network-9189f",storageBucket:"blood-network-9189f.firebasestorage.app",messagingSenderId:"416408288099",appId:"1:416408288099:web:6042c5d1c4d1d79de53156"};
+const app=initializeApp(cfg),auth=getAuth(app),db=getDatabase(app);
+const el=id=>document.getElementById(id);let isRegister=true,activeUser=null,started=false;
+async function virtualEmail(n,p){
+ const bytes=new TextEncoder().encode(n.trim().toLowerCase()+"::heyu::"+p);
+ const digest=await crypto.subtle.digest("SHA-256",bytes);
+ return [...new Uint8Array(digest)].map(v=>v.toString(16).padStart(2,"0")).join("")+"@login.heyu.app";
+}
+el("fbSwitch").onclick=()=>{
+ isRegister=!isRegister;el("authHeading").textContent=isRegister?"HeyU-তে স্বাগতম":"আবার ফিরে এসেছো!";
+ el("authHint").textContent=isRegister?"নাম, ঠিকানা ও পাসওয়ার্ড দিয়ে অ্যাকাউন্ট তৈরি করো।":"নাম ও পাসওয়ার্ড দিয়ে লগইন করো।";
+ el("fbAddress").hidden=!isRegister;el("fbAddress").required=isRegister;
+ el("fbSubmit").textContent=isRegister?"অ্যাকাউন্ট তৈরি":"লগইন";
+ el("fbSwitch").textContent=isRegister?"আগে অ্যাকাউন্ট আছে? লগইন":"নতুন অ্যাকাউন্ট তৈরি";el("fbMsg").textContent="";
+};
+el("fbAuthForm").onsubmit=async ev=>{
+ ev.preventDefault();el("fbMsg").textContent="অপেক্ষা করো…";
+ const n=el("fbName").value.trim(),a=el("fbAddress").value.trim(),p=el("fbPassword").value;
+ try{
+  const email=await virtualEmail(n,p);
+  if(isRegister){
+   if(!a)throw Error("ঠিকানা লিখতে হবে");
+   const c=await createUserWithEmailAndPassword(auth,email,p);
+   await set(ref(db,"profiles/"+c.user.uid),{displayName:n,address:a,createdAt:Date.now()});
+  }else await signInWithEmailAndPassword(auth,email,p);
+ }catch(e){
+  el("fbMsg").textContent=e.code==="auth/email-already-in-use"?"এই নাম-পাসওয়ার্ডের অ্যাকাউন্ট আগে আছে; লগইন করো।":e.code==="auth/invalid-credential"?"নাম অথবা পাসওয়ার্ড ভুল।":e.message;
+ }
+};
+onAuthStateChanged(auth,async u=>{
+ activeUser=u;el("authGate").style.display=u?"none":"grid";
+ if(!u)return;
+ const profile=(await get(ref(db,"profiles/"+u.uid))).val()||{};
+ el("fbUser").textContent=profile.displayName||"HeyU";
+ el("fbUser").onclick=()=>{if(confirm("লগআউট করবে?"))signOut(auth)};
+ if(!started){started=true;watchFeed()}
+});
+function watchFeed(){
+ onValue(ref(db,"communityPosts"),snap=>{
+  el("fbStatus").textContent="Firebase লাইভ Feed";
+  el("firebasePosts")?.remove();const wrap=document.createElement("div");wrap.id="firebasePosts";
+  const rows=[];snap.forEach(c=>rows.push({id:c.key,...c.val()}));rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  rows.forEach(p=>{
+   const card=document.createElement("article");card.className="post";
+   const h=document.createElement("div");h.className="post-head";
+   const av=document.createElement("div");av.className="avatar";av.textContent=(p.authorName||"H").charAt(0);av.style.display="grid";av.style.placeItems="center";
+   const ident=document.createElement("div");ident.className="identity";
+   const nm=document.createElement("div");nm.className="name";nm.textContent=p.authorName||"HeyU User";
+   const tm=document.createElement("div");tm.className="meta";tm.textContent=new Date(p.createdAt||Date.now()).toLocaleString();
+   ident.append(nm,tm);h.append(av,ident);card.append(h);
+   const body=document.createElement("div");body.className="post-text";body.textContent=p.text||"";card.append(body);
+   const st=document.createElement("div");st.className="stats";st.textContent="👍 "+Object.keys(p.likes||{}).length+" reactions";card.append(st);
+   const bar=document.createElement("div");bar.className="actionbar";
+   const like=document.createElement("button");like.textContent="👍 Like";like.onclick=async()=>{const r=ref(db,"communityPosts/"+p.id+"/likes/"+activeUser.uid);const s=await get(r);await set(r,s.exists()?null:true)};
+   const comment=document.createElement("button");comment.textContent="Comment";comment.onclick=()=>{const t=prompt("কমেন্ট লিখো");if(t?.trim())awaitComment(p.id,t.trim())};
+   const share=document.createElement("button");share.textContent="Share";share.onclick=()=>{if(navigator.share)navigator.share({title:"HeyU",text:p.text,url:location.href}).catch(()=>{});else toast("শেয়ার সুবিধা পাওয়া যাচ্ছে না")};
+   bar.append(like,comment,share);card.append(bar);wrap.append(card);
+  });
+  document.querySelector("main").insertBefore(wrap,document.querySelector(".composer"));
+ },err=>el("fbStatus").textContent="Firebase error: "+err.message);
+}
+function awaitComment(id,text){return push(ref(db,"communityPosts/"+id+"/comments"),{uid:activeUser.uid,text,createdAt:Date.now()})}
+el("fbPublish").onclick=async()=>{
+ const text=el("fbPostText").value.trim();if(!text)return toast("পোস্ট লিখো");
+ try{const p=(await get(ref(db,"profiles/"+activeUser.uid))).val()||{};
+ await push(ref(db,"communityPosts"),{authorUid:activeUser.uid,authorName:p.displayName||"HeyU User",text,createdAt:Date.now(),likes:{},comments:{}});
+ el("fbPostText").value="";el("fbPostBox").style.display="none";toast("পোস্ট প্রকাশ হয়েছে");
+ }catch(e){toast("পোস্ট হয়নি: "+e.message)}
+};
+el("fbClose").onclick=()=>el("fbPostBox").style.display="none";
 </script>
 </body>
 </html>
