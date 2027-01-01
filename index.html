@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>HeyU — Community</title>
+
 <style>
 :root{
 --pink:#f6e6ee;
@@ -204,6 +205,17 @@ flex:1;border:0;background:white;color:#756b75;font-size:11px;
 }
 .bottom button span{display:block;font-size:22px;margin-bottom:3px}
 .bottom button.active{color:var(--wine)}
+.notice-icon{font-size:19px}
+.notice-banner{
+background:linear-gradient(120deg,#8f3155,#a77ade);
+color:white;border-radius:16px;padding:18px;margin-bottom:12px;
+}
+.notice-banner h3{margin:0 0 7px;font-size:19px}
+.notice-banner p{margin:0;font-size:13px;line-height:1.6;color:#ffffffdf}
+.notice-empty{
+text-align:center;padding:35px 15px;color:var(--muted);
+}
+.notice-empty .notice-symbol{font-size:42px;margin-bottom:12px}
 @media(min-width:561px){.bottom{display:none}}
 @media(max-width:560px){
 .nav{display:none}
@@ -215,12 +227,14 @@ main{padding-left:10px;padding-right:10px}
 }
 </style>
 </head>
+
 <body>
 
 <section id="authScreen">
 <div class="auth">
 <div class="auth-logo">♥ HeyU</div>
 <p class="muted" style="text-align:center">অনুভূতির গল্প, নতুন সংযোগ</p>
+
 <div class="card pad" id="loginBox">
 <h3>Log In</h3>
 <input class="field" id="loginEmail" type="email" placeholder="Email">
@@ -229,6 +243,7 @@ main{padding-left:10px;padding-right:10px}
 <p style="text-align:center"><a href="#" id="forgot">Forgot Password?</a></p>
 <p style="text-align:center">নতুন সদস্য? <a href="#" id="showRegister">Create Account</a></p>
 </div>
+
 <div class="card pad hidden" id="registerBox">
 <h3>Create Account</h3>
 <input class="field" id="regName" placeholder="তোমার নাম">
@@ -241,6 +256,7 @@ main{padding-left:10px;padding-right:10px}
 </section>
 
 <section id="appScreen" class="hidden">
+
 <header class="top">
 <div class="logo">♥ HeyU</div>
 <div class="actions">
@@ -248,6 +264,7 @@ main{padding-left:10px;padding-right:10px}
 <button class="ib" data-page="search" aria-label="Search">⌕</button>
 <button class="ib" data-page="messenger" aria-label="Messenger">▢</button>
 <button class="ib" data-page="notifications" aria-label="Notifications">♧</button>
+<button class="ib notice-icon" data-page="notices" aria-label="Notice Box" title="Notice Box">📢</button>
 </div>
 </header>
 
@@ -261,6 +278,7 @@ main{padding-left:10px;padding-right:10px}
 </nav>
 
 <main>
+
 <section id="homePage">
 <div class="card composer">
 <div class="row">
@@ -297,6 +315,24 @@ main{padding-left:10px;padding-right:10px}
 <div class="card pad empty">এখনো কোনো Notification নেই।</div>
 </section>
 
+<!-- নতুন Notice Board পেজ -->
+<section id="noticesPage" class="hidden">
+<h2 class="title">📢 Notice Board</h2>
+
+<div class="notice-banner">
+<h3>♥ HeyU Notice Box</h3>
+<p>HeyU কমিউনিটির গুরুত্বপূর্ণ ঘোষণা, আপডেট ও তথ্য এখানে প্রকাশ করা হবে।</p>
+</div>
+
+<div class="card">
+<div class="notice-empty">
+<div class="notice-symbol">📭</div>
+<strong>এখনো কোনো Notice প্রকাশ করা হয়নি।</strong>
+<p class="muted">নতুন ঘোষণা প্রকাশিত হলে এখানে দেখতে পাবে।</p>
+</div>
+</div>
+</section>
+
 <section id="messengerPage" class="hidden">
 <h2 class="title">Messenger</h2>
 <div class="card pad empty">Messenger-এর ব্যক্তিগত চ্যাট ফিচার পরবর্তী আপডেটে যুক্ত হবে।</div>
@@ -319,7 +355,8 @@ main{padding-left:10px;padding-right:10px}
 <textarea class="field" id="profileBio" placeholder="Bio"></textarea>
 <button class="primary" id="saveProfile">Save Profile</button>
 </div>
-<h3>My Confessions</h3><div id="myPosts"></div>
+<h3>My Confessions</h3>
+<div id="myPosts"></div>
 </section>
 
 <section id="menuPage" class="hidden">
@@ -337,49 +374,65 @@ main{padding-left:10px;padding-right:10px}
 
 <div class="card">
 <div class="menu-grid">
+
 <button class="menu-card" data-page="profile">
 <div class="menu-top"><span class="menu-icon">♙</span><strong>Profile</strong></div>
 <small>তোমার প্রোফাইল দেখো ও পরিবর্তন করো</small>
 </button>
+
 <button class="menu-card" data-page="friends">
 <div class="menu-top"><span class="menu-icon">♧</span><strong>Friends</strong></div>
 <small>বন্ধুদের সাথে যুক্ত হও</small>
 </button>
+
 <button class="menu-card" data-page="saved">
 <div class="menu-top"><span class="menu-icon">♧</span><strong>Saved</strong></div>
 <small>পছন্দের পোস্ট সংরক্ষণ করো</small>
 </button>
+
 <button class="menu-card" data-page="messenger">
 <div class="menu-top"><span class="menu-icon">▢</span><strong>Messenger</strong></div>
 <small>ব্যক্তিগত মেসেজ পাঠাও</small>
 </button>
+
 <button class="menu-card" data-page="notifications">
 <div class="menu-top"><span class="menu-icon">♧</span><strong>Notifications</strong></div>
 <small>সকল নোটিফিকেশন দেখো</small>
 </button>
+
 <button class="menu-card" data-page="heartspace">
 <div class="menu-top"><span class="menu-icon">♡</span><strong>HeartSpace AI</strong></div>
 <small>পরে যুক্ত করা হবে</small>
 </button>
+
 <button class="menu-card" data-page="settings">
 <div class="menu-top"><span class="menu-icon">⚙</span><strong>Settings</strong></div>
 <small>অ্যাকাউন্ট ও সেটিংস</small>
 </button>
+
 <button class="menu-card" data-page="privacy">
 <div class="menu-top"><span class="menu-icon">♢</span><strong>Privacy Center</strong></div>
 <small>নিরাপত্তা ও গোপনীয়তা</small>
 </button>
+
 <button class="menu-card" data-page="help">
 <div class="menu-top"><span class="menu-icon">ⓘ</span><strong>Help &amp; Support</strong></div>
 <small>সাহায্য ও সমস্যা জানাও</small>
 </button>
+
 <button class="menu-card" data-page="about">
 <div class="menu-top"><span class="menu-icon">ⓘ</span><strong>About HeyU</strong></div>
 <small>HeyU সম্পর্কে জানুন</small>
 </button>
+
 </div>
 </div>
-<div class="menu-footer">♥ HeyU-এর সাথে থাকুন!<br><small>অনুভূতির গল্প, নতুন সংযোগ</small></div>
+
+<div class="menu-footer">
+♥ HeyU-এর সাথে থাকুন!<br>
+<small>অনুভূতির গল্প, নতুন সংযোগ</small>
+</div>
+
 <div class="card pad" style="margin-top:12px">
 <button class="primary full" id="menuLogout">Log Out</button>
 </div>
@@ -420,6 +473,7 @@ main{padding-left:10px;padding-right:10px}
 <p class="muted">HeyU Community</p>
 </div>
 </section>
+
 </main>
 
 <nav class="bottom">
@@ -437,15 +491,22 @@ main{padding-left:10px;padding-right:10px}
 <h3>♥ নতুন Confession</h3>
 <button class="close" data-close="postModal">✕</button>
 </div>
+
 <div class="modal-body">
 <div class="row">
 <div class="avatar" id="modalAvatar">H</div>
-<div><b id="modalName">Member</b><div class="muted">তোমার অনুভূতিগুলো প্রকাশ করো</div></div>
+<div>
+<b id="modalName">Member</b>
+<div class="muted">তোমার অনুভূতিগুলো প্রকাশ করো</div>
 </div>
+</div>
+
 <p style="font-size:13px;line-height:1.6;color:#756b75">
 আনন্দ, কষ্ট, ভালো লাগা, অভিমান কিংবা জীবনের না-বলা গল্প—নিজের মতো করে লিখে ফেলো।
 </p>
+
 <textarea class="field" id="postText" maxlength="5000" placeholder="তোমার Confession লিখো..."></textarea>
+
 <div style="border:1px solid var(--line);border-radius:10px;padding:10px">
 <b style="font-size:13px">পোস্টের পরিচয় নির্বাচন করো</b>
 <div class="visibility">
@@ -454,23 +515,28 @@ main{padding-left:10px;padding-right:10px}
 </div>
 <div class="muted" id="visibilityHint">তোমার নাম ও প্রোফাইলসহ পোস্ট প্রকাশ হবে।</div>
 </div>
+
 <button class="soft" id="addLocation" style="margin-top:10px">⌖ লোকেশন যোগ করো</button>
 <input class="field hidden" id="postLocation" maxlength="150" placeholder="জায়গার নাম লিখো">
 </div>
+
 <div class="modal-foot">
 <button class="primary full" id="publishBtn">Confession প্রকাশ করো</button>
 </div>
 </div>
 </div>
+
 <div id="toast"></div>
 
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
 import{
 getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
 signInWithEmailAndPassword,sendPasswordResetEmail,signOut,
 updateProfile,setPersistence,browserLocalPersistence
 }from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
 import{
 getDatabase,ref,set,get,push,update,remove,onValue
 }from"https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -488,6 +554,7 @@ appId:"1:416408288099:web:6042c5d1c4d1d79de53156"
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app),db=getDatabase(app);
 const $=id=>document.getElementById(id);
+
 let me=null,profile={},feedUnsubscribe=null,visibility="public";
 
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
@@ -499,6 +566,7 @@ $("toast").textContent=t;
 $("toast").style.display="block";
 setTimeout(()=>$("toast").style.display="none",3000);
 }
+
 function showError(e){
 console.error(e);
 if(e.code==="auth/invalid-credential")return toast("Email অথবা Password সঠিক নয়।");
@@ -507,16 +575,20 @@ if(e.code==="auth/weak-password")return toast("Password কমপক্ষে �
 if(String(e.code).includes("PERMISSION_DENIED"))return toast("Firebase Rules অনুমতি দিচ্ছে না।");
 toast("সমস্যা হয়েছে: "+(e.message||"আবার চেষ্টা করো।"));
 }
+
 function showModal(id){$(id).classList.remove("hidden")}
 function hideModal(id){$(id).classList.add("hidden")}
+
 document.querySelectorAll("[data-close]").forEach(b=>
-b.onclick=()=>hideModal(b.dataset.close));
+b.onclick=()=>hideModal(b.dataset.close)
+);
 
 $("showRegister").onclick=e=>{
 e.preventDefault();
 $("loginBox").classList.add("hidden");
 $("registerBox").classList.remove("hidden");
 };
+
 $("showLogin").onclick=e=>{
 e.preventDefault();
 $("registerBox").classList.add("hidden");
@@ -527,16 +599,27 @@ $("registerBtn").onclick=async()=>{
 const name=$("regName").value.trim();
 const email=$("regEmail").value.trim();
 const password=$("regPassword").value;
+
 if(!name||!email||!password)return toast("সব তথ্য পূরণ করো।");
 if(password.length<6)return toast("Password কমপক্ষে ৬ অক্ষর হতে হবে।");
+
 try{
 const credential=await createUserWithEmailAndPassword(auth,email,password);
 await updateProfile(credential.user,{displayName:name});
+
 const uid=credential.user.uid;
 const handle="@heyu"+uid.slice(0,8);
-const data={uid,name,email,handle,bio:"",createdAt:Date.now()};
+
+const data={
+uid,name,email,handle,bio:"",
+createdAt:Date.now()
+};
+
 await set(ref(db,"profiles/"+uid),data);
-await set(ref(db,"publicProfiles/"+uid),{uid,name,handle,bio:""});
+await set(ref(db,"publicProfiles/"+uid),{
+uid,name,handle,bio:""
+});
+
 toast("অ্যাকাউন্ট তৈরি হয়েছে।");
 }catch(e){showError(e)}
 };
@@ -544,19 +627,24 @@ toast("অ্যাকাউন্ট তৈরি হয়েছে।");
 $("loginBtn").onclick=async()=>{
 try{
 await signInWithEmailAndPassword(
-auth,$("loginEmail").value.trim(),$("loginPassword").value
+auth,$("loginEmail").value.trim(),
+$("loginPassword").value
 );
 }catch(e){showError(e)}
 };
+
 $("forgot").onclick=async e=>{
 e.preventDefault();
 const email=$("loginEmail").value.trim();
+
 if(!email)return toast("আগে Email লিখো।");
+
 try{
 await sendPasswordResetEmail(auth,email);
 toast("Password reset email পাঠানো হয়েছে।");
 }catch(e){showError(e)}
 };
+
 $("logoutBtn").onclick=()=>signOut(auth);
 $("menuLogout").onclick=()=>signOut(auth);
 
@@ -564,14 +652,17 @@ await setPersistence(auth,browserLocalPersistence);
 
 onAuthStateChanged(auth,async user=>{
 me=user;
+
 if(!user){
 if(feedUnsubscribe)feedUnsubscribe();
 $("authScreen").classList.remove("hidden");
 $("appScreen").classList.add("hidden");
 return;
 }
+
 $("authScreen").classList.add("hidden");
 $("appScreen").classList.remove("hidden");
+
 try{
 await loadMyProfile();
 startFeed();
@@ -581,18 +672,29 @@ go("home");
 
 async function loadMyProfile(){
 const snap=await get(ref(db,"profiles/"+me.uid));
+
 if(snap.exists())profile=snap.val();
 else{
 profile={
-uid:me.uid,name:me.displayName||"HeyU Member",
-email:me.email,handle:"@heyu"+me.uid.slice(0,8),bio:""
+uid:me.uid,
+name:me.displayName||"HeyU Member",
+email:me.email,
+handle:"@heyu"+me.uid.slice(0,8),
+bio:""
 };
+
 await set(ref(db,"profiles/"+me.uid),profile);
+
 await set(ref(db,"publicProfiles/"+me.uid),{
-uid:me.uid,name:profile.name,handle:profile.handle,bio:""
+uid:me.uid,
+name:profile.name,
+handle:profile.handle,
+bio:""
 });
 }
+
 const initial=(profile.name||"H").charAt(0).toUpperCase();
+
 $("myAvatar").textContent=initial;
 $("modalAvatar").textContent=initial;
 $("modalName").textContent=profile.name||"HeyU Member";
@@ -607,16 +709,24 @@ $("menuHandle").textContent=profile.handle||"";
 }
 
 function go(page){
-document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
+document.querySelectorAll("main>section").forEach(s=>
+s.classList.add("hidden")
+);
+
 $(page+"Page")?.classList.remove("hidden");
+
 document.querySelectorAll("[data-page]").forEach(b=>
-b.classList.toggle("active",b.dataset.page===page));
+b.classList.toggle("active",b.dataset.page===page)
+);
+
 if(page==="profile")loadMyPosts();
 if(page==="friends")loadPeople();
 if(page==="saved")loadSavedPosts();
 }
+
 document.querySelectorAll("[data-page]").forEach(b=>
-b.onclick=()=>go(b.dataset.page));
+b.onclick=()=>go(b.dataset.page)
+);
 
 function openComposer(){
 $("postText").value="";
@@ -625,52 +735,69 @@ $("postLocation").classList.add("hidden");
 setVisibility("public");
 showModal("postModal");
 }
+
 $("openPost").onclick=$("confessionBtn").onclick=openComposer;
+
 $("locationBtn").onclick=()=>{
 openComposer();
 $("postLocation").classList.remove("hidden");
 };
+
 $("addLocation").onclick=()=>
 $("postLocation").classList.toggle("hidden");
 
 function setVisibility(v){
 visibility=v;
+
 $("publicBtn").classList.toggle("selected",v==="public");
 $("anonymousBtn").classList.toggle("selected",v==="anonymous");
+
 $("visibilityHint").textContent=v==="public"
 ?"তোমার নাম ও প্রোফাইলসহ পোস্ট প্রকাশ হবে।"
 :"সাধারণ সদস্যদের কাছে তোমার পরিচয় গোপন থাকবে।";
 }
+
 $("publicBtn").onclick=()=>setVisibility("public");
 $("anonymousBtn").onclick=()=>setVisibility("anonymous");
 
 $("publishBtn").onclick=async()=>{
 const text=$("postText").value.trim();
 const locationName=$("postLocation").value.trim();
+
 if(!text)return toast("তোমার Confession লিখো।");
+
 const btn=$("publishBtn");
-btn.disabled=true;btn.textContent="প্রকাশ হচ্ছে...";
+btn.disabled=true;
+btn.textContent="প্রকাশ হচ্ছে...";
+
 try{
 const postRef=push(ref(db,"communityPosts"));
 const id=postRef.key;
+
 const post={
 uid:me.uid,
 text,
 anonymous:visibility==="anonymous",
 createdAt:Date.now()
 };
+
 if(visibility==="public"){
 post.name=profile.name||"HeyU Member";
 post.handle=profile.handle||"";
 }
+
 if(locationName)post.location=locationName;
+
 const updates={};
 updates["communityPosts/"+id]=post;
 updates["privatePostOwners/"+me.uid+"/"+id]=true;
+
 await update(ref(db),updates);
+
 hideModal("postModal");
 toast("তোমার Confession প্রকাশ হয়েছে।");
 go("home");
+
 }catch(e){showError(e)}
 finally{
 btn.disabled=false;
@@ -679,56 +806,84 @@ btn.textContent="Confession প্রকাশ করো";
 };
 
 function renderPost(id,p){
-const likes=p.likes||{},comments=p.comments||{};
+const likes=p.likes||{};
+const comments=p.comments||{};
 const anonymous=p.anonymous===true;
+
 const name=anonymous?"গোপন কনফেশন":(p.name||"HeyU Member");
+
 const commentHtml=Object.values(comments)
 .sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))
-.map(c=>`<div class="comment"><b>${esc(c.name||"Member")}</b>${esc(c.text||"")}</div>`).join("");
+.map(c=>
+`<div class="comment"><b>${esc(c.name||"Member")}</b>${esc(c.text||"")}</div>`
+).join("");
+
 const date=new Date(p.createdAt||Date.now()).toLocaleString("bn-BD");
+
 return `<article class="card" id="post-${esc(id)}">
+
 <div class="post-head">
 <div class="avatar">${anonymous?"♥":esc((p.name||"H").charAt(0))}</div>
 <div class="grow">
 <div class="post-name">${esc(name)}</div>
 <div class="post-meta">${anonymous?"পরিচয় গোপন":esc(p.handle||"HeyU Member")} · ${esc(date)}</div>
 </div>
-<button class="ib" style="width:34px;height:34px" data-action="options" data-id="${esc(id)}">•••</button>
+<button class="ib" style="width:34px;height:34px"
+data-action="options" data-id="${esc(id)}">•••</button>
 </div>
+
 <div class="post-text">${esc(p.text||"")}</div>
+
 ${p.location?`<div class="location">⌖ ${esc(p.location)}</div>`:""}
+
 <div class="stats">
 <span>👍 ${Object.keys(likes).length} Likes</span>
 <span>${Object.keys(comments).length} Comments</span>
 </div>
+
 <div class="post-actions">
 <button class="${likes[me.uid]?"liked":""}" data-action="like" data-id="${esc(id)}">♡ Like</button>
 <button data-action="focus" data-id="${esc(id)}">▢ Comment</button>
 <button data-action="share" data-id="${esc(id)}">↗ Share</button>
 <button data-action="save" data-id="${esc(id)}">▣ Save</button>
 </div>
+
 <div class="comments">${commentHtml}</div>
+
 <div class="comment-row">
-<input class="comment-input" id="comment-${esc(id)}" maxlength="2000" placeholder="একটি Comment লিখো...">
+<input class="comment-input" id="comment-${esc(id)}"
+maxlength="2000" placeholder="একটি Comment লিখো...">
 <button class="send" data-action="comment" data-id="${esc(id)}">Send</button>
 </div>
+
 </article>`;
 }
 
 function startFeed(){
 if(feedUnsubscribe)feedUnsubscribe();
+
 feedUnsubscribe=onValue(ref(db,"communityPosts"),snap=>{
 const entries=Object.entries(snap.val()||{});
-entries.sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-$("feed").innerHTML=entries.map(([id,p])=>renderPost(id,p)).join("")||
+
+entries.sort((a,b)=>
+(b[1].createdAt||0)-(a[1].createdAt||0)
+);
+
+$("feed").innerHTML=entries.map(([id,p])=>
+renderPost(id,p)
+).join("")||
 '<div class="empty">এখনো কোনো Confession নেই। প্রথম পোস্টটি তুমি করো।</div>';
+
 },showError);
 }
 
 async function ownsPost(id){
 const snap=await get(ref(db,"privatePostOwners/"+me.uid+"/"+id));
+
 if(snap.exists())return snap.val()===true;
+
 const post=await get(ref(db,"communityPosts/"+id));
+
 return post.exists()&&post.val().uid===me.uid;
 }
 
@@ -740,55 +895,89 @@ toast("পোস্ট Saved হয়েছে।");
 $("feed").addEventListener("click",async e=>{
 const b=e.target.closest("[data-action]");
 if(!b)return;
-const action=b.dataset.action,id=b.dataset.id;
+
+const action=b.dataset.action;
+const id=b.dataset.id;
+
 try{
+
 if(action==="like"){
 const likeRef=ref(db,"communityPosts/"+id+"/likes/"+me.uid);
 const existing=await get(likeRef);
+
 if(existing.exists())await remove(likeRef);
 else await set(likeRef,true);
 }
-if(action==="focus")$("comment-"+id)?.focus();
+
+if(action==="focus"){
+$("comment-"+id)?.focus();
+}
+
 if(action==="comment"){
-const input=$("comment-"+id),text=input.value.trim();
+const input=$("comment-"+id);
+const text=input.value.trim();
+
 if(!text)return;
+
 await push(ref(db,"communityPosts/"+id+"/comments"),{
-uid:me.uid,name:profile.name||"Member",
-text,createdAt:Date.now()
+uid:me.uid,
+name:profile.name||"Member",
+text,
+createdAt:Date.now()
 });
+
 input.value="";
 }
-if(action==="save")await savePost(id);
+
+if(action==="save"){
+await savePost(id);
+}
+
 if(action==="share"){
 const url=location.href.split("#")[0]+"#post-"+id;
+
 try{
-if(navigator.share)await navigator.share({title:"HeyU Confession",url});
-else{
+if(navigator.share){
+await navigator.share({title:"HeyU Confession",url});
+}else{
 await navigator.clipboard.writeText(url);
 toast("পোস্টের লিংক কপি হয়েছে।");
 }
-}catch(err){if(err.name!=="AbortError")toast("Share করা যায়নি।")}
+}catch(err){
+if(err.name!=="AbortError")toast("Share করা যায়নি।");
 }
+}
+
 if(action==="options"){
 if(await ownsPost(id)){
+
 if(confirm("তোমার এই Confession মুছে ফেলবে?")){
 const updates={};
+
 updates["communityPosts/"+id]=null;
 updates["privatePostOwners/"+me.uid+"/"+id]=null;
+
 await update(ref(db),updates);
 toast("পোস্ট মুছে ফেলা হয়েছে।");
 }
+
 }else{
+
 const reason=prompt("Report করার কারণ লিখো:");
+
 if(reason?.trim()){
 await push(ref(db,"reports/"+id),{
-reporterUid:me.uid,postOwnerUid:"",reason:reason.trim(),
+reporterUid:me.uid,
+postOwnerUid:"",
+reason:reason.trim(),
 createdAt:Date.now()
 });
+
 toast("Report পাঠানো হয়েছে।");
 }
 }
 }
+
 }catch(e){showError(e)}
 });
 
@@ -796,12 +985,20 @@ async function loadMyPosts(){
 try{
 const snap=await get(ref(db,"privatePostOwners/"+me.uid));
 const ids=Object.keys(snap.val()||{});
+
 const postsSnap=await get(ref(db,"communityPosts"));
 const all=postsSnap.val()||{};
-const entries=ids.filter(id=>all[id]).map(id=>[id,all[id]])
+
+const entries=ids
+.filter(id=>all[id])
+.map(id=>[id,all[id]])
 .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
-$("myPosts").innerHTML=entries.map(([id,p])=>renderPost(id,p)).join("")||
+
+$("myPosts").innerHTML=entries
+.map(([id,p])=>renderPost(id,p))
+.join("")||
 '<div class="empty">তুমি এখনো কোনো Confession প্রকাশ করোনি।</div>';
+
 }catch(e){showError(e)}
 }
 
@@ -812,9 +1009,11 @@ get(ref(db,"publicProfiles")),
 get(ref(db,"friends/"+me.uid)),
 get(ref(db,"friendRequests/"+me.uid))
 ]);
+
 const users=usersSnap.val()||{};
 const friends=friendsSnap.val()||{};
 const requests=requestsSnap.val()||{};
+
 $("people").innerHTML=Object.entries(users)
 .filter(([uid])=>uid!==me.uid&&!friends[uid])
 .slice(0,40)
@@ -822,79 +1021,119 @@ $("people").innerHTML=Object.entries(users)
 <div class="row" style="padding:8px 0">
 <b class="grow">${esc(u.name||"Member")}</b>
 <button class="soft" data-add="${esc(uid)}">Add Friend</button>
-</div>`).join("")||'<p class="muted">নতুন সদস্য পাওয়া যায়নি।</p>';
+</div>
+`).join("")||
+'<p class="muted">নতুন সদস্য পাওয়া যায়নি।</p>';
+
 $("friends").innerHTML=Object.keys(friends)
-.map(uid=>`<div style="padding:7px">${esc(users[uid]?.name||"Member")}</div>`)
-.join("")||'<p class="muted">এখনো Friend নেই।</p>';
+.map(uid=>`
+<div style="padding:7px">${esc(users[uid]?.name||"Member")}</div>
+`).join("")||
+'<p class="muted">এখনো Friend নেই।</p>';
+
 $("requests").innerHTML=Object.entries(requests)
 .map(([uid])=>`
 <div class="row" style="padding:8px 0">
 <b class="grow">${esc(users[uid]?.name||"Member")}</b>
 <button class="soft" data-accept="${esc(uid)}">Confirm</button>
-</div>`).join("")||'<p class="muted">কোনো Request নেই।</p>';
+</div>
+`).join("")||
+'<p class="muted">কোনো Request নেই।</p>';
+
 }catch(e){showError(e)}
 }
 
 $("friendsPage").addEventListener("click",async e=>{
 const add=e.target.closest("[data-add]");
 const accept=e.target.closest("[data-accept]");
+
 try{
+
 if(add){
 const uid=add.dataset.add;
+
 await set(ref(db,"friendRequests/"+uid+"/"+me.uid),{
-uid:me.uid,name:profile.name,createdAt:Date.now()
+uid:me.uid,
+name:profile.name,
+createdAt:Date.now()
 });
+
 toast("Friend Request পাঠানো হয়েছে।");
 }
+
 if(accept){
-const uid=accept.dataset.accept,updates={};
+const uid=accept.dataset.accept;
+const updates={};
+
 updates["friends/"+me.uid+"/"+uid]=true;
 updates["friends/"+uid+"/"+me.uid]=true;
 updates["friendRequests/"+me.uid+"/"+uid]=null;
+
 await update(ref(db),updates);
 toast("Friend যুক্ত হয়েছে।");
 }
+
 loadPeople();
+
 }catch(e){showError(e)}
 });
 
 $("searchInput").oninput=async()=>{
 const q=$("searchInput").value.trim().toLowerCase();
-if(!q){$("searchResults").innerHTML="";return}
+
+if(!q){
+$("searchResults").innerHTML="";
+return;
+}
+
 try{
 const snap=await get(ref(db,"publicProfiles"));
 const users=snap.val()||{};
+
 const found=Object.entries(users).filter(([uid,u])=>
 uid!==me.uid&&(
 (u.name||"").toLowerCase().includes(q)||
 (u.handle||"").toLowerCase().includes(q)
-));
+)
+);
+
 $("searchResults").innerHTML=found.map(([uid,u])=>`
 <div class="row" style="padding:9px 0">
 <b class="grow">${esc(u.name||"Member")} <small>${esc(u.handle||"")}</small></b>
 <button class="soft" data-search-add="${esc(uid)}">Add Friend</button>
-</div>`).join("")||'<p class="muted">কাউকে পাওয়া যায়নি।</p>';
+</div>
+`).join("")||
+'<p class="muted">কাউকে পাওয়া যায়নি।</p>';
+
 }catch(e){showError(e)}
 };
 
 $("searchResults").onclick=async e=>{
 const b=e.target.closest("[data-search-add]");
 if(!b)return;
+
 try{
 await set(ref(db,"friendRequests/"+b.dataset.searchAdd+"/"+me.uid),{
-uid:me.uid,name:profile.name,createdAt:Date.now()
+uid:me.uid,
+name:profile.name,
+createdAt:Date.now()
 });
+
 toast("Friend Request পাঠানো হয়েছে।");
+
 }catch(e){showError(e)}
 };
 
 $("saveProfile").onclick=async()=>{
 const bio=$("profileBio").value.trim();
+
 try{
 await update(ref(db,"profiles/"+me.uid),{bio});
 await update(ref(db,"publicProfiles/"+me.uid),{bio});
+
 profile.bio=bio;
 toast("Profile আপডেট হয়েছে।");
+
 }catch(e){showError(e)}
 };
 
@@ -904,12 +1143,20 @@ const [savedSnap,postsSnap]=await Promise.all([
 get(ref(db,"savedPosts/"+me.uid)),
 get(ref(db,"communityPosts"))
 ]);
-const saved=savedSnap.val()||{},posts=postsSnap.val()||{};
+
+const saved=savedSnap.val()||{};
+const posts=postsSnap.val()||{};
+
 const ids=Object.keys(saved).filter(id=>posts[id]);
-$("savedPosts").innerHTML=ids.map(id=>renderPost(id,posts[id])).join("")||
+
+$("savedPosts").innerHTML=ids
+.map(id=>renderPost(id,posts[id]))
+.join("")||
 '<div class="card empty">এখনো কোনো পোস্ট Save করা হয়নি।</div>';
+
 }catch(e){showError(e)}
 }
 </script>
+
 </body>
 </html>
