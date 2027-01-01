@@ -6,73 +6,191 @@
 <meta name="theme-color" content="#ffffff">
 <title>HeyU — Community</title>
 <style>
-:root{--pink:#f6e6ee;--lav:#eae4f5;--wine:#8f3155;--ink:#302832;--muted:#817681;--line:#eadfe7;--bg:#f4f2f5;--blue:#1877f2}
+:root{
+--pink:#f6e6ee;--lav:#eae4f5;--wine:#8f3155;
+--ink:#302832;--muted:#817681;--line:#eadfe7;
+--bg:#f4f2f5;--blue:#1877f2;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
-button,input,textarea{font:inherit}button{cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:Arial,"Noto Sans Bengali",sans-serif}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
 .hidden{display:none!important}
-.top{height:58px;background:white;display:flex;align-items:center;justify-content:space-between;padding:0 14px;position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
-.logo{font-size:28px;font-weight:900;color:var(--wine)}
+.top{
+height:58px;background:white;display:flex;align-items:center;
+justify-content:space-between;padding:0 14px;position:sticky;
+top:0;z-index:10;border-bottom:1px solid var(--line)
+}
+.logo{font-size:27px;font-weight:900;color:var(--wine)}
 .actions{display:flex;gap:7px}
-.ib{width:39px;height:39px;border:0;border-radius:50%;background:#f4f0f4;color:var(--ink);font-size:19px}
-.nav{display:flex;background:white;border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:9}
-.nav button{flex:1;border:0;background:white;padding:10px 3px;color:var(--muted);font-size:12px}
+.ib{
+width:39px;height:39px;border:0;border-radius:50%;
+background:#f4f0f4;color:var(--ink);font-size:20px
+}
+.nav{
+display:flex;background:white;border-bottom:1px solid var(--line);
+position:sticky;top:58px;z-index:9
+}
+.nav button{
+flex:1;border:0;background:white;padding:9px 3px;
+color:var(--muted);font-size:12px
+}
 .nav button.active{color:var(--wine);border-bottom:3px solid var(--wine);font-weight:bold}
-.nav span{display:block;font-size:19px;margin-bottom:3px}
-main{max-width:700px;margin:auto;padding:11px 10px 80px}
-.card{background:white;border:1px solid var(--line);border-radius:13px;margin-bottom:10px;overflow:hidden}
+.nav span{display:block;font-size:20px;margin-bottom:3px}
+main{max-width:700px;margin:auto;padding:11px 10px 85px}
+.card{
+background:white;border:1px solid var(--line);
+border-radius:13px;margin-bottom:10px;overflow:hidden
+}
 .pad{padding:13px}
 .row{display:flex;align-items:center;gap:9px}
 .grow{flex:1;min-width:0}
-.avatar{height:40px;width:40px;flex-shrink:0;border-radius:50%;background:var(--lav);color:var(--wine);display:grid;place-items:center;font-weight:bold}
+.avatar{
+height:40px;width:40px;flex-shrink:0;border-radius:50%;
+background:var(--lav);color:var(--wine);
+display:grid;place-items:center;font-weight:bold
+}
 .composer{padding:11px}
-.compose{flex:1;border:1px solid var(--line);border-radius:25px;background:white;text-align:left;padding:11px 14px;color:#756b75;font-size:14px}
-.compose-actions{display:flex;border-top:1px solid var(--line);margin-top:9px;padding-top:6px}
-.compose-actions button{flex:1;border:0;background:white;padding:7px;color:#655b65;font-size:13px}
+.compose{
+flex:1;border:1px solid var(--line);border-radius:25px;
+background:white;text-align:left;padding:11px 14px;
+color:#756b75;font-size:14px
+}
+.compose-actions{
+display:flex;border-top:1px solid var(--line);
+margin-top:9px;padding-top:6px
+}
+.compose-actions button{
+flex:1;border:0;background:white;padding:7px;
+color:#655b65;font-size:13px
+}
+.story-title{
+font-size:14px;font-weight:bold;padding:11px 12px 0
+}
+.stories{
+display:flex;gap:8px;overflow-x:auto;padding:10px 11px 12px;
+scrollbar-width:none
+}
+.stories::-webkit-scrollbar{display:none}
+.story{
+flex:0 0 91px;height:125px;border-radius:11px;
+border:1px solid var(--line);background:linear-gradient(145deg,#f6e6ee,#eae4f5);
+display:flex;flex-direction:column;justify-content:space-between;
+padding:8px;text-align:left;color:var(--wine);font-size:11px;
+font-weight:bold
+}
+.story .story-icon{
+width:29px;height:29px;border-radius:50%;background:white;
+display:grid;place-items:center;font-size:19px
+}
+.story.create{background:#fff}
+.story.create .story-icon{background:var(--wine);color:white}
 .post-head{display:flex;align-items:center;gap:9px;padding:12px}
 .post-name{font-weight:bold;font-size:14px}
 .post-meta{font-size:11px;color:var(--muted);margin-top:3px}
-.post-text{padding:0 13px 12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:15px}
+.post-text{
+padding:0 13px 12px;white-space:pre-wrap;
+overflow-wrap:anywhere;line-height:1.65;font-size:15px
+}
 .location{padding:0 13px 10px;color:var(--muted);font-size:12px}
-.stats{display:flex;justify-content:space-between;padding:9px 13px;border-bottom:1px solid #f0eaf0;color:var(--muted);font-size:12px}
+.stats{
+display:flex;justify-content:space-between;padding:9px 13px;
+border-bottom:1px solid #f0eaf0;color:var(--muted);font-size:12px
+}
 .post-actions{display:flex;padding:3px}
-.post-actions button{flex:1;border:0;background:white;padding:10px 2px;color:#5c5660;font-size:12px;font-weight:bold}
+.post-actions button{
+flex:1;border:0;background:white;padding:10px 2px;
+color:#5c5660;font-size:12px;font-weight:bold
+}
 .post-actions button.liked{color:var(--blue)}
 .comments{padding:0 13px}
 .comment{font-size:13px;margin:7px 0;line-height:1.5;overflow-wrap:anywhere}
 .comment b{margin-right:5px}
 .comment-row{display:flex;align-items:center;gap:7px;padding:9px 12px 12px}
-.comment-input{flex:1;min-width:0;border:0;background:#f3f0f4;border-radius:22px;padding:10px 13px;outline:none}
+.comment-input{
+flex:1;min-width:0;border:0;background:#f3f0f4;
+border-radius:22px;padding:10px 13px;outline:none
+}
 .send{border:0;background:white;color:var(--wine);font-weight:bold}
 .title{font-size:21px;margin:5px 3px 13px}
-.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0;outline:none}
+.field{
+width:100%;border:1px solid var(--line);border-radius:10px;
+padding:12px;margin:6px 0;outline:none
+}
 textarea.field{min-height:120px;resize:vertical}
-.primary{border:0;background:var(--wine);color:white;border-radius:10px;padding:12px;font-weight:bold}
+.primary{
+border:0;background:var(--wine);color:white;
+border-radius:10px;padding:12px;font-weight:bold
+}
 .full{width:100%}
-.soft{border:0;background:var(--pink);color:var(--wine);border-radius:9px;padding:9px 12px;font-weight:bold}
+.soft{
+border:0;background:var(--pink);color:var(--wine);
+border-radius:9px;padding:10px 12px;font-weight:bold
+}
+.menu-item{
+display:flex;align-items:center;gap:12px;width:100%;
+padding:13px 10px;border:0;background:white;
+text-align:left;color:var(--ink);font-weight:bold;
+border-bottom:1px solid #f2edf1
+}
+.menu-item:last-child{border:0}
+.menu-icon{
+width:36px;height:36px;border-radius:10px;
+background:var(--pink);color:var(--wine);
+display:grid;place-items:center;font-size:19px
+}
 .muted{color:var(--muted);font-size:12px}
 .empty{text-align:center;color:var(--muted);padding:25px 12px}
-.modal-bg{position:fixed;inset:0;background:#17101988;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}
-.modal{background:white;width:min(100%,470px);border-radius:15px;max-height:90vh;overflow:auto}
-.modal-head{padding:14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.modal-bg{
+position:fixed;inset:0;background:#17101988;z-index:50;
+display:flex;align-items:center;justify-content:center;padding:12px
+}
+.modal{
+background:white;width:min(100%,470px);border-radius:15px;
+max-height:90vh;overflow:auto
+}
+.modal-head{
+padding:14px;border-bottom:1px solid var(--line);
+display:flex;justify-content:space-between;align-items:center
+}
 .modal-head h3{margin:0}
 .close{border:0;border-radius:50%;width:32px;height:32px}
 .modal-body{padding:14px}
 .visibility{display:flex;gap:8px;margin:10px 0}
-.visibility button{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:white}
-.visibility button.selected{border:2px solid var(--wine);color:var(--wine);background:#fbf4f8;font-weight:bold}
+.visibility button{
+flex:1;padding:11px;border:1px solid var(--line);
+border-radius:10px;background:white
+}
+.visibility button.selected{
+border:2px solid var(--wine);color:var(--wine);
+background:#fbf4f8;font-weight:bold
+}
 .modal-foot{padding:12px 14px;border-top:1px solid var(--line)}
-#toast{display:none;position:fixed;z-index:100;bottom:75px;left:50%;transform:translateX(-50%);background:#302832;color:white;padding:12px 16px;border-radius:10px;font-size:13px;max-width:90%;text-align:center}
+#toast{
+display:none;position:fixed;z-index:100;bottom:75px;
+left:50%;transform:translateX(-50%);
+background:#302832;color:white;padding:12px 16px;
+border-radius:10px;font-size:13px;max-width:90%;text-align:center
+}
 .auth{max-width:420px;margin:7vh auto;padding:15px}
 .auth-logo{text-align:center;font-size:36px;font-weight:900;color:var(--wine)}
-@media(max-width:560px){
-.nav{display:none}
-.bottom{position:fixed;bottom:0;left:0;right:0;height:60px;display:flex;background:white;border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
-.bottom button{flex:1;border:0;background:white;color:#756b75;font-size:10px}
+.bottom{
+position:fixed;bottom:0;left:0;right:0;height:62px;
+display:flex;background:white;border-top:1px solid var(--line);
+z-index:20;padding-bottom:env(safe-area-inset-bottom)
+}
+.bottom button{
+flex:1;border:0;background:white;color:#756b75;font-size:10px
+}
 .bottom button span{display:block;font-size:20px;margin-bottom:3px}
 .bottom button.active{color:var(--wine)}
+@media(min-width:561px){
+.bottom{display:none}
 }
-@media(min-width:561px){.bottom{display:none}}
+@media(max-width:560px){
+.nav{display:none}
+}
 </style>
 </head>
 <body>
@@ -104,15 +222,16 @@ textarea.field{min-height:120px;resize:vertical}
 <header class="top">
 <div class="logo">♥ HeyU</div>
 <div class="actions">
-<button class="ib" data-page="search">⌕</button>
-<button class="ib" data-page="notifications">♧</button>
-<button class="ib" data-page="menu">☰</button>
+<button class="ib" data-page="search" aria-label="Search">⌕</button>
+<button class="ib" data-page="notifications" aria-label="Notifications">♧</button>
+<button class="ib" data-page="menu" aria-label="Menu">☰</button>
 </div>
 </header>
+
 <nav class="nav">
 <button class="active" data-page="home"><span>⌂</span>Home</button>
 <button data-page="friends"><span>♧</span>Friends</button>
-<button data-page="heartspace"><span>♡</span>HeartSpace AI</button>
+<button data-page="heartspace"><span>♡</span>HeartSpace</button>
 <button data-page="marketplace"><span>▣</span>Marketplace</button>
 <button data-page="notifications"><span>♧</span>Alerts</button>
 <button data-page="menu"><span>☰</span>Menu</button>
@@ -120,6 +239,25 @@ textarea.field{min-height:120px;resize:vertical}
 
 <main>
 <section id="homePage">
+<div class="card">
+<div class="story-title">Stories</div>
+<div class="stories">
+<button class="story create" id="createStory">
+<span class="story-icon">+</span>
+<span>Create Story</span>
+</button>
+<button class="story" data-story="1">
+<span class="story-icon">♥</span><span>HeyU Community</span>
+</button>
+<button class="story" data-story="2">
+<span class="story-icon">✦</span><span>অনুভূতির গল্প</span>
+</button>
+<button class="story" data-story="3">
+<span class="story-icon">♡</span><span>নতুন সংযোগ</span>
+</button>
+</div>
+</div>
+
 <div class="card composer">
 <div class="row">
 <div class="avatar" id="myAvatar">H</div>
@@ -144,14 +282,17 @@ textarea.field{min-height:120px;resize:vertical}
 <h2 class="title">HeartSpace AI</h2>
 <div class="card pad empty">HeartSpace AI পরে যুক্ত করা হবে।</div>
 </section>
+
 <section id="marketplacePage" class="hidden">
 <h2 class="title">Marketplace</h2>
 <div class="card pad empty">Marketplace পরে যুক্ত করা হবে।</div>
 </section>
+
 <section id="notificationsPage" class="hidden">
 <h2 class="title">Notifications</h2>
 <div class="card pad empty">এখনো কোনো Notification নেই।</div>
 </section>
+
 <section id="searchPage" class="hidden">
 <h2 class="title">Search</h2>
 <div class="card pad">
@@ -159,6 +300,7 @@ textarea.field{min-height:120px;resize:vertical}
 <div id="searchResults"></div>
 </div>
 </section>
+
 <section id="profilePage" class="hidden">
 <h2 class="title">My Profile</h2>
 <div class="card pad">
@@ -170,21 +312,50 @@ textarea.field{min-height:120px;resize:vertical}
 </div>
 <h3>My Confessions</h3><div id="myPosts"></div>
 </section>
+
 <section id="menuPage" class="hidden">
 <h2 class="title">Menu</h2>
-<div class="card pad">
-<button class="soft full" data-page="profile">My Profile</button><br><br>
-<button class="soft full" data-page="friends">Friends</button><br><br>
-<button class="soft full" data-page="heartspace">HeartSpace AI</button><br><br>
-<button class="soft full" data-page="marketplace">Marketplace</button><br><br>
-<button class="soft full" data-page="settings">Settings</button>
+<div class="card pad" style="padding:5px">
+<button class="menu-item" data-page="profile"><span class="menu-icon">♙</span>My Profile</button>
+<button class="menu-item" data-page="friends"><span class="menu-icon">♧</span>Friends</button>
+<button class="menu-item" data-page="memories"><span class="menu-icon">◷</span>Memories</button>
+<button class="menu-item" data-page="saved"><span class="menu-icon">▣</span>Saved</button>
+<button class="menu-item" data-page="groups"><span class="menu-icon">♧</span>Groups</button>
+<button class="menu-item" data-page="heartspace"><span class="menu-icon">♡</span>HeartSpace AI</button>
+<button class="menu-item" data-page="marketplace"><span class="menu-icon">▤</span>Marketplace</button>
+<button class="menu-item" data-page="settings"><span class="menu-icon">⚙</span>Settings & Privacy</button>
+<button class="menu-item" data-page="help"><span class="menu-icon">?</span>Help & Support</button>
+<button class="menu-item" id="menuLogout"><span class="menu-icon">⇥</span>Log Out</button>
 </div>
 </section>
+
 <section id="settingsPage" class="hidden">
-<h2 class="title">Settings</h2>
+<h2 class="title">Settings & Privacy</h2>
 <div class="card pad">
 <p id="accountEmail"></p>
 <button class="primary full" id="logoutBtn">Log Out</button>
+</div>
+</section>
+
+<section id="memoriesPage" class="hidden">
+<h2 class="title">Memories</h2>
+<div class="card pad empty">তোমার পুরোনো পোস্টের স্মৃতি এখানে দেখা যাবে।</div>
+</section>
+
+<section id="savedPage" class="hidden">
+<h2 class="title">Saved</h2>
+<div id="savedPosts"></div>
+</section>
+
+<section id="groupsPage" class="hidden">
+<h2 class="title">Groups</h2>
+<div class="card pad empty">Groups ফিচার পরে যুক্ত করা হবে।</div>
+</section>
+
+<section id="helpPage" class="hidden">
+<h2 class="title">Help & Support</h2>
+<div class="card pad">
+<p>HeyU Community ব্যবহারে কোনো সমস্যা হলে অ্যাপের Feedback অপশন ব্যবহার করো।</p>
 </div>
 </section>
 </main>
@@ -209,7 +380,9 @@ textarea.field{min-height:120px;resize:vertical}
 <div class="avatar" id="modalAvatar">H</div>
 <div><b id="modalName">Member</b><div class="muted">তোমার অনুভূতিগুলো প্রকাশ করো</div></div>
 </div>
-<p style="font-size:13px;line-height:1.6;color:#756b75">আনন্দ, কষ্ট, ভালো লাগা, অভিমান কিংবা জীবনের না-বলা গল্প—নিজের মতো করে লিখে ফেলো।</p>
+<p style="font-size:13px;line-height:1.6;color:#756b75">
+আনন্দ, কষ্ট, ভালো লাগা, অভিমান কিংবা জীবনের না-বলা গল্প—নিজের মতো করে লিখে ফেলো।
+</p>
 <textarea class="field" id="postText" maxlength="5000" placeholder="তোমার Confession লিখো..."></textarea>
 <div style="border:1px solid var(--line);border-radius:10px;padding:10px">
 <b style="font-size:13px">পোস্টের পরিচয় নির্বাচন করো</b>
@@ -220,7 +393,7 @@ textarea.field{min-height:120px;resize:vertical}
 <div class="muted" id="visibilityHint">তোমার নাম ও প্রোফাইলসহ পোস্ট প্রকাশ হবে।</div>
 </div>
 <button class="soft" id="addLocation" style="margin-top:10px">⌖ লোকেশন যোগ করো</button>
-<input class="field hidden" id="postLocation" placeholder="জায়গার নাম লিখো">
+<input class="field hidden" id="postLocation" maxlength="150" placeholder="জায়গার নাম লিখো">
 </div>
 <div class="modal-foot">
 <button class="primary full" id="publishBtn">Confession প্রকাশ করো</button>
@@ -238,18 +411,26 @@ const firebaseConfig={
 apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35aP4",
 authDomain:"blood-network-9189f.firebaseapp.com",
 databaseURL:"https://blood-network-9189f-default-rtdb.asia-southeast1.firebasedatabase.app",
-projectId:"blood-network-9189f",
+projectId:"blood-network-9189",
 storageBucket:"blood-network-9189f.firebasestorage.app",
 messagingSenderId:"416408288099",
 appId:"1:416408288099:web:6042c5d1c4d1d79de53156"
 };
+
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app),db=getDatabase(app);
 const $=id=>document.getElementById(id);
 let me=null,profile={},feedUnsubscribe=null,visibility="public";
 
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function toast(t){$("toast").textContent=t;$("toast").style.display="block";setTimeout(()=>$("toast").style.display="none",3000)}
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function toast(t){
+$("toast").textContent=t;
+$("toast").style.display="block";
+setTimeout(()=>$("toast").style.display="none",3000);
+}
 function showError(e){
 console.error(e);
 if(e.code==="auth/invalid-credential")return toast("Email অথবা Password সঠিক নয়।");
@@ -260,13 +441,25 @@ toast("সমস্যা হয়েছে: "+(e.message||"আবার চেষ
 }
 function showModal(id){$(id).classList.remove("hidden")}
 function hideModal(id){$(id).classList.add("hidden")}
-document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>hideModal(b.dataset.close));
 
-$("showRegister").onclick=e=>{e.preventDefault();$("loginBox").classList.add("hidden");$("registerBox").classList.remove("hidden")};
-$("showLogin").onclick=e=>{e.preventDefault();$("registerBox").classList.add("hidden");$("loginBox").classList.remove("hidden")};
+document.querySelectorAll("[data-close]").forEach(b=>
+b.onclick=()=>hideModal(b.dataset.close));
+
+$("showRegister").onclick=e=>{
+e.preventDefault();
+$("loginBox").classList.add("hidden");
+$("registerBox").classList.remove("hidden");
+};
+$("showLogin").onclick=e=>{
+e.preventDefault();
+$("registerBox").classList.add("hidden");
+$("loginBox").classList.remove("hidden");
+};
 
 $("registerBtn").onclick=async()=>{
-const name=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
+const name=$("regName").value.trim();
+const email=$("regEmail").value.trim();
+const password=$("regPassword").value;
 if(!name||!email||!password)return toast("সব তথ্য পূরণ করো।");
 if(password.length<6)return toast("Password কমপক্ষে ৬ অক্ষর হতে হবে।");
 try{
@@ -282,17 +475,25 @@ toast("অ্যাকাউন্ট তৈরি হয়েছে।");
 };
 
 $("loginBtn").onclick=async()=>{
-try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value)}
-catch(e){showError(e)}
+try{
+await signInWithEmailAndPassword(
+auth,$("loginEmail").value.trim(),$("loginPassword").value
+);
+}catch(e){showError(e)}
 };
+
 $("forgot").onclick=async e=>{
 e.preventDefault();
 const email=$("loginEmail").value.trim();
 if(!email)return toast("আগে Email লিখো।");
-try{await sendPasswordResetEmail(auth,email);toast("Password reset email পাঠানো হয়েছে।")}
-catch(e){showError(e)}
+try{
+await sendPasswordResetEmail(auth,email);
+toast("Password reset email পাঠানো হয়েছে।");
+}catch(e){showError(e)}
 };
+
 $("logoutBtn").onclick=()=>signOut(auth);
+$("menuLogout").onclick=()=>signOut(auth);
 
 await setPersistence(auth,browserLocalPersistence);
 
@@ -317,28 +518,38 @@ async function loadMyProfile(){
 const snap=await get(ref(db,"profiles/"+me.uid));
 if(snap.exists())profile=snap.val();
 else{
-profile={uid:me.uid,name:me.displayName||"HeyU Member",email:me.email,handle:"@heyu"+me.uid.slice(0,8),bio:""};
+profile={
+uid:me.uid,name:me.displayName||"HeyU Member",
+email:me.email,handle:"@heyu"+me.uid.slice(0,8),bio:""
+};
 await set(ref(db,"profiles/"+me.uid),profile);
-await set(ref(db,"publicProfiles/"+me.uid),{uid:me.uid,name:profile.name,handle:profile.handle,bio:""});
+await set(ref(db,"publicProfiles/"+me.uid),{
+uid:me.uid,name:profile.name,handle:profile.handle,bio:""
+});
 }
-$("myAvatar").textContent=(profile.name||"H").charAt(0).toUpperCase();
-$("modalAvatar").textContent=(profile.name||"H").charAt(0).toUpperCase();
+const initial=(profile.name||"H").charAt(0).toUpperCase();
+$("myAvatar").textContent=initial;
+$("modalAvatar").textContent=initial;
 $("modalName").textContent=profile.name||"HeyU Member";
 $("accountEmail").textContent=me.email||"";
 $("profileName").textContent=profile.name||"";
 $("profileHandle").textContent=profile.handle||"";
-$("profileAvatar").textContent=(profile.name||"H").charAt(0).toUpperCase();
+$("profileAvatar").textContent=initial;
 $("profileBio").value=profile.bio||"";
 }
 
 function go(page){
 document.querySelectorAll("main>section").forEach(s=>s.classList.add("hidden"));
 $(page+"Page")?.classList.remove("hidden");
-document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+document.querySelectorAll("[data-page]").forEach(b=>
+b.classList.toggle("active",b.dataset.page===page));
 if(page==="profile")loadMyPosts();
 if(page==="friends")loadPeople();
+if(page==="saved")loadSavedPosts();
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>go(b.dataset.page));
+
+document.querySelectorAll("[data-page]").forEach(b=>
+b.onclick=()=>go(b.dataset.page));
 
 function openComposer(){
 $("postText").value="";
@@ -347,15 +558,22 @@ $("postLocation").classList.add("hidden");
 setVisibility("public");
 showModal("postModal");
 }
+
 $("openPost").onclick=$("confessionBtn").onclick=openComposer;
-$("locationBtn").onclick=()=>{openComposer();$("postLocation").classList.remove("hidden")};
-$("addLocation").onclick=()=>$("postLocation").classList.toggle("hidden");
+$("locationBtn").onclick=()=>{
+openComposer();
+$("postLocation").classList.remove("hidden");
+};
+$("addLocation").onclick=()=>
+$("postLocation").classList.toggle("hidden");
 
 function setVisibility(v){
 visibility=v;
 $("publicBtn").classList.toggle("selected",v==="public");
 $("anonymousBtn").classList.toggle("selected",v==="anonymous");
-$("visibilityHint").textContent=v==="public"?"তোমার নাম ও প্রোফাইলসহ পোস্ট প্রকাশ হবে।":"সাধারণ সদস্যদের কাছে তোমার পরিচয় গোপন থাকবে।";
+$("visibilityHint").textContent=v==="public"
+?"তোমার নাম ও প্রোফাইলসহ পোস্ট প্রকাশ হবে।"
+:"সাধারণ সদস্যদের কাছে তোমার পরিচয় গোপন থাকবে।";
 }
 $("publicBtn").onclick=()=>setVisibility("public");
 $("anonymousBtn").onclick=()=>setVisibility("anonymous");
@@ -365,26 +583,37 @@ const text=$("postText").value.trim();
 const locationName=$("postLocation").value.trim();
 if(!text)return toast("তোমার Confession লিখো।");
 const btn=$("publishBtn");
-btn.disabled=true;btn.textContent="প্রকাশ হচ্ছে...";
+btn.disabled=true;
+btn.textContent="প্রকাশ হচ্ছে...";
 try{
 const postRef=push(ref(db,"communityPosts"));
+const id=postRef.key;
 const post={
-uid:me.uid,
 text,
 anonymous:visibility==="anonymous",
 createdAt:Date.now()
 };
 if(visibility==="public"){
+post.uid=me.uid;
 post.name=profile.name||"HeyU Member";
 post.handle=profile.handle||"";
 }
 if(locationName)post.location=locationName;
-await set(postRef,post);
+
+// মালিকানা আলাদা private path-এ রাখা হচ্ছে
+const updates={};
+updates["communityPosts/"+id]=post;
+updates["privatePostOwners/"+me.uid+"/"+id]=true;
+await update(ref(db),updates);
+
 hideModal("postModal");
 toast("তোমার Confession প্রকাশ হয়েছে।");
 go("home");
 }catch(e){showError(e)}
-finally{btn.disabled=false;btn.textContent="Confession প্রকাশ করো"}
+finally{
+btn.disabled=false;
+btn.textContent="Confession প্রকাশ করো";
+}
 };
 
 function renderPost(id,p){
@@ -393,8 +622,11 @@ const anonymous=p.anonymous===true;
 const name=anonymous?"গোপন কনফেশন":(p.name||"HeyU Member");
 const commentHtml=Object.values(comments)
 .sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))
-.map(c=>`<div class="comment"><b>${esc(c.name||"Member")}</b>${esc(c.text||"")}</div>`).join("");
+.map(c=>`<div class="comment"><b>${esc(c.name||"Member")}</b>${esc(c.text||"")}</div>`)
+.join("");
 const date=new Date(p.createdAt||Date.now()).toLocaleString("bn-BD");
+const liked=!!likes[me.uid];
+
 return `<article class="card" id="post-${esc(id)}">
 <div class="post-head">
 <div class="avatar">${anonymous?"♥":esc((p.name||"H").charAt(0))}</div>
@@ -402,25 +634,28 @@ return `<article class="card" id="post-${esc(id)}">
 <div class="post-name">${esc(name)}</div>
 <div class="post-meta">${anonymous?"পরিচয় গোপন":esc(p.handle||"HeyU Member")} · ${esc(date)}</div>
 </div>
-<button class="ib" style="width:34px;height:34px" data-action="options" data-id="${esc(id)}" data-owner="${esc(p.uid)}">•••</button>
+<button class="ib" style="width:34px;height:34px"
+data-action="options" data-id="${esc(id)}">•••</button>
 </div>
 <div class="post-text">${esc(p.text||"")}</div>
 ${p.location?`<div class="location">⌖ ${esc(p.location)}</div>`:""}
-<div class="stats"><span>👍 ${Object.keys(likes).length} Likes</span><span>${Object.keys(comments).length} Comments</span></div>
+<div class="stats">
+<span>👍 ${Object.keys(likes).length} Likes</span>
+<span>${Object.keys(comments).length} Comments</span>
+</div>
 <div class="post-actions">
-<button class="${likes[me.uid]?"liked":""}" data-action="like" data-id="${esc(id)}">👍 Like</button>
+<button class="${liked?"liked":""}" data-action="like" data-id="${esc(id)}">👍 Like</button>
 <button data-action="focus" data-id="${esc(id)}">💬 Comment</button>
 <button data-action="share" data-id="${esc(id)}">↗ Share</button>
 </div>
 <div class="comments">${commentHtml}</div>
 <div class="comment-row">
-<input class="comment-input" id="comment-${esc(id)}" placeholder="একটি Comment লিখো...">
+<input class="comment-input" id="comment-${esc(id)}" maxlength="2000" placeholder="একটি Comment লিখো...">
 <button class="send" data-action="comment" data-id="${esc(id)}">Send</button>
 </div>
 </article>`;
 }
 
-/* সকল লগইন করা সদস্যের জন্য একটিই shared realtime feed */
 function startFeed(){
 if(feedUnsubscribe)feedUnsubscribe();
 feedUnsubscribe=onValue(ref(db,"communityPosts"),snap=>{
@@ -428,7 +663,12 @@ const entries=Object.entries(snap.val()||{});
 entries.sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
 $("feed").innerHTML=entries.map(([id,p])=>renderPost(id,p)).join("")||
 '<div class="empty">এখনো কোনো Confession নেই। প্রথম পোস্টটি তুমি করো।</div>';
-},e=>showError(e));
+},showError);
+}
+
+async function ownsPost(id){
+const snap=await get(ref(db,"privatePostOwners/"+me.uid+"/"+id));
+return snap.exists()&&snap.val()===true;
 }
 
 $("feed").addEventListener("click",async e=>{
@@ -447,7 +687,8 @@ if(action==="comment"){
 const input=$("comment-"+id),text=input.value.trim();
 if(!text)return;
 await push(ref(db,"communityPosts/"+id+"/comments"),{
-uid:me.uid,name:profile.name||"Member",text,createdAt:Date.now()
+uid:me.uid,name:profile.name||"Member",
+text,createdAt:Date.now()
 });
 input.value="";
 }
@@ -455,21 +696,28 @@ if(action==="share"){
 const url=location.href.split("#")[0]+"#post-"+id;
 try{
 if(navigator.share)await navigator.share({title:"HeyU Confession",url});
-else{await navigator.clipboard.writeText(url);toast("পোস্টের লিংক কপি হয়েছে।")}
-}catch(err){if(err.name!=="AbortError")toast("Share করা যায়নি।")}
+else{
+await navigator.clipboard.writeText(url);
+toast("পোস্টের লিংক কপি হয়েছে।");
+}
+}catch(err){
+if(err.name!=="AbortError")toast("Share করা যায়নি।");
+}
 }
 if(action==="options"){
-if(b.dataset.owner===me.uid){
-if(confirm("তোমার এই Confession মুছে ফেলবে?"))
-await remove(ref(db,"communityPosts/"+id));
+if(await ownsPost(id)){
+if(confirm("তোমার এই Confession মুছে ফেলবে?")){
+const updates={};
+updates["communityPosts/"+id]=null;
+updates["privatePostOwners/"+me.uid+"/"+id]=null;
+await update(ref(db),updates);
+toast("পোস্ট মুছে ফেলা হয়েছে।");
+}
 }else{
 const reason=prompt("Report করার কারণ লিখো:");
 if(reason?.trim()){
 await push(ref(db,"reports/"+id),{
-reporterUid:me.uid,
-postOwnerUid:b.dataset.owner,
-reason:reason.trim(),
-createdAt:Date.now()
+reporterUid:me.uid,reason:reason.trim(),createdAt:Date.now()
 });
 toast("Report পাঠানো হয়েছে।");
 }
@@ -480,9 +728,11 @@ toast("Report পাঠানো হয়েছে।");
 
 async function loadMyPosts(){
 try{
-const snap=await get(ref(db,"communityPosts"));
-const entries=Object.entries(snap.val()||{})
-.filter(([id,p])=>p.uid===me.uid)
+const snap=await get(ref(db,"privatePostOwners/"+me.uid));
+const ids=Object.keys(snap.val()||{});
+const postsSnap=await get(ref(db,"communityPosts"));
+const all=postsSnap.val()||{};
+const entries=ids.filter(id=>all[id]).map(id=>[id,all[id]])
 .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
 $("myPosts").innerHTML=entries.map(([id,p])=>renderPost(id,p)).join("")||
 '<div class="empty">তুমি এখনো কোনো Confession প্রকাশ করোনি।</div>';
@@ -496,18 +746,36 @@ get(ref(db,"publicProfiles")),
 get(ref(db,"friends/"+me.uid)),
 get(ref(db,"friendRequests/"+me.uid))
 ]);
-const users=usersSnap.val()||{},friends=friendsSnap.val()||{},requests=requestsSnap.val()||{};
+const users=usersSnap.val()||{};
+const friends=friendsSnap.val()||{};
+const requests=requestsSnap.val()||{};
+
 $("people").innerHTML=Object.entries(users)
 .filter(([uid])=>uid!==me.uid&&!friends[uid])
 .slice(0,40)
-.map(([uid,u])=>`<div class="row" style="padding:8px 0"><b class="grow">${esc(u.name||"Member")}</b><button class="soft" data-add="${esc(uid)}">Add Friend</button></div>`).join("")||'<p class="muted">নতুন সদস্য পাওয়া যায়নি।</p>';
-$("friends").innerHTML=Object.keys(friends).map(uid=>`<div style="padding:7px">${esc(users[uid]?.name||"Member")}</div>`).join("")||'<p class="muted">এখনো Friend নেই।</p>';
-$("requests").innerHTML=Object.entries(requests).map(([uid])=>`<div class="row" style="padding:8px 0"><b class="grow">${esc(users[uid]?.name||"Member")}</b><button class="soft" data-accept="${esc(uid)}">Confirm</button></div>`).join("")||'<p class="muted">কোনো Request নেই।</p>';
+.map(([uid,u])=>`
+<div class="row" style="padding:8px 0">
+<b class="grow">${esc(u.name||"Member")}</b>
+<button class="soft" data-add="${esc(uid)}">Add Friend</button>
+</div>`).join("")||
+'<p class="muted">নতুন সদস্য পাওয়া যায়নি।</p>';
+
+$("friends").innerHTML=Object.keys(friends)
+.map(uid=>`<div style="padding:7px">${esc(users[uid]?.name||"Member")}</div>`)
+.join("")||'<p class="muted">এখনো Friend নেই।</p>';
+
+$("requests").innerHTML=Object.entries(requests)
+.map(([uid])=>`
+<div class="row" style="padding:8px 0">
+<b class="grow">${esc(users[uid]?.name||"Member")}</b>
+<button class="soft" data-accept="${esc(uid)}">Confirm</button>
+</div>`).join("")||'<p class="muted">কোনো Request নেই।</p>';
 }catch(e){showError(e)}
 }
 
 $("friendsPage").addEventListener("click",async e=>{
-const add=e.target.closest("[data-add]"),accept=e.target.closest("[data-accept]");
+const add=e.target.closest("[data-add]");
+const accept=e.target.closest("[data-accept]");
 try{
 if(add){
 const uid=add.dataset.add;
@@ -517,7 +785,8 @@ uid:me.uid,name:profile.name,createdAt:Date.now()
 toast("Friend Request পাঠানো হয়েছে।");
 }
 if(accept){
-const uid=accept.dataset.accept,updates={};
+const uid=accept.dataset.accept;
+const updates={};
 updates["friends/"+me.uid+"/"+uid]=true;
 updates["friends/"+uid+"/"+me.uid]=true;
 updates["friendRequests/"+me.uid+"/"+uid]=null;
@@ -532,16 +801,24 @@ $("searchInput").oninput=async()=>{
 const q=$("searchInput").value.trim().toLowerCase();
 if(!q){$("searchResults").innerHTML="";return}
 try{
-const snap=await get(ref(db,"publicProfiles")),users=snap.val()||{};
-const found=Object.entries(users).filter(([uid,u])=>uid!==me.uid&&
-((u.name||"").toLowerCase().includes(q)||(u.handle||"").toLowerCase().includes(q)));
-$("searchResults").innerHTML=found.map(([uid,u])=>
-`<div class="row" style="padding:9px 0"><b class="grow">${esc(u.name||"Member")} <small>${esc(u.handle||"")}</small></b><button class="soft" data-search-add="${esc(uid)}">Add Friend</button></div>`
-).join("")||'<p class="muted">কাউকে পাওয়া যায়নি।</p>';
+const snap=await get(ref(db,"publicProfiles"));
+const users=snap.val()||{};
+const found=Object.entries(users).filter(([uid,u])=>
+uid!==me.uid&&(
+(u.name||"").toLowerCase().includes(q)||
+(u.handle||"").toLowerCase().includes(q)
+));
+$("searchResults").innerHTML=found.map(([uid,u])=>`
+<div class="row" style="padding:9px 0">
+<b class="grow">${esc(u.name||"Member")} <small>${esc(u.handle||"")}</small></b>
+<button class="soft" data-search-add="${esc(uid)}">Add Friend</button>
+</div>`).join("")||'<p class="muted">কাউকে পাওয়া যায়নি।</p>';
 }catch(e){showError(e)}
 };
+
 $("searchResults").onclick=async e=>{
-const b=e.target.closest("[data-search-add]");if(!b)return;
+const b=e.target.closest("[data-search-add]");
+if(!b)return;
 try{
 await set(ref(db,"friendRequests/"+b.dataset.searchAdd+"/"+me.uid),{
 uid:me.uid,name:profile.name,createdAt:Date.now()
@@ -551,7 +828,7 @@ toast("Friend Request পাঠানো হয়েছে।");
 };
 
 $("saveProfile").onclick=async()=>{
-const name=profile.name||"HeyU Member",bio=$("profileBio").value.trim();
+const bio=$("profileBio").value.trim();
 try{
 await update(ref(db,"profiles/"+me.uid),{bio});
 await update(ref(db,"publicProfiles/"+me.uid),{bio});
@@ -559,6 +836,22 @@ profile.bio=bio;
 toast("Profile আপডেট হয়েছে।");
 }catch(e){showError(e)}
 };
+
+async function loadSavedPosts(){
+try{
+const savedSnap=await get(ref(db,"savedPosts/"+me.uid));
+const postSnap=await get(ref(db,"communityPosts"));
+const saved=savedSnap.val()||{},posts=postSnap.val()||{};
+const ids=Object.keys(saved).filter(id=>posts[id]);
+$("savedPosts").innerHTML=ids.map(id=>renderPost(id,posts[id])).join("")||
+'<div class="card empty">এখনো কোনো পোস্ট Save করা হয়নি।</div>';
+}catch(e){showError(e)}
+}
+
+// Story ও ভবিষ্যৎ ফিচারের জন্য এখনো backend তৈরি হয়নি
+$("createStory").onclick=()=>toast("Story ফিচার পরবর্তী আপডেটে যুক্ত হবে।");
+document.querySelectorAll("[data-story]").forEach(b=>
+b.onclick=()=>toast("Stories ফিচার পরবর্তী আপডেটে যুক্ত হবে।"));
 
 </script>
 </body>
