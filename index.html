@@ -8,28 +8,19 @@
 
 <style>
 :root{
---pink:#f6e6ee;
---lav:#eae4f5;
---wine:#8f3155;
---ink:#302832;
---muted:#817681;
---line:#eadfe7;
---bg:#f4f2f5;
---blue:#1877f2;
+--pink:#f6e6ee;--lav:#eae4f5;--wine:#8f3155;
+--ink:#302832;--muted:#817681;--line:#eadfe7;
+--bg:#f4f2f5;--blue:#1877f2;
 }
 *{box-sizing:border-box}
-body{
-margin:0;background:var(--bg);color:var(--ink);
-font-family:Arial,"Noto Sans Bengali",sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Bengali",sans-serif}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
 .top{
-height:62px;background:white;display:flex;
-align-items:center;justify-content:space-between;
-padding:0 15px;position:sticky;top:0;z-index:20;
-border-bottom:1px solid var(--line);
+height:62px;background:white;display:flex;align-items:center;
+justify-content:space-between;padding:0 15px;position:sticky;
+top:0;z-index:20;border-bottom:1px solid var(--line);
 }
 .logo{font-size:28px;font-weight:900;color:var(--wine)}
 .actions{display:flex;gap:8px}
@@ -46,176 +37,103 @@ position:sticky;top:62px;z-index:19;
 flex:1;border:0;background:white;padding:10px 3px;
 color:var(--muted);font-size:12px;
 }
-.nav button.active{
-color:var(--wine);border-bottom:3px solid var(--wine);
-font-weight:bold;
-}
+.nav button.active{color:var(--wine);border-bottom:3px solid var(--wine);font-weight:bold}
 .nav span{display:block;font-size:20px;margin-bottom:3px}
 main{max-width:760px;margin:auto;padding:12px 12px 90px}
-.card{
-background:white;border:1px solid var(--line);
-border-radius:16px;margin-bottom:12px;overflow:hidden;
-}
+.card{background:white;border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
 .pad{padding:14px}
 .row{display:flex;align-items:center;gap:10px}
 .grow{flex:1;min-width:0}
 .avatar{
 width:42px;height:42px;flex-shrink:0;border-radius:50%;
-background:var(--lav);color:var(--wine);
-display:grid;place-items:center;font-weight:bold;font-size:17px;
+background:var(--lav);color:var(--wine);display:grid;
+place-items:center;font-weight:bold;font-size:17px;
 }
 .composer{padding:13px}
 .compose{
 flex:1;border:0;border-radius:25px;background:#f5f2f5;
 text-align:left;padding:13px 15px;color:#756b75;font-size:14px;
 }
-.compose-actions{
-display:flex;border-top:1px solid var(--line);
-margin-top:12px;padding-top:8px;
-}
-.compose-actions button{
-flex:1;border:0;background:white;padding:9px 3px;
-color:#655b65;font-size:13px;font-weight:bold;
-}
+.compose-actions{display:flex;border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.compose-actions button{flex:1;border:0;background:white;padding:9px 3px;color:#655b65;font-size:13px;font-weight:bold}
 .post-head{display:flex;align-items:center;gap:10px;padding:13px}
 .post-name{font-weight:bold;font-size:14px}
 .post-meta{font-size:11px;color:var(--muted);margin-top:4px}
-.post-text{
-padding:0 14px 14px;white-space:pre-wrap;
-overflow-wrap:anywhere;line-height:1.7;font-size:15px;
-}
+.post-text{padding:0 14px 14px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.7;font-size:15px}
 .location{padding:0 14px 11px;color:var(--muted);font-size:12px}
-.stats{
-display:flex;justify-content:space-between;padding:10px 14px;
-border-bottom:1px solid #f0eaf0;color:var(--muted);font-size:12px;
-}
+.stats{display:flex;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #f0eaf0;color:var(--muted);font-size:12px}
 .post-actions{display:flex;padding:3px}
-.post-actions button{
-flex:1;border:0;background:white;padding:11px 2px;
-color:#5c5660;font-size:13px;font-weight:bold;
-}
+.post-actions button{flex:1;border:0;background:white;padding:11px 2px;color:#5c5660;font-size:13px;font-weight:bold}
 .post-actions button.liked{color:var(--blue)}
 .comments{padding:0 14px}
 .comment{font-size:13px;margin:8px 0;line-height:1.5;overflow-wrap:anywhere}
 .comment b{margin-right:5px}
 .comment-row{display:flex;align-items:center;gap:7px;padding:10px 13px 13px}
-.comment-input{
-flex:1;min-width:0;border:0;background:#f3f0f4;
-border-radius:22px;padding:11px 14px;outline:none;
-}
+.comment-input{flex:1;min-width:0;border:0;background:#f3f0f4;border-radius:22px;padding:11px 14px;outline:none}
 .send{border:0;background:white;color:var(--wine);font-weight:bold}
 .title{font-size:21px;margin:5px 3px 14px}
-.field{
-width:100%;border:1px solid var(--line);border-radius:10px;
-padding:12px;margin:6px 0;outline:none;background:white;
-}
+.field{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0;outline:none;background:white}
 textarea.field{min-height:120px;resize:vertical}
-.primary{
-border:0;background:var(--wine);color:white;
-border-radius:10px;padding:12px;font-weight:bold;
-}
+.primary{border:0;background:var(--wine);color:white;border-radius:10px;padding:12px;font-weight:bold}
+.primary:disabled{opacity:.6}
 .full{width:100%}
-.soft{
-border:0;background:var(--pink);color:var(--wine);
-border-radius:10px;padding:10px 13px;font-weight:bold;
-}
+.soft{border:0;background:var(--pink);color:var(--wine);border-radius:10px;padding:10px 13px;font-weight:bold}
 .muted{color:var(--muted);font-size:12px}
 .empty{text-align:center;color:var(--muted);padding:25px 12px}
-.menu-banner{
-background:linear-gradient(120deg,#8f3155,#a77ade);
-color:white;border-radius:20px;padding:20px;
-margin-bottom:15px;
-}
-.menu-banner .avatar{
-width:62px;height:62px;border:2px solid #ffffff99;
-background:#ffffff22;color:white;font-size:24px;
-}
-.profile-pill{
-border:0;background:#fff;color:var(--wine);
-border-radius:25px;padding:11px 17px;font-weight:bold;
-}
-.menu-grid{
-display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
-gap:12px;padding:12px;
-}
-.menu-card{
-min-height:150px;border:1px solid #e9e5e9;
-border-radius:22px;background:white;
-padding:17px 14px;text-align:left;
-box-shadow:0 3px 9px #30283208;
-display:flex;flex-direction:column;justify-content:center;gap:11px;
-color:var(--ink);
-}
+.menu-banner{background:linear-gradient(120deg,#8f3155,#a77ade);color:white;border-radius:20px;padding:20px;margin-bottom:15px}
+.menu-banner .avatar{width:62px;height:62px;border:2px solid #ffffff99;background:#ffffff22;color:white;font-size:24px}
+.profile-pill{border:0;background:#fff;color:var(--wine);border-radius:25px;padding:11px 17px;font-weight:bold}
+.menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+.menu-card{min-height:150px;border:1px solid #e9e5e9;border-radius:22px;background:white;padding:17px 14px;text-align:left;box-shadow:0 3px 9px #30283208;display:flex;flex-direction:column;justify-content:center;gap:11px;color:var(--ink)}
 .menu-card:active{background:#fcf7fa}
 .menu-top{display:flex;align-items:center;gap:11px}
-.menu-icon{
-width:35px;height:35px;flex-shrink:0;
-display:grid;place-items:center;
-color:var(--wine);font-size:25px;
-}
+.menu-icon{width:35px;height:35px;flex-shrink:0;display:grid;place-items:center;color:var(--wine);font-size:25px}
 .menu-card strong{font-size:18px;line-height:1.3}
-.menu-card small{
-font-size:14px;color:var(--muted);line-height:1.6;
-}
-.menu-footer{
-background:linear-gradient(120deg,#f6e6ee,#eae4f5);
-border-radius:20px;padding:20px;margin-top:15px;
-color:var(--wine);font-weight:bold;
-}
-.modal-bg{
-position:fixed;inset:0;background:#17101988;z-index:50;
-display:flex;align-items:center;justify-content:center;padding:12px;
-}
-.modal{
-background:white;width:min(100%,470px);border-radius:16px;
-max-height:90vh;overflow:auto;
-}
-.modal-head{
-padding:14px;border-bottom:1px solid var(--line);
-display:flex;justify-content:space-between;align-items:center;
-}
+.menu-card small{font-size:14px;color:var(--muted);line-height:1.6}
+.menu-footer{background:linear-gradient(120deg,#f6e6ee,#eae4f5);border-radius:20px;padding:20px;margin-top:15px;color:var(--wine);font-weight:bold}
+.modal-bg{position:fixed;inset:0;background:#17101988;z-index:50;display:flex;align-items:center;justify-content:center;padding:12px}
+.modal{background:white;width:min(100%,470px);border-radius:16px;max-height:90vh;overflow:auto}
+.modal-head{padding:14px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
 .modal-head h3{margin:0}
 .close{border:0;border-radius:50%;width:34px;height:34px}
 .modal-body{padding:14px}
 .visibility{display:flex;gap:8px;margin:10px 0}
-.visibility button{
-flex:1;padding:11px;border:1px solid var(--line);
-border-radius:10px;background:white;
-}
-.visibility button.selected{
-border:2px solid var(--wine);color:var(--wine);
-background:#fbf4f8;font-weight:bold;
-}
+.visibility button{flex:1;padding:11px;border:1px solid var(--line);border-radius:10px;background:white}
+.visibility button.selected{border:2px solid var(--wine);color:var(--wine);background:#fbf4f8;font-weight:bold}
 .modal-foot{padding:12px 14px;border-top:1px solid var(--line)}
-#toast{
-display:none;position:fixed;z-index:100;bottom:78px;
-left:50%;transform:translateX(-50%);
-background:#302832;color:white;padding:12px 16px;
-border-radius:10px;font-size:13px;max-width:90%;text-align:center;
-}
+#toast{display:none;position:fixed;z-index:100;bottom:78px;left:50%;transform:translateX(-50%);background:#302832;color:white;padding:12px 16px;border-radius:10px;font-size:13px;max-width:90%;text-align:center}
 .auth{max-width:420px;margin:7vh auto;padding:15px}
 .auth-logo{text-align:center;font-size:36px;font-weight:900;color:var(--wine)}
-.bottom{
-position:fixed;bottom:0;left:0;right:0;height:65px;
-display:flex;background:white;border-top:1px solid var(--line);
-z-index:30;padding-bottom:env(safe-area-inset-bottom);
-}
-.bottom button{
-flex:1;border:0;background:white;color:#756b75;font-size:11px;
-}
+.bottom{position:fixed;bottom:0;left:0;right:0;height:65px;display:flex;background:white;border-top:1px solid var(--line);z-index:30;padding-bottom:env(safe-area-inset-bottom)}
+.bottom button{flex:1;border:0;background:white;color:#756b75;font-size:11px}
 .bottom button span{display:block;font-size:22px;margin-bottom:3px}
 .bottom button.active{color:var(--wine)}
 .notice-icon{font-size:19px}
-.notice-banner{
-background:linear-gradient(120deg,#8f3155,#a77ade);
-color:white;border-radius:16px;padding:18px;margin-bottom:12px;
-}
+.notice-banner{background:linear-gradient(120deg,#8f3155,#a77ade);color:white;border-radius:16px;padding:18px;margin-bottom:12px}
 .notice-banner h3{margin:0 0 7px;font-size:19px}
 .notice-banner p{margin:0;font-size:13px;line-height:1.6;color:#ffffffdf}
-.notice-empty{
-text-align:center;padding:35px 15px;color:var(--muted);
-}
+.notice-empty{text-align:center;padding:35px 15px;color:var(--muted)}
 .notice-empty .notice-symbol{font-size:42px;margin-bottom:12px}
+
+/* প্রথমবারের গাজীপুর স্বাগত পপআপ */
+.welcome-bg{align-items:flex-start;padding-top:9vh}
+.welcome-card{
+width:min(100%,430px);background:white;border-radius:20px;
+overflow:hidden;box-shadow:0 15px 50px #0003;
+animation:welcomeIn .35s ease;
+}
+@keyframes welcomeIn{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+.welcome-top{
+background:linear-gradient(125deg,#8f3155,#a77ade);
+color:white;padding:24px 20px;text-align:center;
+}
+.welcome-top .welcome-icon{font-size:38px}
+.welcome-top h2{margin:8px 0;font-size:24px}
+.welcome-top p{margin:0;font-size:13px;color:#ffffffdf}
+.welcome-body{padding:20px;text-align:center;line-height:1.8}
+.welcome-body strong{color:var(--wine)}
+.welcome-body p{font-size:14px;color:#756b75;margin:8px 0 17px}
+.welcome-body button{width:100%}
 @media(min-width:561px){.bottom{display:none}}
 @media(max-width:560px){
 .nav{display:none}
@@ -237,19 +155,20 @@ main{padding-left:10px;padding-right:10px}
 
 <div class="card pad" id="loginBox">
 <h3>Log In</h3>
-<input class="field" id="loginEmail" type="email" placeholder="Email">
-<input class="field" id="loginPassword" type="password" placeholder="Password">
+<input class="field" id="loginName" maxlength="40" autocomplete="username" placeholder="তোমার নাম">
+<input class="field" id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
 <button class="primary full" id="loginBtn">Log In</button>
-<p style="text-align:center"><a href="#" id="forgot">Forgot Password?</a></p>
+<p class="muted" style="text-align:center">তোমার নাম ও পাসওয়ার্ড দিয়ে প্রবেশ করো।</p>
 <p style="text-align:center">নতুন সদস্য? <a href="#" id="showRegister">Create Account</a></p>
 </div>
 
 <div class="card pad hidden" id="registerBox">
 <h3>Create Account</h3>
-<input class="field" id="regName" placeholder="তোমার নাম">
-<input class="field" id="regEmail" type="email" placeholder="Email">
-<input class="field" id="regPassword" type="password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+<input class="field" id="regName" maxlength="40" autocomplete="name" placeholder="তোমার নাম">
+<input class="field" id="regPassword" type="password" autocomplete="new-password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
+<input class="field" id="regConfirmPassword" type="password" autocomplete="new-password" placeholder="Confirm Password">
 <button class="primary full" id="registerBtn">Sign Up</button>
+<p class="muted" style="text-align:center">একই নাম দিয়ে একাধিক অ্যাকাউন্ট খোলা যাবে না।</p>
 <p style="text-align:center"><a href="#" id="showLogin">আগের অ্যাকাউন্টে লগইন</a></p>
 </div>
 </div>
@@ -315,15 +234,12 @@ main{padding-left:10px;padding-right:10px}
 <div class="card pad empty">এখনো কোনো Notification নেই।</div>
 </section>
 
-<!-- নতুন Notice Board পেজ -->
 <section id="noticesPage" class="hidden">
 <h2 class="title">📢 Notice Board</h2>
-
 <div class="notice-banner">
 <h3>♥ HeyU Notice Box</h3>
 <p>HeyU কমিউনিটির গুরুত্বপূর্ণ ঘোষণা, আপডেট ও তথ্য এখানে প্রকাশ করা হবে।</p>
 </div>
-
 <div class="card">
 <div class="notice-empty">
 <div class="notice-symbol">📭</div>
@@ -374,57 +290,46 @@ main{padding-left:10px;padding-right:10px}
 
 <div class="card">
 <div class="menu-grid">
-
 <button class="menu-card" data-page="profile">
 <div class="menu-top"><span class="menu-icon">♙</span><strong>Profile</strong></div>
 <small>তোমার প্রোফাইল দেখো ও পরিবর্তন করো</small>
 </button>
-
 <button class="menu-card" data-page="friends">
 <div class="menu-top"><span class="menu-icon">♧</span><strong>Friends</strong></div>
 <small>বন্ধুদের সাথে যুক্ত হও</small>
 </button>
-
 <button class="menu-card" data-page="saved">
 <div class="menu-top"><span class="menu-icon">♧</span><strong>Saved</strong></div>
 <small>পছন্দের পোস্ট সংরক্ষণ করো</small>
 </button>
-
 <button class="menu-card" data-page="messenger">
 <div class="menu-top"><span class="menu-icon">▢</span><strong>Messenger</strong></div>
 <small>ব্যক্তিগত মেসেজ পাঠাও</small>
 </button>
-
 <button class="menu-card" data-page="notifications">
 <div class="menu-top"><span class="menu-icon">♧</span><strong>Notifications</strong></div>
 <small>সকল নোটিফিকেশন দেখো</small>
 </button>
-
 <button class="menu-card" data-page="heartspace">
 <div class="menu-top"><span class="menu-icon">♡</span><strong>HeartSpace AI</strong></div>
 <small>পরে যুক্ত করা হবে</small>
 </button>
-
 <button class="menu-card" data-page="settings">
 <div class="menu-top"><span class="menu-icon">⚙</span><strong>Settings</strong></div>
 <small>অ্যাকাউন্ট ও সেটিংস</small>
 </button>
-
 <button class="menu-card" data-page="privacy">
 <div class="menu-top"><span class="menu-icon">♢</span><strong>Privacy Center</strong></div>
 <small>নিরাপত্তা ও গোপনীয়তা</small>
 </button>
-
 <button class="menu-card" data-page="help">
 <div class="menu-top"><span class="menu-icon">ⓘ</span><strong>Help &amp; Support</strong></div>
 <small>সাহায্য ও সমস্যা জানাও</small>
 </button>
-
 <button class="menu-card" data-page="about">
 <div class="menu-top"><span class="menu-icon">ⓘ</span><strong>About HeyU</strong></div>
 <small>HeyU সম্পর্কে জানুন</small>
 </button>
-
 </div>
 </div>
 
@@ -485,13 +390,13 @@ main{padding-left:10px;padding-right:10px}
 </nav>
 </section>
 
+<!-- Confession Modal -->
 <div class="modal-bg hidden" id="postModal">
 <div class="modal">
 <div class="modal-head">
 <h3>♥ নতুন Confession</h3>
 <button class="close" data-close="postModal">✕</button>
 </div>
-
 <div class="modal-body">
 <div class="row">
 <div class="avatar" id="modalAvatar">H</div>
@@ -500,13 +405,10 @@ main{padding-left:10px;padding-right:10px}
 <div class="muted">তোমার অনুভূতিগুলো প্রকাশ করো</div>
 </div>
 </div>
-
 <p style="font-size:13px;line-height:1.6;color:#756b75">
 আনন্দ, কষ্ট, ভালো লাগা, অভিমান কিংবা জীবনের না-বলা গল্প—নিজের মতো করে লিখে ফেলো।
 </p>
-
 <textarea class="field" id="postText" maxlength="5000" placeholder="তোমার Confession লিখো..."></textarea>
-
 <div style="border:1px solid var(--line);border-radius:10px;padding:10px">
 <b style="font-size:13px">পোস্টের পরিচয় নির্বাচন করো</b>
 <div class="visibility">
@@ -515,13 +417,27 @@ main{padding-left:10px;padding-right:10px}
 </div>
 <div class="muted" id="visibilityHint">তোমার নাম ও প্রোফাইলসহ পোস্ট প্রকাশ হবে।</div>
 </div>
-
 <button class="soft" id="addLocation" style="margin-top:10px">⌖ লোকেশন যোগ করো</button>
 <input class="field hidden" id="postLocation" maxlength="150" placeholder="জায়গার নাম লিখো">
 </div>
-
 <div class="modal-foot">
 <button class="primary full" id="publishBtn">Confession প্রকাশ করো</button>
+</div>
+</div>
+</div>
+
+<!-- প্রথমবারের গাজীপুর স্বাগত পপআপ -->
+<div class="modal-bg welcome-bg hidden" id="gazipurWelcome">
+<div class="welcome-card">
+<div class="welcome-top">
+<div class="welcome-icon">📍</div>
+<h2>স্বাগতম গাজীপুরে!</h2>
+<p>Welcome to HeyU Community</p>
+</div>
+<div class="welcome-body">
+<strong>গাজীপুরের মানুষের সংযোগের নতুন ঠিকানা — HeyU</strong>
+<p>বন্ধুত্ব, অনুভূতি ও কমিউনিটির গল্প নিয়ে তোমাকে স্বাগতম। HeyU-এর সঙ্গে যুক্ত হও এবং কমিউনিটির অংশ হয়ে ওঠো।</p>
+<button class="primary" id="closeGazipurWelcome">শুরু করি ♥</button>
 </div>
 </div>
 </div>
@@ -533,8 +449,8 @@ import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-ap
 
 import{
 getAuth,onAuthStateChanged,createUserWithEmailAndPassword,
-signInWithEmailAndPassword,sendPasswordResetEmail,signOut,
-updateProfile,setPersistence,browserLocalPersistence
+signInWithEmailAndPassword,signOut,updateProfile,
+setPersistence,browserLocalPersistence
 }from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 
 import{
@@ -567,22 +483,79 @@ $("toast").style.display="block";
 setTimeout(()=>$("toast").style.display="none",3000);
 }
 
+/*
+  নাম থেকে Firebase-এর জন্য একটি গোপন Email ID তৈরি।
+  ব্যবহারকারীকে এই ID দেখানো বা টাইপ করা লাগবে না।
+*/
+function normalizeName(name){
+return name.trim().normalize("NFKC").replace(/\s+/g," ").toLowerCase();
+}
+
+async function makeLoginEmail(name){
+const normalized=normalizeName(name);
+const bytes=new TextEncoder().encode(normalized);
+const hash=await crypto.subtle.digest("SHA-256",bytes);
+const hex=Array.from(new Uint8Array(hash))
+.map(b=>b.toString(16).padStart(2,"0")).join("");
+return "u-"+hex.slice(0,48)+"@heyu-login.com";
+}
+
 function showError(e){
 console.error(e);
-if(e.code==="auth/invalid-credential")return toast("Email অথবা Password সঠিক নয়।");
-if(e.code==="auth/email-already-in-use")return toast("এই Email আগে ব্যবহার করা হয়েছে।");
-if(e.code==="auth/weak-password")return toast("Password কমপক্ষে ৬ অক্ষর হতে হবে।");
-if(String(e.code).includes("PERMISSION_DENIED"))return toast("Firebase Rules অনুমতি দিচ্ছে না।");
+
+if(e.code==="auth/invalid-credential"||
+e.code==="auth/user-not-found"||
+e.code==="auth/wrong-password"){
+return toast("নাম অথবা পাসওয়ার্ড সঠিক নয়।");
+}
+if(e.code==="auth/email-already-in-use"){
+return toast("এই নাম দিয়ে আগে থেকেই অ্যাকাউন্ট খোলা আছে।");
+}
+if(e.code==="auth/weak-password"){
+return toast("Password কমপক্ষে ৬ অক্ষর হতে হবে।");
+}
+if(e.code==="auth/too-many-requests"){
+return toast("অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করো।");
+}
+if(String(e.code).includes("PERMISSION_DENIED")){
+return toast("Firebase Rules অনুমতি দিচ্ছে না।");
+}
 toast("সমস্যা হয়েছে: "+(e.message||"আবার চেষ্টা করো।"));
 }
 
 function showModal(id){$(id).classList.remove("hidden")}
 function hideModal(id){$(id).classList.add("hidden")}
 
-document.querySelectorAll("[data-close]").forEach(b=>
-b.onclick=()=>hideModal(b.dataset.close)
-);
+document.querySelectorAll("[data-close]").forEach(b=>{
+b.onclick=()=>hideModal(b.dataset.close);
+});
 
+/* গাজীপুর পপআপ একবার দেখানো */
+const WELCOME_KEY="heyu_gazipur_welcome_seen_v1";
+
+function showFirstWelcome(){
+try{
+if(!localStorage.getItem(WELCOME_KEY)){
+showModal("gazipurWelcome");
+}
+}catch(e){
+showModal("gazipurWelcome");
+}
+}
+
+function closeWelcome(){
+try{
+localStorage.setItem(WELCOME_KEY,"yes");
+}catch(e){}
+hideModal("gazipurWelcome");
+}
+
+$("closeGazipurWelcome").onclick=closeWelcome;
+
+/* প্রথমবারের পপআপ */
+showFirstWelcome();
+
+/* Register/Login page switch */
 $("showRegister").onclick=e=>{
 e.preventDefault();
 $("loginBox").classList.add("hidden");
@@ -595,23 +568,46 @@ $("registerBox").classList.add("hidden");
 $("loginBox").classList.remove("hidden");
 };
 
+/* নতুন অ্যাকাউন্ট: নাম + পাসওয়ার্ড + কনফার্ম */
 $("registerBtn").onclick=async()=>{
 const name=$("regName").value.trim();
-const email=$("regEmail").value.trim();
 const password=$("regPassword").value;
+const confirmPassword=$("regConfirmPassword").value;
 
-if(!name||!email||!password)return toast("সব তথ্য পূরণ করো।");
-if(password.length<6)return toast("Password কমপক্ষে ৬ অক্ষর হতে হবে।");
+if(!name||!password||!confirmPassword){
+return toast("সব তথ্য পূরণ করো।");
+}
+if(name.length<2||name.length>40){
+return toast("নাম ২ থেকে ৪০ অক্ষরের মধ্যে হতে হবে।");
+}
+if(password.length<6){
+return toast("Password কমপক্ষে ৬ অক্ষর হতে হবে।");
+}
+if(password!==confirmPassword){
+return toast("দুটি Password মিলছে না।");
+}
+
+const btn=$("registerBtn");
+btn.disabled=true;
+btn.textContent="অ্যাকাউন্ট তৈরি হচ্ছে...";
 
 try{
-const credential=await createUserWithEmailAndPassword(auth,email,password);
+const hiddenEmail=await makeLoginEmail(name);
+
+const credential=await createUserWithEmailAndPassword(
+auth,hiddenEmail,password
+);
+
 await updateProfile(credential.user,{displayName:name});
 
 const uid=credential.user.uid;
 const handle="@heyu"+uid.slice(0,8);
 
 const data={
-uid,name,email,handle,bio:"",
+uid,
+name,
+handle,
+bio:"",
 createdAt:Date.now()
 };
 
@@ -620,41 +616,62 @@ await set(ref(db,"publicProfiles/"+uid),{
 uid,name,handle,bio:""
 });
 
-toast("অ্যাকাউন্ট তৈরি হয়েছে।");
-}catch(e){showError(e)}
+$("regName").value="";
+$("regPassword").value="";
+$("regConfirmPassword").value="";
+
+toast("অ্যাকাউন্ট তৈরি হয়েছে। HeyU-তে স্বাগতম!");
+
+}catch(e){
+if(e.code==="auth/email-already-in-use"){
+toast("এই নাম দিয়ে আগে থেকেই অ্যাকাউন্ট আছে। অন্য নাম ব্যবহার করো।");
+}else{
+showError(e);
+}
+}finally{
+btn.disabled=false;
+btn.textContent="Sign Up";
+}
 };
 
+/* লগইন: শুধু নাম + পাসওয়ার্ড */
 $("loginBtn").onclick=async()=>{
-try{
-await signInWithEmailAndPassword(
-auth,$("loginEmail").value.trim(),
-$("loginPassword").value
-);
-}catch(e){showError(e)}
-};
+const name=$("loginName").value.trim();
+const password=$("loginPassword").value;
 
-$("forgot").onclick=async e=>{
-e.preventDefault();
-const email=$("loginEmail").value.trim();
+if(!name||!password)return toast("নাম ও Password লিখো।");
 
-if(!email)return toast("আগে Email লিখো।");
+const btn=$("loginBtn");
+btn.disabled=true;
+btn.textContent="লগইন হচ্ছে...";
 
 try{
-await sendPasswordResetEmail(auth,email);
-toast("Password reset email পাঠানো হয়েছে।");
-}catch(e){showError(e)}
+const hiddenEmail=await makeLoginEmail(name);
+await signInWithEmailAndPassword(auth,hiddenEmail,password);
+$("loginPassword").value="";
+toast("লগইন সফল হয়েছে।");
+}catch(e){
+showError(e);
+}finally{
+btn.disabled=false;
+btn.textContent="Log In";
+}
 };
 
 $("logoutBtn").onclick=()=>signOut(auth);
 $("menuLogout").onclick=()=>signOut(auth);
 
+/* লগইন সেশন ফোনে সংরক্ষণ */
 await setPersistence(auth,browserLocalPersistence);
 
 onAuthStateChanged(auth,async user=>{
 me=user;
 
 if(!user){
-if(feedUnsubscribe)feedUnsubscribe();
+if(feedUnsubscribe){
+feedUnsubscribe();
+feedUnsubscribe=null;
+}
 $("authScreen").classList.remove("hidden");
 $("appScreen").classList.add("hidden");
 return;
@@ -667,18 +684,20 @@ try{
 await loadMyProfile();
 startFeed();
 go("home");
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 });
 
 async function loadMyProfile(){
 const snap=await get(ref(db,"profiles/"+me.uid));
 
-if(snap.exists())profile=snap.val();
-else{
+if(snap.exists()){
+profile=snap.val();
+}else{
 profile={
 uid:me.uid,
 name:me.displayName||"HeyU Member",
-email:me.email,
 handle:"@heyu"+me.uid.slice(0,8),
 bio:""
 };
@@ -698,7 +717,7 @@ const initial=(profile.name||"H").charAt(0).toUpperCase();
 $("myAvatar").textContent=initial;
 $("modalAvatar").textContent=initial;
 $("modalName").textContent=profile.name||"HeyU Member";
-$("accountEmail").textContent=me.email||"";
+$("accountEmail").textContent="লগইন নাম: "+(profile.name||"");
 $("profileName").textContent=profile.name||"";
 $("profileHandle").textContent=profile.handle||"";
 $("profileAvatar").textContent=initial;
@@ -748,10 +767,8 @@ $("postLocation").classList.toggle("hidden");
 
 function setVisibility(v){
 visibility=v;
-
 $("publicBtn").classList.toggle("selected",v==="public");
 $("anonymousBtn").classList.toggle("selected",v==="anonymous");
-
 $("visibilityHint").textContent=v==="public"
 ?"তোমার নাম ও প্রোফাইলসহ পোস্ট প্রকাশ হবে।"
 :"সাধারণ সদস্যদের কাছে তোমার পরিচয় গোপন থাকবে।";
@@ -785,7 +802,6 @@ if(visibility==="public"){
 post.name=profile.name||"HeyU Member";
 post.handle=profile.handle||"";
 }
-
 if(locationName)post.location=locationName;
 
 const updates={};
@@ -798,8 +814,9 @@ hideModal("postModal");
 toast("তোমার Confession প্রকাশ হয়েছে।");
 go("home");
 
-}catch(e){showError(e)}
-finally{
+}catch(e){
+showError(e);
+}finally{
 btn.disabled=false;
 btn.textContent="Confession প্রকাশ করো";
 }
@@ -809,53 +826,41 @@ function renderPost(id,p){
 const likes=p.likes||{};
 const comments=p.comments||{};
 const anonymous=p.anonymous===true;
-
 const name=anonymous?"গোপন কনফেশন":(p.name||"HeyU Member");
 
 const commentHtml=Object.values(comments)
 .sort((a,b)=>(a.createdAt||0)-(b.createdAt||0))
-.map(c=>
-`<div class="comment"><b>${esc(c.name||"Member")}</b>${esc(c.text||"")}</div>`
-).join("");
+.map(c=>`<div class="comment"><b>${esc(c.name||"Member")}</b>${esc(c.text||"")}</div>`)
+.join("");
 
 const date=new Date(p.createdAt||Date.now()).toLocaleString("bn-BD");
 
 return `<article class="card" id="post-${esc(id)}">
-
 <div class="post-head">
 <div class="avatar">${anonymous?"♥":esc((p.name||"H").charAt(0))}</div>
 <div class="grow">
 <div class="post-name">${esc(name)}</div>
 <div class="post-meta">${anonymous?"পরিচয় গোপন":esc(p.handle||"HeyU Member")} · ${esc(date)}</div>
 </div>
-<button class="ib" style="width:34px;height:34px"
-data-action="options" data-id="${esc(id)}">•••</button>
+<button class="ib" style="width:34px;height:34px" data-action="options" data-id="${esc(id)}">•••</button>
 </div>
-
 <div class="post-text">${esc(p.text||"")}</div>
-
 ${p.location?`<div class="location">⌖ ${esc(p.location)}</div>`:""}
-
 <div class="stats">
 <span>👍 ${Object.keys(likes).length} Likes</span>
 <span>${Object.keys(comments).length} Comments</span>
 </div>
-
 <div class="post-actions">
 <button class="${likes[me.uid]?"liked":""}" data-action="like" data-id="${esc(id)}">♡ Like</button>
 <button data-action="focus" data-id="${esc(id)}">▢ Comment</button>
 <button data-action="share" data-id="${esc(id)}">↗ Share</button>
 <button data-action="save" data-id="${esc(id)}">▣ Save</button>
 </div>
-
 <div class="comments">${commentHtml}</div>
-
 <div class="comment-row">
-<input class="comment-input" id="comment-${esc(id)}"
-maxlength="2000" placeholder="একটি Comment লিখো...">
+<input class="comment-input" id="comment-${esc(id)}" maxlength="2000" placeholder="একটি Comment লিখো...">
 <button class="send" data-action="comment" data-id="${esc(id)}">Send</button>
 </div>
-
 </article>`;
 }
 
@@ -864,10 +869,7 @@ if(feedUnsubscribe)feedUnsubscribe();
 
 feedUnsubscribe=onValue(ref(db,"communityPosts"),snap=>{
 const entries=Object.entries(snap.val()||{});
-
-entries.sort((a,b)=>
-(b[1].createdAt||0)-(a[1].createdAt||0)
-);
+entries.sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
 
 $("feed").innerHTML=entries.map(([id,p])=>
 renderPost(id,p)
@@ -879,11 +881,9 @@ renderPost(id,p)
 
 async function ownsPost(id){
 const snap=await get(ref(db,"privatePostOwners/"+me.uid+"/"+id));
-
 if(snap.exists())return snap.val()===true;
 
 const post=await get(ref(db,"communityPosts/"+id));
-
 return post.exists()&&post.val().uid===me.uid;
 }
 
@@ -900,23 +900,18 @@ const action=b.dataset.action;
 const id=b.dataset.id;
 
 try{
-
 if(action==="like"){
 const likeRef=ref(db,"communityPosts/"+id+"/likes/"+me.uid);
 const existing=await get(likeRef);
-
 if(existing.exists())await remove(likeRef);
 else await set(likeRef,true);
 }
 
-if(action==="focus"){
-$("comment-"+id)?.focus();
-}
+if(action==="focus")$("comment-"+id)?.focus();
 
 if(action==="comment"){
 const input=$("comment-"+id);
 const text=input.value.trim();
-
 if(!text)return;
 
 await push(ref(db,"communityPosts/"+id+"/comments"),{
@@ -925,17 +920,13 @@ name:profile.name||"Member",
 text,
 createdAt:Date.now()
 });
-
 input.value="";
 }
 
-if(action==="save"){
-await savePost(id);
-}
+if(action==="save")await savePost(id);
 
 if(action==="share"){
 const url=location.href.split("#")[0]+"#post-"+id;
-
 try{
 if(navigator.share){
 await navigator.share({title:"HeyU Confession",url});
@@ -950,21 +941,15 @@ if(err.name!=="AbortError")toast("Share করা যায়নি।");
 
 if(action==="options"){
 if(await ownsPost(id)){
-
 if(confirm("তোমার এই Confession মুছে ফেলবে?")){
 const updates={};
-
 updates["communityPosts/"+id]=null;
 updates["privatePostOwners/"+me.uid+"/"+id]=null;
-
 await update(ref(db),updates);
 toast("পোস্ট মুছে ফেলা হয়েছে।");
 }
-
 }else{
-
 const reason=prompt("Report করার কারণ লিখো:");
-
 if(reason?.trim()){
 await push(ref(db,"reports/"+id),{
 reporterUid:me.uid,
@@ -972,34 +957,31 @@ postOwnerUid:"",
 reason:reason.trim(),
 createdAt:Date.now()
 });
-
 toast("Report পাঠানো হয়েছে।");
 }
 }
 }
-
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 });
 
 async function loadMyPosts(){
 try{
 const snap=await get(ref(db,"privatePostOwners/"+me.uid));
 const ids=Object.keys(snap.val()||{});
-
 const postsSnap=await get(ref(db,"communityPosts"));
 const all=postsSnap.val()||{};
 
-const entries=ids
-.filter(id=>all[id])
+const entries=ids.filter(id=>all[id])
 .map(id=>[id,all[id]])
 .sort((a,b)=>(b[1].createdAt||0)-(a[1].createdAt||0));
 
-$("myPosts").innerHTML=entries
-.map(([id,p])=>renderPost(id,p))
-.join("")||
+$("myPosts").innerHTML=entries.map(([id,p])=>renderPost(id,p)).join("")||
 '<div class="empty">তুমি এখনো কোনো Confession প্রকাশ করোনি।</div>';
-
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 }
 
 async function loadPeople(){
@@ -1021,26 +1003,24 @@ $("people").innerHTML=Object.entries(users)
 <div class="row" style="padding:8px 0">
 <b class="grow">${esc(u.name||"Member")}</b>
 <button class="soft" data-add="${esc(uid)}">Add Friend</button>
-</div>
-`).join("")||
+</div>`).join("")||
 '<p class="muted">নতুন সদস্য পাওয়া যায়নি।</p>';
 
 $("friends").innerHTML=Object.keys(friends)
-.map(uid=>`
-<div style="padding:7px">${esc(users[uid]?.name||"Member")}</div>
-`).join("")||
-'<p class="muted">এখনো Friend নেই।</p>';
+.map(uid=>`<div style="padding:7px">${esc(users[uid]?.name||"Member")}</div>`)
+.join("")||'<p class="muted">এখনো Friend নেই।</p>';
 
 $("requests").innerHTML=Object.entries(requests)
 .map(([uid])=>`
 <div class="row" style="padding:8px 0">
 <b class="grow">${esc(users[uid]?.name||"Member")}</b>
 <button class="soft" data-accept="${esc(uid)}">Confirm</button>
-</div>
-`).join("")||
+</div>`).join("")||
 '<p class="muted">কোনো Request নেই।</p>';
 
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 }
 
 $("friendsPage").addEventListener("click",async e=>{
@@ -1048,39 +1028,33 @@ const add=e.target.closest("[data-add]");
 const accept=e.target.closest("[data-accept]");
 
 try{
-
 if(add){
 const uid=add.dataset.add;
-
 await set(ref(db,"friendRequests/"+uid+"/"+me.uid),{
 uid:me.uid,
 name:profile.name,
 createdAt:Date.now()
 });
-
 toast("Friend Request পাঠানো হয়েছে।");
 }
 
 if(accept){
 const uid=accept.dataset.accept;
 const updates={};
-
 updates["friends/"+me.uid+"/"+uid]=true;
 updates["friends/"+uid+"/"+me.uid]=true;
 updates["friendRequests/"+me.uid+"/"+uid]=null;
-
 await update(ref(db),updates);
 toast("Friend যুক্ত হয়েছে।");
 }
-
 loadPeople();
-
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 });
 
 $("searchInput").oninput=async()=>{
 const q=$("searchInput").value.trim().toLowerCase();
-
 if(!q){
 $("searchResults").innerHTML="";
 return;
@@ -1101,11 +1075,12 @@ $("searchResults").innerHTML=found.map(([uid,u])=>`
 <div class="row" style="padding:9px 0">
 <b class="grow">${esc(u.name||"Member")} <small>${esc(u.handle||"")}</small></b>
 <button class="soft" data-search-add="${esc(uid)}">Add Friend</button>
-</div>
-`).join("")||
+</div>`).join("")||
 '<p class="muted">কাউকে পাওয়া যায়নি।</p>';
 
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 };
 
 $("searchResults").onclick=async e=>{
@@ -1118,10 +1093,10 @@ uid:me.uid,
 name:profile.name,
 createdAt:Date.now()
 });
-
 toast("Friend Request পাঠানো হয়েছে।");
-
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 };
 
 $("saveProfile").onclick=async()=>{
@@ -1130,11 +1105,11 @@ const bio=$("profileBio").value.trim();
 try{
 await update(ref(db,"profiles/"+me.uid),{bio});
 await update(ref(db,"publicProfiles/"+me.uid),{bio});
-
 profile.bio=bio;
 toast("Profile আপডেট হয়েছে।");
-
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 };
 
 async function loadSavedPosts(){
@@ -1146,15 +1121,14 @@ get(ref(db,"communityPosts"))
 
 const saved=savedSnap.val()||{};
 const posts=postsSnap.val()||{};
-
 const ids=Object.keys(saved).filter(id=>posts[id]);
 
-$("savedPosts").innerHTML=ids
-.map(id=>renderPost(id,posts[id]))
-.join("")||
+$("savedPosts").innerHTML=ids.map(id=>renderPost(id,posts[id])).join("")||
 '<div class="card empty">এখনো কোনো পোস্ট Save করা হয়নি।</div>';
 
-}catch(e){showError(e)}
+}catch(e){
+showError(e);
+}
 }
 </script>
 
