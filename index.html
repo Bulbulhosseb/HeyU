@@ -2,444 +2,341 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#28190F">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#171321">
 <title>স্কুল জীবনের প্রথম প্রেম</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Tiro+Bangla:ital@0;1&display=swap');
-
 :root{
- --paper:#F0E2C5;
- --paper2:#E9D7B5;
- --ink:#493322;
+ --paper:#F3E8D2;
+ --ink:#403027;
  --gold:#A47A43;
- --dark:#24170F;
- --red:#873D32;
+ --dark:#171321;
  --line:#B99A69;
+ --reading-size:18px;
 }
-
 *{box-sizing:border-box}
 html,body{
- margin:0;
- width:100%;
- min-height:100%;
- background:var(--dark);
- color:var(--ink);
- font-family:'Hind Siliguri',serif;
-}
-body{overflow:hidden}
-button{font-family:inherit;cursor:pointer}
-button:focus{outline:none}
-
-#app{
- width:100%;
- height:100dvh;
- display:flex;
- flex-direction:column;
- background:
- radial-gradient(ellipse at top,#49301D,#1B110B 75%);
-}
-
-.topbar{
- height:52px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- padding:0 15px;
- color:#EBD5AE;
- flex-shrink:0;
-}
-.brand{
- font-family:'Tiro Bangla',serif;
- font-size:17px;
-}
-.top-actions{display:flex;gap:9px}
-.top-actions button{
- background:transparent;
- border:1px solid #765638;
- color:#EBD5AE;
- border-radius:50%;
- width:35px;height:35px;
- font-size:16px;
-}
-
-.stage{
- flex:1;
- min-height:0;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:8px 12px;
- perspective:1200px;
-}
-
-.book-page{
- width:min(100%,520px);
- height:100%;
- max-height:790px;
- position:relative;
+ margin:0;width:100%;height:100%;
  overflow:hidden;
+ background:#171321;color:var(--ink);
+ font-family:"Noto Serif Bengali","Hind Siliguri",serif;
+}
+button{font-family:inherit;cursor:pointer}
+#app{
+ width:100%;height:100dvh;
+ display:flex;flex-direction:column;
+ background:radial-gradient(ellipse at top,#38283E,#100D17 78%);
+}
+.topbar{
+ height:48px;flex-shrink:0;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 14px;color:#EBD5AE;
+}
+.brand{font-size:15px;letter-spacing:1px}
+.top-actions{display:flex;gap:8px}
+.top-actions button{
+ width:35px;height:35px;border-radius:50%;
+ border:1px solid #70563D;background:#302238;
+ color:#F1DDBB;font-size:17px;
+}
+.stage{
+ flex:1;min-height:0;
+ display:flex;align-items:center;justify-content:center;
+ padding:7px 11px;
+}
+.book-page{
+ width:min(100%,520px);height:100%;max-height:790px;
+ position:relative;overflow:hidden;border-radius:3px;
  background:
- radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.25),transparent 40%),
- repeating-linear-gradient(0deg,rgba(100,70,35,.018) 0px,rgba(100,70,35,.018) 1px,transparent 1px,transparent 4px),
+ radial-gradient(ellipse at 20% 15%,rgba(255,255,255,.3),transparent 40%),
+ repeating-linear-gradient(0deg,rgba(100,70,35,.025) 0px,rgba(100,70,35,.025) 1px,transparent 1px,transparent 4px),
  var(--paper);
  box-shadow:0 12px 35px #0009;
- border-radius:3px;
- transform-origin:left center;
- transition:transform .35s ease,opacity .3s;
+ transition:opacity .2s,transform .2s;
 }
-
-.book-page.turning{transform:rotateY(-8deg);opacity:.65}
-
+.book-page.turning{opacity:.5;transform:scale(.985)}
 .inner-border{
- position:absolute;
- inset:10px;
+ position:absolute;inset:10px;
  border:1px solid var(--line);
- pointer-events:none;
+ pointer-events:none;z-index:2;
 }
-.inner-border:before,
-.inner-border:after{
- content:"✦";
- position:absolute;
- color:#9C7542;
- font-size:17px;
-}
-.inner-border:before{top:-10px;left:50%;transform:translateX(-50%)}
-.inner-border:after{bottom:-10px;left:50%;transform:translateX(-50%)}
-
-.page-content{
- position:relative;
- z-index:1;
- height:100%;
- overflow-y:auto;
- padding:30px 25px 34px;
- scrollbar-width:none;
-}
-.page-content::-webkit-scrollbar{display:none}
-
-.page-number{
- position:absolute;
- bottom:15px;
- left:0;right:0;
- text-align:center;
- font-family:'Tiro Bangla',serif;
- font-size:13px;
- color:#98774D;
-}
-
-.ornament{
- text-align:center;
- color:#987344;
- letter-spacing:5px;
- font-size:18px;
- margin:12px 0;
-}
-.small-label{
- text-align:center;
- font-size:11px;
- letter-spacing:3px;
- color:#947248;
-}
-
-.cover{
- height:100%;
- display:flex;
- flex-direction:column;
- align-items:center;
- text-align:center;
- padding:28px 18px 24px;
-}
-.cover-brand{
- background:#56351D;
- color:#F1D8A9;
- border-radius:30px;
- padding:5px 22px;
- font-family:Georgia,serif;
- font-size:14px;
- letter-spacing:1px;
-}
-.cover-tagline{
- margin-top:20px;
- font-family:'Tiro Bangla',serif;
+.inner-border:before,.inner-border:after{
+ content:"✦";position:absolute;left:50%;
+ transform:translateX(-50%);color:#987344;
  font-size:16px;
- color:#69452A;
 }
-.cover-title{
- margin:12px 0 8px;
- font-family:'Tiro Bangla',serif;
- font-size:clamp(34px,8vw,48px);
- line-height:1.4;
- font-weight:bold;
- color:#352216;
- text-shadow:1px 1px #D8BB8C;
-}
-.cover-title span{color:#963C2D}
-.cover-subtitle{
- font-family:'Tiro Bangla',serif;
- font-size:15px;
- color:#6B4B2D;
-}
-.cover-art{
- width:100%;
- flex:1;
- min-height:180px;
- max-height:340px;
- margin:12px 0 5px;
-}
-.cover-author{
- font-family:'Tiro Bangla',serif;
- font-size:clamp(23px,6vw,31px);
- font-style:italic;
- color:#352216;
- transform:rotate(-3deg);
- border-bottom:2px solid #79532D;
- padding:0 12px 4px;
-}
-.cover-author-label{
- margin-top:7px;
- font-size:13px;
- color:#80603C;
- letter-spacing:3px;
-}
-
-.title-page{
- height:100%;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- text-align:center;
-}
-.title-page h1{
- font-family:'Tiro Bangla',serif;
- font-size:32px;
- line-height:1.5;
-}
-.title-page .author{
- font-family:'Tiro Bangla',serif;
- font-size:24px;
- font-style:italic;
- margin-top:30px;
-}
-.title-page p{
- font-size:13px;
- color:#856643;
-}
-
-.intro-page h2,.contents-page h2{
- font-family:'Tiro Bangla',serif;
- text-align:center;
- font-size:26px;
- margin:15px 0;
-}
-.intro-text{
- font-family:'Tiro Bangla',serif;
- font-size:18px;
- line-height:2;
- text-align:justify;
- text-indent:35px;
-}
-.contents-list{margin-top:18px}
-.chapter-link{
- width:100%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
- padding:10px 2px;
- border:0;
- border-bottom:1px dotted #AD8B5A;
- background:transparent;
- color:#493322;
- text-align:left;
- font-family:'Tiro Bangla',serif;
- font-size:15px;
-}
-.chapter-link:active{background:#E1CEAA}
-.chapter-link span:last-child{color:#987344;font-size:12px}
-
-.story-page h2{
- font-family:'Tiro Bangla',serif;
- text-align:center;
- font-size:24px;
- margin:0 0 8px;
-}
-.chapter-sub{
- text-align:center;
- color:#987344;
- font-size:12px;
- margin-bottom:22px;
-}
-.story-text{
- font-family:'Tiro Bangla',serif;
- font-size:19px;
- line-height:2;
- text-align:justify;
- white-space:pre-line;
-}
-.story-text p{
- margin:0 0 15px;
- text-indent:28px;
-}
-.story-text .dialogue{
- text-indent:0;
- padding-left:12px;
-}
-
-.controls{
- flex-shrink:0;
- padding:9px 13px 12px;
- display:flex;
- flex-direction:column;
- gap:8px;
-}
-.progress-row{
- display:flex;
- justify-content:space-between;
- color:#C9AD83;
- font-size:11px;
-}
-.progress-track{
- height:3px;
- background:#62482E;
- border-radius:10px;
+.inner-border:before{top:-10px}
+.inner-border:after{bottom:-10px}
+.page-content{
+ position:relative;z-index:1;
+ width:100%;height:100%;
+ padding:25px 23px 35px;
  overflow:hidden;
 }
+.page-number{
+ position:absolute;bottom:13px;left:0;right:0;
+ text-align:center;font-size:13px;color:#98774D;
+ pointer-events:none;
+}
+.ornament{
+ text-align:center;color:#987344;
+ letter-spacing:4px;font-size:17px;margin:12px 0;
+}
+.small-label{
+ text-align:center;font-size:10px;
+ letter-spacing:2px;color:#947248;
+}
+.cover{
+ width:100%;height:100%;
+ display:flex;flex-direction:column;
+ align-items:center;text-align:center;
+ padding:24px 15px 20px;
+ color:#F2DFC0;
+ background:
+ radial-gradient(circle at 75% 15%,#35465D 0,#17243B 27%,transparent 55%),
+ linear-gradient(155deg,#111A2B,#080C16 75%);
+ position:relative;overflow:hidden;
+}
+.cover:before{
+ content:"";position:absolute;inset:0;
+ background:repeating-linear-gradient(115deg,transparent 0 8px,rgba(255,255,255,.018) 9px 10px);
+}
+.cover>*{position:relative}
+.cover-brand{
+ border:1px solid #9B794D;border-radius:25px;
+ padding:5px 18px;color:#E5C89B;
+ font-size:12px;letter-spacing:2px;
+}
+.cover-tagline{
+ margin-top:17px;font-size:14px;color:#C9B18D;
+}
+.cover-title{
+ font-size:clamp(34px,9vw,48px);
+ line-height:1.45;margin:12px 0 4px;
+ color:#E6D4B7;text-shadow:2px 3px 4px #000;
+}
+.cover-title span{
+ color:#B94B48;
+ text-shadow:1px 2px 7px #3B0000;
+}
+.cover-subtitle{font-size:13px;color:#C6B49B}
+.cover-art{
+ width:100%;flex:1;min-height:160px;
+ max-height:330px;margin:8px 0;
+}
+.cover-author{
+ font-family:cursive;
+ font-size:clamp(22px,6vw,30px);
+ color:#F0DAB5;
+ transform:rotate(-4deg);
+ border-bottom:1px solid #B38A56;
+ padding:0 12px 5px;
+}
+.cover-author-label{
+ margin-top:7px;font-size:11px;
+ letter-spacing:3px;color:#C9A879;
+}
+.detail-page{height:100%;display:flex;flex-direction:column;gap:9px}
+.detail-top{
+ background:#263A36;color:#F7E9D1;
+ border-radius:9px;padding:12px;
+}
+.detail-book{
+ display:flex;gap:12px;align-items:center;
+}
+.mini-cover{
+ width:88px;height:116px;flex-shrink:0;
+ border:1px solid #9B794D;border-radius:4px;
+ background:linear-gradient(150deg,#253B53,#080C16);
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:7px;
+ color:#E7D1AD;font-size:17px;line-height:1.7;
+}
+.mini-cover span{color:#BD514A}
+.detail-title{font-size:19px;line-height:1.5;font-weight:bold}
+.detail-author{font-size:13px;color:#E3C69D;margin-top:5px}
+.detail-meta{font-size:11px;color:#D6C8B0;margin-top:5px}
+.stats{display:flex;gap:8px}
+.stat{
+ flex:1;text-align:center;background:#E9DDC8;
+ border-radius:7px;padding:7px 4px;color:#634D42;
+}
+.stat strong{display:block;font-size:18px}
+.stat small{font-size:10px}
+.quick-actions{display:flex;gap:7px}
+.quick-actions button{
+ flex:1;border:0;border-radius:7px;
+ background:#E6D8C0;color:#5A4539;padding:8px 2px;
+ font-size:12px;
+}
+.chapter-heading{
+ display:flex;justify-content:space-between;
+ align-items:center;font-size:15px;font-weight:bold;
+}
+.chapter-grid{
+ flex:1;min-height:0;
+ display:grid;grid-template-columns:repeat(3,1fr);
+ grid-template-rows:repeat(10,1fr);gap:4px;
+}
+.chapter-grid button{
+ min-height:0;border:1px solid #D0B990;
+ background:#F8F0E2;color:#594434;
+ border-radius:5px;padding:3px 2px;
+ font-size:11px;line-height:1.3;
+ overflow:hidden;
+}
+.chapter-grid button:active{background:#E6D1AD}
+.chapter-grid button.done{background:#E7DCC8}
+.chapter-grid button span{display:block;font-weight:bold;color:#9A7041}
+.dedication,.author-note{
+ height:100%;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;text-align:center;
+ padding:12px;
+}
+.dedication h2,.author-note h2,.contents-page h2{
+ font-size:28px;font-weight:500;margin:12px 0;
+}
+.dedication-text,.author-note-text{
+ font-size:17px;line-height:2.05;
+ text-align:center;margin-top:16px;
+}
+.dedication-sign{
+ margin-top:30px;font-style:italic;color:#947248;
+ font-size:15px;
+}
+.contents-page{height:100%;display:flex;flex-direction:column}
+.contents-page h2{text-align:center}
+.contents-list{
+ flex:1;min-height:0;display:grid;
+ grid-template-rows:repeat(10,1fr);gap:4px;
+}
+.chapter-link{
+ width:100%;min-height:0;display:flex;
+ align-items:center;justify-content:space-between;
+ gap:5px;padding:4px 5px;
+ border:0;border-bottom:1px dotted #AD8B5A;
+ background:transparent;color:#493322;
+ text-align:left;font-size:12px;
+}
+.chapter-link span:last-child{color:#987344;font-size:10px}
+.story-page{height:100%;display:flex;flex-direction:column}
+.story-page h2{
+ text-align:center;font-size:23px;line-height:1.5;
+ margin:5px 0;
+}
+.chapter-sub{
+ text-align:center;color:#987344;
+ font-size:11px;margin-bottom:8px;
+}
+.story-text{
+ font-size:var(--reading-size);
+ line-height:1.85;text-align:justify;
+ overflow:hidden;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.story-text p{margin:0 0 12px;text-indent:26px}
+.empty-story{
+ flex:1;display:flex;align-items:center;justify-content:center;
+ text-align:center;color:#927A5E;
+ font-size:15px;line-height:2;padding:15px;
+}
+.controls{
+ flex-shrink:0;padding:8px 13px 11px;
+ display:flex;flex-direction:column;gap:7px;
+}
+.progress-row{
+ display:flex;justify-content:space-between;
+ color:#C9AD83;font-size:11px;
+}
+.progress-track{
+ height:3px;background:#62482E;
+ border-radius:10px;overflow:hidden;
+}
 .progress-fill{
- height:100%;
- width:0%;
- background:#D2AD72;
+ height:100%;width:0;background:#D2AD72;
  transition:width .2s;
 }
-.nav-row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
-}
+.nav-row{display:flex;gap:8px}
 .nav-btn{
- flex:1;
- border:1px solid #88643E;
- border-radius:8px;
- background:#392518;
- color:#F1DDBB;
- padding:10px 5px;
- font-size:13px;
+ flex:1;border:1px solid #88643E;
+ border-radius:8px;background:#392518;
+ color:#F1DDBB;padding:10px 5px;font-size:13px;
 }
-.nav-btn.primary{
- background:#A47A43;
- border-color:#A47A43;
- color:#fff;
- font-weight:600;
-}
+.nav-btn.primary{background:#A47A43;border-color:#A47A43}
 .nav-btn:disabled{opacity:.35}
-
 .modal{
- display:none;
- position:fixed;
- inset:0;
- z-index:10;
- background:#000a;
- align-items:center;
- justify-content:center;
+ display:none;position:fixed;inset:0;z-index:10;
+ background:#000b;align-items:center;justify-content:center;
  padding:18px;
 }
 .modal.show{display:flex}
 .modal-box{
- width:100%;
- max-width:420px;
- max-height:80vh;
- overflow:auto;
- background:var(--paper);
- padding:22px;
- border-radius:12px;
- color:var(--ink);
+ width:100%;max-width:420px;max-height:80dvh;
+ overflow:auto;background:var(--paper);
+ padding:20px;border-radius:12px;color:var(--ink);
 }
-.modal-box h3{
- font-family:'Tiro Bangla',serif;
- text-align:center;
- font-size:23px;
-}
+.modal-box h3{text-align:center;font-size:22px}
 .modal-box button{
- border:0;
- background:#E2D0AC;
- color:#493322;
- padding:10px;
- border-radius:7px;
- width:100%;
- margin:4px 0;
+ border:0;background:#E2D0AC;color:#493322;
+ padding:10px;border-radius:7px;width:100%;margin:4px 0;
 }
-.modal-close{
- background:#65452A!important;
- color:white!important;
- margin-top:12px!important;
-}
+.modal-close{background:#65452A!important;color:white!important}
 .setting-row{
- display:flex;
- align-items:center;
- justify-content:space-between;
- margin:14px 0;
+ display:flex;align-items:center;justify-content:space-between;
+ gap:8px;margin:13px 0;
 }
 .setting-row button{width:auto;min-width:45px}
 .night{
- --paper:#25211D;
- --paper2:#302820;
- --ink:#E7D5B6;
- --line:#80694A;
+ --paper:#25211D;--ink:#E7D5B6;--line:#80694A;
 }
-.night .book-page{
- background:
- repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0px,rgba(255,255,255,.015) 1px,transparent 1px,transparent 4px),
- var(--paper);
-}
-.night .cover-title,.night .cover-author{color:#E8D4B0}
-.night .cover-tagline,.night .cover-subtitle,
-.night .title-page p,.night .chapter-link{color:#D6BD98}
-.night .cover-brand{background:#59432E}
-.night .story-text,.night .intro-text{color:#E7D5B6}
-
-@media(max-height:650px){
- .cover{padding-top:15px}
+.night .book-page{background:var(--paper)}
+.night .detail-page,.night .contents-page{color:#E7D5B6}
+.night .chapter-grid button{background:#383027;color:#E7D5B6;border-color:#68543B}
+.night .chapter-link{color:#E7D5B6}
+.night .dedication-text,.night .author-note-text,.night .story-text{color:#E7D5B6}
+@media(max-height:680px){
+ .page-content{padding:18px 19px 30px}
+ .cover{padding:14px 12px}
  .cover-art{max-height:190px}
- .page-content{padding-top:20px}
- .story-text{font-size:17px;line-height:1.8}
+ .detail-top{padding:8px}
+ .mini-cover{height:90px;width:68px}
+ .detail-title{font-size:16px}
+ .chapter-grid button{font-size:10px}
+ .story-text{line-height:1.72}
 }
 </style>
 </head>
 
 <body>
 <div id="app">
+ <header class="topbar">
+  <div class="brand">✦ বইয়ের পাতা ✦</div>
+  <div class="top-actions">
+   <button onclick="openBookmarks()" title="বুকমার্ক">♧</button>
+   <button onclick="openSettings()" title="সেটিংস">⚙</button>
+  </div>
+ </header>
 
-<header class="topbar">
- <div class="brand">✦ বইয়ের পাতা ✦</div>
- <div class="top-actions">
-  <button onclick="openBookmarks()" title="বুকমার্ক">♧</button>
-  <button onclick="openSettings()" title="সেটিংস">⚙</button>
- </div>
-</header>
+ <main class="stage">
+  <section class="book-page" id="bookPage">
+   <div class="inner-border"></div>
+   <div class="page-content" id="pageContent"></div>
+   <div class="page-number" id="pageNumber"></div>
+  </section>
+ </main>
 
-<main class="stage">
- <section class="book-page" id="bookPage">
-  <div class="inner-border"></div>
-  <div class="page-content" id="pageContent"></div>
-  <div class="page-number" id="pageNumber"></div>
- </section>
-</main>
-
-<footer class="controls">
- <div class="progress-row">
-  <span id="pageLabel">প্রচ্ছদ</span>
-  <span id="progressLabel">০%</span>
- </div>
- <div class="progress-track">
-  <div class="progress-fill" id="progressFill"></div>
- </div>
- <div class="nav-row">
-  <button class="nav-btn" id="prevBtn" onclick="previousPage()">← আগের পৃষ্ঠা</button>
-  <button class="nav-btn primary" id="nextBtn" onclick="nextPage()">পরের পৃষ্ঠা →</button>
- </div>
-</footer>
+ <footer class="controls">
+  <div class="progress-row">
+   <span id="pageLabel">প্রচ্ছদ</span>
+   <span id="progressLabel">০%</span>
+  </div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="nav-row">
+   <button class="nav-btn" id="prevBtn" onclick="previousPage()">← আগের পৃষ্ঠা</button>
+   <button class="nav-btn primary" id="nextBtn" onclick="nextPage()">পরের পৃষ্ঠা →</button>
+  </div>
+ </footer>
 </div>
 
 <div class="modal" id="settingsModal">
@@ -460,6 +357,10 @@ button:focus{outline:none}
    <span>এই পৃষ্ঠা বুকমার্ক</span>
    <button onclick="saveBookmark()">সংরক্ষণ</button>
   </div>
+  <div class="setting-row">
+   <span>বই শেয়ার</span>
+   <button onclick="shareBook()">শেয়ার</button>
+  </div>
   <button class="modal-close" onclick="closeModals()">বন্ধ করুন</button>
  </div>
 </div>
@@ -473,7 +374,7 @@ button:focus{outline:none}
 </div>
 
 <script>
-const chapterTitles = [
+const chapterTitles=[
 "একটা সাধারণ সকাল, অথচ অজানা এক গল্প",
 "নামটা জানার অপেক্ষা",
 "প্রথম কথাটা",
@@ -506,352 +407,319 @@ const chapterTitles = [
 "শেষ বিকেলের সেই স্মৃতি"
 ];
 
-const story = [
-{
- title:chapterTitles[0],
- pages:[
-`সকালটা অন্য সব দিনের মতোই ছিল। জানালার ফাঁক দিয়ে রোদ এসে পড়েছিল আরিয়ানের পড়ার টেবিলে। টেবিলের ওপর খোলা বই, পাশে আধখাওয়া এক গ্লাস পানি। অথচ বইয়ের পাতায় তার মন ছিল না।
+/* পরে প্রতিটি অধ্যায়ের গল্প এখানে যোগ করবে।
+   উদাহরণ:
+   chapterStories[0] = `তোমার গল্পের প্রথম অনুচ্ছেদ।
 
-রান্নাঘর থেকে মায়ের ডাক ভেসে এল।
+   দ্বিতীয় অনুচ্ছেদ।`;
+*/
+const chapterStories=Array(30).fill("");
 
-— আরিয়ান, আর কত ঘুমাবি? স্কুলে যাবি না?
-
-আরিয়ান চোখ মেলে ঘড়ির দিকে তাকাল। সময় খুব বেশি নেই। তাড়াহুড়ো করে বিছানা ছাড়ল সে।
-
-মা আবার বললেন,
-— প্রতিদিন শেষ মুহূর্তে দৌড়াদৌড়ি করিস কেন?
-
-আরিয়ান হেসে বলল,
-— আজকে আর দেরি হবে না, মা।
-
-কথাটা সে প্রায় প্রতিদিনই বলে।`,
-`স্কুলের পোশাক পরে ব্যাগ কাঁধে নিয়ে যখন সে রাস্তায় বের হলো, তখন পাড়ার দোকানগুলো খুলতে শুরু করেছে। রাস্তার পাশে চায়ের দোকানে কয়েকজন বসে গল্প করছে।
-
-কিছুদূর যেতেই সজীবের সঙ্গে দেখা।
-
-— কিরে, আজ এত তাড়াতাড়ি?
-
-— এমনিই। তুই?
-
-— আমি তো সময়মতোই বের হই। দেরি করিস তুই।
-
-দুজন একসঙ্গে হাঁটতে লাগল।
-
-স্কুলের গেটের কাছে পৌঁছে আরিয়ান একবার মাঠের দিকে তাকাল। প্রতিদিনের মতোই পরিচিত জায়গা, পরিচিত মানুষ। তবু সেদিন তার মনে হচ্ছিল, এই সাধারণ দিনের ভেতরেই হয়তো অচেনা কিছু অপেক্ষা করছে।
-
-সে তখনো জানত না, একটা সাধারণ সকালও কখনো কখনো মানুষের জীবনের সবচেয়ে মনে রাখার মতো গল্পের শুরু হয়ে যায়।`
-]
-},
-{
- title:chapterTitles[1],
- pages:[
-`পরদিন স্কুলে গিয়ে আরিয়ান আগের দিনের মতোই বন্ধুদের সঙ্গে মাঠের পাশে দাঁড়িয়েছিল। সজীব কোনো একটা গল্প বলছিল, রাকিব মাঝেমধ্যে হাসছিল। আরিয়ানও হাসছিল, কিন্তু তার চোখ বারবার স্কুলের প্রধান ফটকের দিকে চলে যাচ্ছিল।
-
-সজীব ব্যাপারটা লক্ষ করল।
-
-— কিরে, কাউরে খুঁজতাছিস নাকি?
-
-— না তো।
-
-— তাইলে গেটের দিকে এত তাকাস ক্যান?
-
-আরিয়ান উত্তর দিল না। সে নিজেও জানত না কেন এমন হচ্ছে।
-
-কিছুক্ষণ পর কয়েকজন ছাত্রী একসঙ্গে স্কুলে ঢুকল। তাদের মধ্যে একজনকে দেখে আরিয়ান অকারণেই চুপ হয়ে গেল।`,
-`মেয়েটি খুব স্বাভাবিকভাবে বান্ধবীদের সঙ্গে কথা বলতে বলতে এগিয়ে যাচ্ছিল। তার হাতে কয়েকটি বই, কাঁধে স্কুলব্যাগ। আরিয়ান শুধু একবার তাকিয়েছিল, কিন্তু সেই একবারের মধ্যেই অদ্ভুত একটা কৌতূহল তৈরি হলো।
-
-সজীব কানে কানে বলল,
-
-— নাম জানিস?
-
-— কার?
-
-— আরে, যার দিকে তাকায়া আছিস!
-
-আরিয়ান বিরক্ত হওয়ার ভান করল।
-
-— চুপ কর।
-
-সজীব হেসে বলল,
-
-— নাম না জানলেও সমস্যা নাই। একদিন তো জানতেই পারবি।
-
-সেদিন ক্লাসে বসেও আরিয়ানের মনে একটা প্রশ্ন ঘুরছিল—মেয়েটির নাম কী?
-
-কিছু নাম পরিচয়ের আগেই মনে জায়গা করে নেয়।`
-]
-},
-{
- title:chapterTitles[2],
- pages:[
-`প্রথম কথাটা বলার জন্য আরিয়ান কোনো পরিকল্পনা করেনি। বরং ঘটনাটা ঘটেছিল একেবারেই সাধারণভাবে।
-
-টিফিনের বিরতিতে মেয়েটি ক্লাসের দরজার পাশে দাঁড়িয়ে ছিল। তার হাতে কয়েকটি খাতা। হঠাৎ একটি খাতা মেঝেতে পড়ে গেল।
-
-আরিয়ান পাশেই ছিল। সে খাতাটি তুলে এগিয়ে দিল।
-
-— এই যে, আপনার খাতা।
-
-মেয়েটি খাতাটি নিয়ে মৃদু হেসে বলল,
-
-— ধন্যবাদ।
-
-মাত্র একটি শব্দ। অথচ আরিয়ানের মনে হলো, কথাটা যেন অনেকক্ষণ ধরে তার ভেতরে বাজতে থাকল।`,
-`মেয়েটি চলে যাওয়ার পর রাকিব পেছন থেকে বলল,
-
-— বাহ! আজ তো কথা হয়েই গেল!
-
-আরিয়ান হেসে বলল,
-
-— একটা খাতা তুলে দিয়েছি শুধু।
-
-সজীব বলল,
-
-— সব গল্পের শুরু বড় কোনো ঘটনা দিয়ে হয় না রে। কোনো কোনো গল্প শুরু হয় একটা ছোট্ট ধন্যবাদ থেকে।
-
-আরিয়ান কিছু বলল না।
-
-সেদিন প্রথমবার সে জানতে পারল মেয়েটির নাম—নীরা।
-
-নামটা মনে মনে কয়েকবার বলল সে।
-
-কিছু নাম খুব সহজে উচ্চারণ করা যায়, অথচ কেন জানি মনে হয়, সেই নামের ভেতরে অনেকগুলো অজানা গল্প লুকিয়ে আছে।`
-]
-}
-];
-
-// বাকি অধ্যায়গুলোর নাম ও পৃষ্ঠা কাঠামো প্রস্তুত।
-// সম্পূর্ণ উপন্যাসের লেখা যোগ হলে এখানে প্রতিটি অধ্যায়ের pages-এ লেখা বসাতে হবে।
-for(let i=3;i<chapterTitles.length;i++){
- story.push({
-  title:chapterTitles[i],
-  pages:[
-  `এই অধ্যায়ের সম্পূর্ণ গল্পের লেখা এখানে যোগ করা হবে।\n\n${chapterTitles[i]}—আরিয়ান, নীরা, সজীব ও রাকিবের স্কুলজীবনের গল্প ধীরে ধীরে এগিয়ে যাবে।`
-  ]
- });
-}
-
-let pages=[];
+const pages=[];
 let current=0;
-let fontSize=19;
+let fontSize=18;
 let isNight=false;
-let bookmarks=JSON.parse(localStorage.getItem('bookmarks_v1')||'[]');
+let bookmarks=[];
+try{
+ bookmarks=JSON.parse(localStorage.getItem("novel_bookmarks")||"[]");
+ if(!Array.isArray(bookmarks))bookmarks=[];
+}catch(e){bookmarks=[]}
 
-function addPage(type,title,html){
- pages.push({type,title,html});
+function addPage(type,title,html,chapterIndex=null){
+ pages.push({type,title,html,chapterIndex});
 }
 
-addPage('cover','প্রচ্ছদ',`
-<div class="cover">
- <div class="cover-brand">✦ বাংলা উপন্যাস ✦</div>
- <div class="cover-tagline">— পাতায় পাতায় ভালোবাসার গল্প —</div>
- <h1 class="cover-title">স্কুল জীবনের<br><span>প্রথম প্রেম</span></h1>
- <div class="cover-subtitle">একটি হৃদয়ছোঁয়া বাংলা উপন্যাস</div>
+function coverHTML(){
+ return `
+ <div class="cover">
+  <div class="cover-brand">✦ বাংলা উপন্যাস ✦</div>
+  <div class="cover-tagline">— কিছু স্মৃতি কখনো পুরোনো হয় না —</div>
+  <h1 class="cover-title">স্কুল জীবনের<br><span>প্রথম প্রেম</span></h1>
+  <div class="cover-subtitle">একটি হৃদয়ছোঁয়া বাংলা উপন্যাস</div>
 
- <svg class="cover-art" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
- <defs>
-  <linearGradient id="sky" x2="0" y2="1">
-   <stop stop-color="#D8B77D"/>
-   <stop offset="1" stop-color="#F0D8A9"/>
-  </linearGradient>
- </defs>
- <rect width="360" height="300" fill="url(#sky)" opacity=".35"/>
- <circle cx="275" cy="54" r="25" fill="#C99D5D" opacity=".6"/>
- <path d="M0 225 Q90 185 180 220 T360 210 V300 H0Z" fill="#B68A50" opacity=".45"/>
- <path d="M30 220 V90 M20 130 Q45 40 105 78 Q75 125 30 130" fill="none" stroke="#65472A" stroke-width="7"/>
- <path d="M25 110 Q-5 70 20 45 Q58 42 52 105 M40 95 Q85 30 112 65" fill="#76633D" opacity=".75"/>
- <rect x="170" y="110" width="160" height="105" fill="#B88B58" stroke="#62452B" stroke-width="3"/>
- <path d="M160 112 L250 65 L340 112Z" fill="#805A36" stroke="#62452B" stroke-width="3"/>
- <g fill="#EBD4A7" stroke="#67482C" stroke-width="2">
-  <rect x="190" y="135" width="25" height="35"/>
-  <rect x="235" y="135" width="25" height="35"/>
-  <rect x="280" y="135" width="25" height="35"/>
-  <rect x="235" y="178" width="30" height="37"/>
- </g>
- <g fill="#493322">
-  <circle cx="125" cy="170" r="13"/>
-  <path d="M112 184 L138 184 L145 245 L104 245Z"/>
-  <path d="M115 245 L111 290 L124 290 L130 246 M132 245 L140 290 L153 290 L144 245"/>
-  <circle cx="165" cy="174" r="12"/>
-  <path d="M153 187 L178 187 L183 245 L148 245Z"/>
-  <path d="M153 245 L150 290 L163 290 L166 246 M170 245 L177 290 L190 290 L180 245"/>
- </g>
- <g stroke="#493322" stroke-width="4" fill="none">
-  <path d="M112 191 L96 225 M138 191 L150 225"/>
-  <path d="M153 194 L143 224 M178 194 L190 225"/>
- </g>
- <path d="M0 292 Q80 265 170 290 T360 280" fill="none" stroke="#8D673C" stroke-width="3"/>
- </svg>
+  <svg class="cover-art" viewBox="0 0 360 300" xmlns="http://www.w3.org/2000/svg">
+   <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+     <stop stop-color="#263D5C"/>
+     <stop offset="1" stop-color="#080D19"/>
+    </linearGradient>
+    <linearGradient id="ground" x2="0" y2="1">
+     <stop stop-color="#243349"/>
+     <stop offset="1" stop-color="#090D15"/>
+    </linearGradient>
+   </defs>
+   <rect width="360" height="300" fill="url(#sky)"/>
+   <circle cx="278" cy="54" r="28" fill="#E8D7B4" opacity=".9"/>
+   <circle cx="290" cy="45" r="26" fill="#263D5C"/>
+   <path d="M0 230 Q80 185 170 222 T360 210 V300 H0Z" fill="url(#ground)"/>
+   <g fill="#111B27" stroke="#607087" stroke-width="2">
+    <rect x="170" y="112" width="160" height="108"/>
+    <path d="M158 115 L250 62 L342 115Z"/>
+   </g>
+   <g fill="#D9C7A6" opacity=".6">
+    <rect x="192" y="137" width="25" height="34"/>
+    <rect x="237" y="137" width="25" height="34"/>
+    <rect x="282" y="137" width="25" height="34"/>
+   </g>
+   <rect x="238" y="178" width="28" height="42" fill="#263D5C"/>
+   <g fill="#080C13">
+    <path d="M20 240V105 M8 140Q28 38 82 70Q62 124 20 140 M20 110Q-2 70 20 48Q54 50 49 107"/>
+    <circle cx="115" cy="174" r="13"/>
+    <path d="M103 188H128L136 248H96Z"/>
+    <path d="M102 246L99 292H111L117 248M123 246L132 292H144L134 246"/>
+    <circle cx="157" cy="179" r="12"/>
+    <path d="M145 192H170L176 248H140Z"/>
+    <path d="M146 246L143 292H155L160 248M165 246L173 292H185L176 246"/>
+   </g>
+   <g stroke="#080C13" stroke-width="4" fill="none">
+    <path d="M105 197L91 228M128 197L142 228"/>
+    <path d="M147 198L136 228M169 198L184 228"/>
+   </g>
+   <path d="M0 290Q100 260 190 290T360 280" stroke="#526078" fill="none"/>
+  </svg>
 
- <div class="cover-author">মোহাম্মদ বুলবুল আহমেদ</div>
- <div class="cover-author-label">লেখক</div>
- <div class="ornament">❦ ❧ ❦</div>
-</div>
-`);
+  <div class="cover-author">মোহাম্মদ বুলবুল আহমেদ</div>
+  <div class="cover-author-label">লেখক</div>
+  <div class="ornament">❦ ❧ ❦</div>
+ </div>`;
+}
 
-addPage('title','শিরোনাম পৃষ্ঠা',`
-<div class="title-page">
- <div class="ornament">❦ ❦ ❦</div>
- <div class="small-label">একটি বাংলা উপন্যাস</div>
- <h1>স্কুল জীবনের<br>প্রথম প্রেম</h1>
- <div class="ornament">✦ ✦ ✦</div>
- <p>স্মৃতি • অভিমান • ভালোবাসা • বিচ্ছেদ</p>
- <div class="author">মোহাম্মদ বুলবুল আহমেদ</div>
- <p>লেখক</p>
- <div style="margin-top:55px;color:#987344;font-size:12px">প্রথম সংস্করণ</div>
-</div>
-`);
+function detailHTML(){
+ let chapters=chapterTitles.map((t,i)=>`
+  <button onclick="goToChapter(${i})">
+   <span>${String(i+1).padStart(2,"0")}</span>
+   ${t}
+  </button>`).join("");
+ return `
+ <div class="detail-page">
+  <div class="detail-top">
+   <div class="detail-book">
+    <div class="mini-cover">স্কুল জীবনের<br><span>প্রথম প্রেম</span></div>
+    <div>
+     <div class="detail-title">স্কুল জীবনের প্রথম প্রেম</div>
+     <div class="detail-author">✍ মোহাম্মদ বুলবুল আহমেদ</div>
+     <div class="detail-meta">বাংলা উপন্যাস • ৩০ অধ্যায়</div>
+     <div class="detail-meta">স্মৃতি • বন্ধুত্ব • অনুভূতি</div>
+    </div>
+   </div>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>৩০</strong><small>মোট অধ্যায়</small></div>
+   <div class="stat"><strong id="detailProgress">০%</strong><small>পড়ার অগ্রগতি</small></div>
+  </div>
+  <div class="quick-actions">
+   <button onclick="saveBookmark()">♧ বুকমার্ক</button>
+   <button onclick="shareBook()">↗ শেয়ার</button>
+   <button onclick="openSettings()">⚙ সেটিংস</button>
+  </div>
+  <div class="chapter-heading">
+   <span>অধ্যায়সমূহ</span><small>৩০টি অধ্যায়</small>
+  </div>
+  <div class="chapter-grid">${chapters}</div>
+ </div>`;
+}
 
-addPage('intro','উৎসর্গ',`
-<div class="intro-page">
- <div class="ornament">❦</div>
- <h2>কিছু কথা...</h2>
- <div class="ornament">— ✦ —</div>
- <div class="intro-text">
-  <p>জীবনের কিছু গল্প কখনো পুরোনো হয় না। সময় বদলায়, মানুষ বদলায়, স্কুলের সেই পরিচিত করিডোরও একদিন অচেনা হয়ে যায়। তবু কোনো এক বিকেলে হঠাৎ মনে পড়ে যায়—একটি মুখ, একটি নাম, কিংবা বলা হয়নি এমন কোনো কথা।</p>
-  <p>এই উপন্যাস সেই স্কুলজীবনের গল্প, যেখানে বন্ধুত্বের পাশে জন্ম নেয় ভালো লাগা, ছোট্ট অভিমানে জমে ওঠে দূরত্ব, আর কিছু স্মৃতি সারাজীবন মনের ভেতর থেকে যায়।</p>
-  <p>যারা জীবনের কোনো এক সময়ে স্কুলের করিডোরে দাঁড়িয়ে কারও জন্য অপেক্ষা করেছে, এই গল্প তাদের জন্য।</p>
- </div>
- <div class="ornament" style="margin-top:35px">— সমাপ্ত নয়, শুরু —</div>
-</div>
-`);
+function dedicationHTML(){
+ return `
+ <div class="dedication">
+  <div class="small-label">A DEDICATION</div>
+  <div class="ornament">❦ ❦ ❦</div>
+  <h2>উৎসর্গ</h2>
+  <div class="ornament">— ✦ —</div>
+  <div class="dedication-text">
+   সেইসব মানুষের জন্য,<br>
+   যাদের স্কুলজীবনে কিছু গল্প শুরু হয়েছিল,<br>
+   কিন্তু সব কথা শেষ পর্যন্ত বলা হয়নি।<br><br>
+   যাদের স্মৃতিতে আজও বেঁচে আছে<br>
+   স্কুলের করিডোর, বন্ধুদের হাসি,<br>
+   আর মনের ভেতর যত্নে রাখা<br>
+   কিছু না বলা অনুভূতি।
+  </div>
+  <div class="dedication-sign">ভালোবাসা ও শ্রদ্ধায়</div>
+  <div class="ornament">❦</div>
+ </div>`;
+}
 
-let contentsHtml=`
-<div class="contents-page">
- <div class="small-label">TABLE OF CONTENTS</div>
- <h2>সূচিপত্র</h2>
- <div class="ornament">❦ ✦ ❦</div>
- <div class="contents-list">
-`;
-chapterTitles.forEach((title,i)=>{
- contentsHtml+=`
- <button class="chapter-link" onclick="goToChapter(${i})">
-  <span>${String(i+1).padStart(2,'0')}. ${title}</span>
-  <span>অধ্যায় →</span>
- </button>`;
-});
-contentsHtml+=`</div></div>`;
-addPage('contents','সূচিপত্র',contentsHtml);
+function authorNoteHTML(){
+ return `
+ <div class="author-note">
+  <div class="small-label">FROM THE AUTHOR</div>
+  <div class="ornament">❦</div>
+  <h2>লেখকের কথা</h2>
+  <div class="ornament">— ✦ —</div>
+  <div class="author-note-text">
+   প্রতিটি মানুষের জীবনে কিছু সময় থাকে,<br>
+   যা পেছনে ফেলে এলেও মন থেকে মুছে যায় না।<br><br>
+   স্কুলজীবন তেমনই এক সময়।<br>
+   বন্ধুত্ব, হাসি, অভিমান, অপেক্ষা<br>
+   আর ছোট ছোট অনুভূতিতে গড়ে ওঠে<br>
+   জীবনের কিছু অমূল্য স্মৃতি।<br><br>
+   এই বইয়ের পাতায় সেই সময়ের গল্প<br>
+   তুলে ধরার ছোট্ট একটি চেষ্টা।
+  </div>
+  <div class="dedication-sign">— মোহাম্মদ বুলবুল আহমেদ</div>
+ </div>`;
+}
 
-story.forEach((chapter,index)=>{
- chapter.pages.forEach((text,pageIndex)=>{
-  const html=`
-  <div class="story-page">
-   <div class="small-label">স্কুল জীবনের প্রথম প্রেম</div>
-   <h2>${chapter.title}</h2>
-   <div class="chapter-sub">অধ্যায় ${index+1} • ${index+1} / ৩০</div>
-   <div class="ornament">❦</div>
-   <div class="story-text">${text.split('\n\n').map(p=>`<p>${p}</p>`).join('')}</div>
-  </div>`;
-  addPage('story',chapter.title,html);
+function contentsHTML(start){
+ let items=chapterTitles.slice(start,start+10);
+ return `
+ <div class="contents-page">
+  <div class="small-label">TABLE OF CONTENTS</div>
+  <h2>সূচিপত্র</h2>
+  <div class="ornament">❦ ✦ ❦</div>
+  <div class="contents-list">
+   ${items.map((t,i)=>`
+    <button class="chapter-link" onclick="goToChapter(${start+i})">
+     <span>${String(start+i+1).padStart(2,"0")}. ${t}</span>
+     <span>পড়ুন →</span>
+    </button>`).join("")}
+  </div>
+  <div class="small-label">অধ্যায় ${start+1}–${start+items.length}</div>
+ </div>`;
+}
+
+addPage("cover","প্রচ্ছদ",coverHTML());
+addPage("detail","বইয়ের পরিচিতি",detailHTML());
+addPage("dedication","উৎসর্গ",dedicationHTML());
+addPage("author","লেখকের কথা",authorNoteHTML());
+addPage("contents","সূচিপত্র",contentsHTML(0));
+addPage("contents","সূচিপত্র",contentsHTML(10));
+addPage("contents","সূচিপত্র",contentsHTML(20));
+
+function escapeHTML(s){
+ return String(s).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function makeStoryPages(){
+ chapterTitles.forEach((title,index)=>{
+  const text=(chapterStories[index]||"").trim();
+  const html=text
+   ? `<div class="story-page">
+       <div class="small-label">স্কুল জীবনের প্রথম প্রেম</div>
+       <h2>${escapeHTML(title)}</h2>
+       <div class="chapter-sub">অধ্যায় ${index+1} • ${index+1} / ৩০</div>
+       <div class="ornament">❦</div>
+       <div class="story-text">${text.split(/\n\s*\n/).map(p=>`<p>${escapeHTML(p)}</p>`).join("")}</div>
+      </div>`
+   : `<div class="story-page">
+       <div class="small-label">স্কুল জীবনের প্রথম প্রেম</div>
+       <h2>${escapeHTML(title)}</h2>
+       <div class="chapter-sub">অধ্যায় ${index+1} • ${index+1} / ৩০</div>
+       <div class="ornament">❦</div>
+       <div class="empty-story">
+        এই অধ্যায়ের গল্প এখনো যোগ করা হয়নি।<br>
+        পরে এখানে তোমার লেখা গল্প যোগ করতে পারবে।
+       </div>
+      </div>`;
+  addPage("story",title,html,index);
  });
-});
+}
+makeStoryPages();
 
 function render(){
  const p=pages[current];
- const content=document.getElementById('pageContent');
- const book=document.getElementById('bookPage');
+ const book=document.getElementById("bookPage");
+ const content=document.getElementById("pageContent");
+ book.classList.add("turning");
 
- book.classList.add('turning');
  setTimeout(()=>{
   content.innerHTML=p.html;
-  content.scrollTop=0;
-  book.classList.remove('turning');
+  book.classList.remove("turning");
 
-  document.getElementById('pageNumber').textContent=
-   p.type==='cover'?'':`— ${current+1} —`;
+  document.getElementById("pageNumber").textContent=
+   p.type==="cover"?"":`— ${current+1} —`;
 
-  document.getElementById('pageLabel').textContent=
-   p.type==='cover'?'প্রচ্ছদ':
-   p.type==='story'?p.title:p.title;
+  document.getElementById("pageLabel").textContent=p.title;
 
-  const percent=Math.round((current/(pages.length-1))*100);
-  document.getElementById('progressLabel').textContent=percent+'%';
-  document.getElementById('progressFill').style.width=percent+'%';
+  const percent=Math.round(current/(pages.length-1)*100);
+  document.getElementById("progressLabel").textContent=percent+"%";
+  document.getElementById("progressFill").style.width=percent+"%";
 
-  document.getElementById('prevBtn').disabled=current===0;
-  document.getElementById('nextBtn').textContent=
-   current===pages.length-1?'উপন্যাস সমাপ্ত':'পরের পৃষ্ঠা →';
+  const detailProgress=document.getElementById("detailProgress");
+  if(detailProgress)detailProgress.textContent=percent+"%";
 
-  localStorage.setItem('lastPage_v1',current);
- },120);
+  document.getElementById("prevBtn").disabled=current===0;
+  document.getElementById("nextBtn").textContent=
+   current===pages.length-1?"শেষ পৃষ্ঠা":"পরের পৃষ্ঠা →";
+
+  document.documentElement.style.setProperty("--reading-size",fontSize+"px");
+  localStorage.setItem("novel_last_page",String(current));
+ },100);
 }
 
 function nextPage(){
- if(current<pages.length-1){
-  current++;
-  render();
- }else{
-  alert('উপন্যাস সমাপ্ত। পড়ার জন্য ধন্যবাদ।');
- }
+ if(current<pages.length-1){current++;render()}
+ else alert("বইয়ের শেষ পৃষ্ঠায় পৌঁছেছ।");
 }
 function previousPage(){
- if(current>0){
-  current--;
-  render();
- }
+ if(current>0){current--;render()}
 }
 function goToChapter(index){
- let found=pages.findIndex(p=>p.type==='story'&&p.title===chapterTitles[index]);
- if(found>=0){
-  current=found;
-  closeModals();
-  render();
- }
+ const found=pages.findIndex(p=>p.type==="story"&&p.chapterIndex===index);
+ if(found>=0){current=found;closeModals();render()}
 }
-
 function openSettings(){
- document.getElementById('settingsModal').classList.add('show');
+ document.getElementById("settingsModal").classList.add("show");
 }
 function openBookmarks(){
- const box=document.getElementById('bookmarkList');
- box.innerHTML='';
+ const box=document.getElementById("bookmarkList");
+ box.innerHTML="";
  if(!bookmarks.length){
-  box.innerHTML='<p>এখনো কোনো বুকমার্ক সংরক্ষণ করা হয়নি।</p>';
+  box.innerHTML="<p>এখনো কোনো বুকমার্ক সংরক্ষণ করা হয়নি।</p>";
  }else{
-  bookmarks.forEach((b,i)=>{
-   const btn=document.createElement('button');
-   btn.textContent=b.title+' — পৃষ্ঠা '+(b.page+1);
-   btn.onclick=()=>{
-    current=b.page;
-    closeModals();
-    render();
-   };
+  bookmarks.forEach(b=>{
+   const btn=document.createElement("button");
+   btn.textContent=b.title+" — পৃষ্ঠা "+(b.page+1);
+   btn.onclick=()=>{current=b.page;closeModals();render()};
    box.appendChild(btn);
   });
  }
- document.getElementById('bookmarkModal').classList.add('show');
+ document.getElementById("bookmarkModal").classList.add("show");
 }
 function saveBookmark(){
  if(!bookmarks.some(b=>b.page===current)){
   bookmarks.push({page:current,title:pages[current].title});
-  localStorage.setItem('bookmarks_v1',JSON.stringify(bookmarks));
+  localStorage.setItem("novel_bookmarks",JSON.stringify(bookmarks));
  }
- alert('বুকমার্ক সংরক্ষণ হয়েছে।');
+ alert("বুকমার্ক সংরক্ষণ হয়েছে।");
  closeModals();
 }
 function changeFont(n){
- fontSize=Math.min(25,Math.max(15,fontSize+n));
- document.querySelectorAll('.story-text,.intro-text').forEach(el=>{
-  el.style.fontSize=fontSize+'px';
- });
+ fontSize=Math.min(23,Math.max(15,fontSize+n));
+ document.documentElement.style.setProperty("--reading-size",fontSize+"px");
 }
 function toggleNight(){
  isNight=!isNight;
- document.body.classList.toggle('night',isNight);
- document.querySelector('.book-page').classList.toggle('night',isNight);
+ document.body.classList.toggle("night",isNight);
+ document.getElementById("bookPage").classList.toggle("night",isNight);
 }
 function closeModals(){
- document.querySelectorAll('.modal').forEach(m=>m.classList.remove('show'));
+ document.querySelectorAll(".modal").forEach(m=>m.classList.remove("show"));
 }
-
-document.addEventListener('keydown',e=>{
- if(e.key==='ArrowRight')nextPage();
- if(e.key==='ArrowLeft')previousPage();
+async function shareBook(){
+ const data={
+  title:"স্কুল জীবনের প্রথম প্রেম",
+  text:"মোহাম্মদ বুলবুল আহমেদের বাংলা উপন্যাস — স্কুল জীবনের প্রথম প্রেম"
+ };
+ try{
+  if(navigator.share)await navigator.share(data);
+  else if(navigator.clipboard){
+   await navigator.clipboard.writeText(data.text);
+   alert("শেয়ারের লেখা কপি হয়েছে।");
+  }else alert(data.text);
+ }catch(e){}
+}
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")nextPage();
+ if(e.key==="ArrowLeft")previousPage();
+ if(e.key==="Escape")closeModals();
 });
 
-let saved=Number(localStorage.getItem('lastPage_v1')||0);
-current=Number.isFinite(saved)&&saved>=0&&saved<pages.length?saved:0;
+let saved=Number(localStorage.getItem("novel_last_page")||0);
+current=Number.isInteger(saved)&&saved>=0&&saved<pages.length?saved:0;
 render();
 </script>
 </body>
